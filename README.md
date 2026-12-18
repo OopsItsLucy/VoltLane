@@ -1,9 +1,12 @@
 <p align="center">
-  <img src="VoltLane/Assets/Assets.xcassets/AppIcon.appiconset/iOS.png" width="104" alt="VoltLane">
+  <img src="Docs/VoltLane.png" width="100%" alt="VoltLane 2.0 · Your 3D garage for iPhone and Mac">
 </p>
 
-<h1 align="center">VoltLane 2.0</h1>
-<p align="center"><b>A personal 3D garage for iPhone and Mac</b><br>Independent alpha · Build 24 · SwiftUI · iOS 17+ · macOS 14+ · Apple silicon</p>
+<h1 align="center">VoltLane 2.0 Alpha · Build 24</h1>
+<p align="center">
+  <b><a href="https://github.com/OopsItsLucy/VoltLane/releases/download/v2.0.0-alpha.24/VoltLane-2.0-macOS-Universal.dmg">↓ Download for Mac · Universal DMG</a></b> · <a href="Docs/Mac.md">Install &amp; verify</a> · <a href="https://github.com/OopsItsLucy/VoltLane/releases/tag/v2.0.0-alpha.24">Release notes</a> · <a href="#install-on-your-iphone">Build for iPhone</a>
+</p>
+<p align="center">macOS 14+ · Apple silicon &amp; Intel · iOS 17+ · Build with Xcode for iPhone</p>
 
 <p align="center">
   <a href="VoltLane/Renderer/Guide-en.md">English</a> ·
@@ -24,7 +27,9 @@
 
 **Start with the demo.** Explore the car, open a door, adjust the cabin and try a charging plan with simulated data. The demo needs no Tesla account, payment or vehicle connection. The screenshots above are from the iPhone simulator.
 
-**Deutsch** · Wähle zum Ausprobieren „Demo starten“. Die Demo verwendet Beispieldaten. Zum Bauen brauchst du einen Mac mit Apple-Chip, Xcode, Go, Node.js mit npm und Python 3. Führe im Projektordner zunächst **bash Build/prepare** aus. Öffne anschließend **VoltLane.xcodeproj** und wähle das Schema VoltLane. [Anleitung auf Deutsch](Anleitung.md)
+**Mac** · Open the [DMG](https://github.com/OopsItsLucy/VoltLane/releases/download/v2.0.0-alpha.24/VoltLane-2.0-macOS-Universal.dmg) and drag VoltLane into Applications. The demo runs without Xcode. This alpha has an ad hoc signature and lacks Apple notarization. macOS may block the first launch. [Check the file and read the installation notes](Docs/Mac.md).
+
+**Deutsch** · [Mac-Version laden](https://github.com/OopsItsLucy/VoltLane/releases/download/v2.0.0-alpha.24/VoltLane-2.0-macOS-Universal.dmg), VoltLane in „Programme“ ziehen und „Demo starten“ wählen. Für die Demo brauchst du weder Xcode noch ein Tesla-Konto. Die Alpha ist lokal signiert und hat keine Apple-Notarisierung. macOS kann den Start blockieren. [Installation und Prüfsumme](Docs/Mac.md#deutsch) · [iPhone selbst mit Xcode einrichten](#install-on-your-iphone) · [Anleitung auf Deutsch](Anleitung.md)
 
 ## What's new in 2.0
 
@@ -49,7 +54,7 @@ Select the **VoltLane** scheme and **My Mac** or an iPhone simulator. Build and 
 ### Install on your iPhone
 
 1. Start from a clean checkout. Before signing, choose a unique, lowercase reverse-DNS bundle identifier. Use the same one for future builds of your own app. For example, replace the sample prefix in **python3 Build/identifier.py com.yourname.voltlane** with your own. The script updates the app, widget, login scheme and tests. Keep these changes local.
-2. In Xcode choose your own Apple team for the app and widget. Connect your iPhone, follow Apple's device prompts and run the VoltLane scheme. This is a source release. It does not contain a signed installer or a TestFlight invitation.
+2. In Xcode choose your own Apple team for the app and widget. Connect your iPhone, follow Apple's device prompts and run the VoltLane scheme. The iPhone version is distributed as source code. There is no signed iOS installer or TestFlight invitation in this release.
 3. For an update, preserve the same identifier and signing team. Personal development signatures expire. Rebuild before expiry to keep access to the app. Apple's [membership comparison](https://developer.apple.com/support/compare-memberships/) explains the differences.
 
 ## Using a real vehicle
@@ -75,10 +80,12 @@ For scene work, run **npm test** and **npm run build** inside RenderSource. Use 
 
 ## Feedback
 
-In an issue, include the app build, device model, OS version, language, demo or vehicle mode, steps and expected result. A crop from demo mode is ideal. For vehicle-specific behavior, model family and approximate year are enough. Please report security concerns privately.
+In [a new issue](https://github.com/OopsItsLucy/VoltLane/issues/new), include the app build, device model, OS version, language, demo or vehicle mode, steps and expected result. A crop from demo mode is ideal. For vehicle-specific behavior, model family and approximate year are enough. Please report security concerns privately.
 
 ## Credits and rights
 
 VoltLane is an independent project. It is not affiliated with or endorsed by Tesla, Inc. Tesla and model names belong to their respective owners.
+
+The banner uses a render of the adapted [2024 Tesla Model 3 + Interior](https://sketchfab.com/3d-models/2024-tesla-model-3-interior-61ddcbdbd3854c239e0c95bf60b00022) by [tonielpro520](https://sketchfab.com/tonielpro520) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 The adapted vehicles are credited individually in [3D model sources and changes](RenderSource/Quellen.md) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See the [rendering notices](VoltLane/Renderer/Lizenzen.txt) and [SDK notices](VoltLane/Renderer/SDK-Lizenzen.txt) for third-party components. Those components retain their respective licenses. This public alpha has no separate license for redistribution of the original application code or branding.
