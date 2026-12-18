@@ -1,0 +1,29 @@
+{
+  "accent": "FFC075",
+  "air": true,
+  "camera": "studio",
+  "carbon": true,
+  "format": "voltlane.design.v1",
+  "interior": "A78A65",
+  "lamps": true,
+  "light": "midnight",
+  "nightMode": false,
+  "overview": [
+    "climate",
+    "charge",
+    "journeys",
+    "software",
+    "links"
+  ],
+  "paint": "707988",
+  "rims": "906B49",
+  "satin": false,
+  "shortcuts": [
+    "lock",
+    "defrost",
+    "climate",
+    "sentry"
+  ],
+  "tinted": false,
+  "trim": true
+}

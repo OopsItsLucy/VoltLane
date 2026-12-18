@@ -1,0 +1,194 @@
+{
+  "sourceLanguage": "de",
+  "strings": {
+    "NSBluetoothAlwaysUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VoltLane findet deinen Tesla in der Nähe und liest bei wachem Fahrzeug Messwerte für die App und Live-Aktivitäten, auch bei gesperrtem iPhone."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VoltLane finds your nearby Tesla and reads data while it is awake for the app and Live Activities, even when your iPhone is locked."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VoltLane trouve votre Tesla à proximité et lit ses données quand elle est éveillée pour l’app et les activités en direct, même si l’iPhone est verrouillé."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VoltLane detecta tu Tesla cercano y lee datos cuando está activo para la app y las actividades en directo, incluso con el iPhone bloqueado."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VoltLane rileva la tua Tesla nelle vicinanze e legge i dati quando è attiva per l’app e le attività in tempo reale, anche con l’iPhone bloccato."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VoltLane vindt je Tesla in de buurt en leest gegevens als de auto wakker is voor de app en liveactiviteiten, ook als je iPhone vergrendeld is."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O VoltLane encontra o teu Tesla por perto e lê os dados quando está ativo para a app e as atividades em direto, mesmo com o iPhone bloqueado."
+          }
+        }
+      }
+    },
+    "NSFaceIDUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bestätige sensible Fahrzeugaktionen auf deinem Gerät."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Confirm sensitive vehicle actions on your device."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Confirme les commandes sensibles du véhicule sur ton appareil."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Confirma en el dispositivo las acciones sensibles del vehículo."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conferma sul dispositivo i comandi sensibili dell’auto."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bevestig gevoelige voertuigacties op je apparaat."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Confirma no dispositivo as ações sensíveis do veículo."
+          }
+        }
+      }
+    },
+    "NSHumanReadableCopyright": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VoltLane · Privates Projekt. 3D-Modell von Ameer Studio, CC BY 4.0."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VoltLane · Personal project. 3D model by Ameer Studio, CC BY 4.0."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VoltLane · Projet personnel. Modèle 3D d’Ameer Studio, CC BY 4.0."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VoltLane · Proyecto personal. Modelo 3D de Ameer Studio, CC BY 4.0."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VoltLane · Progetto personale. Modello 3D di Ameer Studio, CC BY 4.0."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VoltLane · Privéproject. 3D-model van Ameer Studio, CC BY 4.0."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VoltLane · Projeto pessoal. Modelo 3D de Ameer Studio, CC BY 4.0."
+          }
+        }
+      }
+    },
+    "NSLocalNetworkUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VoltLane findet dein gekoppeltes Gerät im selben WLAN, um deine Einstellungen verschlüsselt abzugleichen."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VoltLane finds your paired device on the same Wi-Fi network to sync your settings securely."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VoltLane détecte ton appareil jumelé sur le même réseau Wi-Fi pour synchroniser tes réglages de façon chiffrée."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VoltLane encuentra tu dispositivo enlazado en la misma red wifi para sincronizar los ajustes mediante una conexión cifrada."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VoltLane trova il dispositivo abbinato sulla stessa rete Wi-Fi per sincronizzare le impostazioni con una connessione cifrata."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VoltLane vindt je gekoppelde apparaat op hetzelfde wifinetwerk om je instellingen versleuteld te synchroniseren."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A VoltLane encontra o teu dispositivo emparelhado na mesma rede Wi-Fi para sincronizar as definições de forma cifrada."
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

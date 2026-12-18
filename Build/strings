@@ -1,0 +1,8 @@
+#!/bin/bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+dest="${1:?resource directory required}"
+mkdir -p "$dest"
+for input in VoltLane/Localization/*.xcstrings;do
+    xcrun xcstringstool compile "$input" --output-directory "$dest" --serialization-format binary
+done

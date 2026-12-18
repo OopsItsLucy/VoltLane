@@ -1,0 +1,12 @@
+#!/bin/bash
+# Compile the offline fixture in the SDK test namespace in a scratch directory,
+# so it can play the verifier side of the wire protocol. No network connection
+# or account details are provided to either side. The product never links this.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+temp="$(mktemp -d)"
+trap 'rm -rf "$temp"' EXIT
+cp CommandSDK/{go.mod,go.sum,adapter.go,nearby.go,projection.go,appearance.go,monitor_offer.go,local_action.go} Tests/{Protocol,Nearby,Monitor}_test.go "$temp"
+cd "$temp"
+go mod edit -module=github.com/teslamotors/vehicle-command/snowflakefixture
+go test -mod=readonly -count=1 -timeout 60s "$@" .

@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>CADisableMinimumFrameDurationOnPhone</key><true/>
+    <key>CFBundleDevelopmentRegion</key><string>de</string>
+    <key>CFBundleLocalizations</key><array>
+        <string>de</string><string>en</string><string>fr</string><string>es</string>
+        <string>it</string><string>nl</string><string>pt</string>
+    </array>
+    <key>CFBundleExecutable</key><string>$(EXECUTABLE_NAME)</string>
+    <key>CFBundleIdentifier</key><string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+    <key>CFBundleInfoDictionaryVersion</key><string>6.0</string>
+    <key>CFBundleName</key><string>VoltLane</string>
+    <key>CFBundleDisplayName</key><string>VoltLane</string>
+    <key>CFBundlePackageType</key><string>APPL</string>
+    <key>CFBundleShortVersionString</key><string>2.0</string>
+    <key>CFBundleVersion</key><string>24</string>
+    <key>CFBundleURLTypes</key><array><dict>
+        <key>CFBundleURLName</key><string>org.example.voltlane.anmeldung</string>
+        <key>CFBundleURLSchemes</key><array><string>org.example.voltlane</string></array>
+    </dict></array>
+    <key>LSApplicationCategoryType</key><string>public.app-category.utilities</string>
+    <key>NSBonjourServices</key><array><string>_voltlane._tcp</string></array>
+    <key>NSLocalNetworkUsageDescription</key><string>VoltLane findet dein gekoppeltes Gerät im selben WLAN, um deine Einstellungen verschlüsselt abzugleichen.</string>
+    <key>NSFaceIDUsageDescription</key><string>Bestätige sensible Fahrzeugaktionen auf deinem Gerät.</string>
+    <key>NSHighResolutionCapable</key><true/>
+    <key>NSPrincipalClass</key><string>$(PRINCIPAL_CLASS)</string>
+    <key>NSHumanReadableCopyright</key><string>VoltLane · Privates Projekt. 3D-Modell von Ameer Studio, CC BY 4.0.</string>
+    <key>NSSupportsLiveActivities</key><true/>
+    <key>VLStatusGroup</key><string>$(AppIdentifierPrefix)$(PRODUCT_BUNDLE_IDENTIFIER).status</string>
+    <key>BGTaskSchedulerPermittedIdentifiers</key><array><string>$(PRODUCT_BUNDLE_IDENTIFIER).status-refresh</string></array>
+    <key>NSBluetoothAlwaysUsageDescription</key><string>VoltLane findet deinen Tesla in der Nähe und liest bei wachem Fahrzeug Messwerte für die App und Live-Aktivitäten, auch bei gesperrtem iPhone.</string>
+    <key>UIBackgroundModes</key><array><string>fetch</string><string>bluetooth-central</string></array>
+    <key>UIApplicationSceneManifest</key><dict><key>UIApplicationSupportsMultipleScenes</key><false/></dict>
+    <key>UIApplicationSupportsIndirectInputEvents</key><true/>
+    <key>UILaunchScreen</key><dict/>
+    <key>UIUserInterfaceStyle</key><string>Dark</string>
+    <key>UISupportedInterfaceOrientations</key>
+    <array><string>UIInterfaceOrientationPortrait</string><string>UIInterfaceOrientationLandscapeLeft</string><string>UIInterfaceOrientationLandscapeRight</string></array>
+    <key>UISupportedInterfaceOrientations~ipad</key>
+    <array><string>UIInterfaceOrientationPortrait</string><string>UIInterfaceOrientationPortraitUpsideDown</string><string>UIInterfaceOrientationLandscapeLeft</string><string>UIInterfaceOrientationLandscapeRight</string></array>
+</dict>
+</plist>

@@ -1,0 +1,14 @@
+#!/bin/bash
+# Prepare an Apple Silicon checkout. No credentials or car connection required.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+for tool in node npm go python3 xcrun xcodebuild; do
+    command -v "$tool" >/dev/null || { echo "Missing tool $tool" >&2; exit 1; }
+done
+xcrun --sdk iphoneos --show-sdk-path >/dev/null
+xcrun --sdk iphonesimulator --show-sdk-path >/dev/null
+test "$(uname -m)" = "arm64" || { echo "Use an Apple Silicon Mac." >&2; exit 1; }
+( cd RenderSource && npm ci --no-fund --no-audit --ignore-scripts && npm run build )
+bash Build/commands
+test -s VoltLane/Renderer/Studio.js
+echo "Ready. Open VoltLane.xcodeproj and select the VoltLane scheme."

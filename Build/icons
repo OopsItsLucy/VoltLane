@@ -1,0 +1,9 @@
+#!/bin/bash
+set -eu
+cd "$(dirname "$0")/.."
+cache="${1:-$PWD/.build}"
+mkdir -p "$cache/swift"
+cp Build/Icon.swift "$cache/main.swift"
+swiftc -module-cache-path "$cache/swift" VoltLane/Model/LaneGlyph.swift "$cache/main.swift" -o "$cache/Icons"
+"$cache/Icons" "$cache"
+iconutil -c icns "$cache/VoltLane.iconset" -o Support/VoltLane.icns

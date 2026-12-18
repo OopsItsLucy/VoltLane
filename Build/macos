@@ -1,0 +1,30 @@
+#!/bin/bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+if [[ $# -eq 0 ]];then set -- "$PWD/.build/VoltLane.app";fi
+dest="$1"
+shift
+if [[ "$dest" != *.app ]];then echo "Bitte einen Pfad mit .app angeben." >&2;exit 2;fi
+mkdir -p "$(dirname "$dest")"
+cache="$PWD/.build/swift"
+if printenv MAC_CACHE >/dev/null; then cache="$MAC_CACHE"; fi
+identity="$(printenv BUNDLE_VALUE || echo 'org.example.voltlane')"
+bin="$dest/Contents/MacOS/VoltLane"
+res="$dest/Contents/Resources"
+mkdir -p "$cache" "$res/Renderer" "$dest/Contents/MacOS"
+args=(-module-cache-path "$cache" -swift-version 5 -target arm64-apple-macos14.0 -parse-as-library -module-name VoltLane)
+if [[ "$(printenv RELEASE || true)" == "1" ]]; then args+=(-O -whole-module-optimization);fi
+/usr/bin/swiftc -import-objc-header Support/Command/SnowBridge.h -L Support/Command/macosx -lSnowCommands -framework Security -framework CoreFoundation -framework SystemConfiguration "${args[@]}" $(find VoltLane -name '*.swift'|sort) "$@" -o "$bin"
+cp Support/Web/snowflake/return.html "$res/"
+cp VoltLane/Renderer/* "$res/Renderer/"
+Build/strings "$res"
+sed -e 's/$(EXECUTABLE_NAME)/VoltLane/g' -e "s/\$(PRODUCT_BUNDLE_IDENTIFIER)/$identity/g" -e 's/$(PRINCIPAL_CLASS)/NSApplication/g' Support/Info.plist > "$dest/Contents/Info.plist"
+plutil -insert LSMinimumSystemVersion -string "14.0" "$dest/Contents/Info.plist"
+if [[ -e Support/VoltLane.icns ]]; then
+    cp Support/VoltLane.icns "$res/"
+    plutil -insert CFBundleIconFile -string "VoltLane.icns" "$dest/Contents/Info.plist"
+fi
+if [[ -e Support/PrivacyInfo.xcprivacy ]]; then cp Support/PrivacyInfo.xcprivacy "$res/";fi
+plutil -lint "$dest/Contents/Info.plist"
+/usr/bin/codesign --force --sign - --timestamp=none "$dest"
+/usr/bin/codesign --verify --strict --verbose=2 "$dest"

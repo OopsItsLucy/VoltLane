@@ -1,0 +1,15 @@
+#!/bin/bash
+set -euo pipefail
+cd "$(dirname "$0")/../CommandSDK"
+{
+    printf 'VoltLane · Eingebettete Software für Fahrzeugbefehle\n\n'
+    printf 'Go · %s · https://go.dev\n\n' "$(go env GOVERSION)"
+    cat "$(go env GOROOT)/LICENSE"
+    go list -mod=readonly -deps -f '{{with .Module}}{{if not .Main}}{{.Path}}@{{.Version}}|{{.Dir}}{{end}}{{end}}' | sort -u | while IFS='|' read -r mod path;do
+        if [ -z "$mod" ]; then continue; fi
+        printf '\n\n%s\n\n' "$mod"
+        for license in LICENSE LICENSE_go NOTICE ;do
+            if [ -f "$path/$license" ];then cat "$path/$license"; fi
+        done
+    done
+} > ../VoltLane/Renderer/SDK-Lizenzen.txt

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>VoltLane</title></head>
+<body><p id="status">Invalid sign-in. Please return to VoltLane.</p><script>
+"use strict";
+const words={
+de:["Anmeldung ungültig. Bitte zur App zurückkehren.","Zurück zu VoltLane"],
+en:["Invalid sign-in. Please return to the app.","Return to VoltLane"],
+fr:["Connexion non valide. Revenez dans l’app.","Revenir à VoltLane"],
+es:["Inicio de sesión no válido. Vuelve a la app.","Volver a VoltLane"],
+it:["Accesso non valido. Torna all’app.","Torna a VoltLane"],
+nl:["Ongeldige aanmelding. Ga terug naar de app.","Terug naar VoltLane"],
+pt:["Início de sessão inválido. Volta à aplicação.","Voltar ao VoltLane"]
+};
+const lang=(typeof navigator==="undefined"?"en":navigator.language||"en").slice(0,2).toLowerCase();
+const labels=words[lang]||words.en;
+if(document.documentElement)document.documentElement.lang=words[lang]?lang:"en";
+document.querySelector("#status").textContent=labels[0];
+const query=new URLSearchParams(location.search);
+history.replaceState(null,"",location.pathname);
+const one=(key)=>query.getAll(key).length===1 && query.get(key);
+const code=one("code"),state=one("state");
+if(location.protocol==="https:"&&location.pathname==="/snowflake/return.html"&&code&&code.length<4096&&state&&/^[a-zA-Z0-9_-]{43}$/.test(state)&&!query.has('error')){
+ const to="org.example.voltlane://tesla?"+new URLSearchParams({code,state});
+ const link=document.createElement("a");link.textContent=labels[1];link.href=to;
+ document.querySelector("#status").replaceChildren(link);location.replace(to);
+}
+</script></body></html>

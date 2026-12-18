@@ -1,0 +1,26 @@
+#!/bin/bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+cache="${1:-$PWD/.build}"
+mkdir -p "$cache/swift"
+cmp Anleitung.md VoltLane/Renderer/Anleitung.md
+cmp RenderSource/Report.js VoltLane/Renderer/Report.js
+python3 Tests/Localization.py
+args=(-D LOCAL_VERIFICATION -swift-version 5 -parse-as-library -module-cache-path "$cache/swift" -module-name VoltLaneTests)
+if [[ "$(uname -m)" == "arm64" ]]; then args+=(-target arm64-apple-macos14.0); fi
+swiftc -import-objc-header Support/Command/SnowBridge.h -L Support/Command/macosx -lSnowCommands -framework Security -framework CoreFoundation -framework SystemConfiguration "${args[@]}" $(find VoltLane -name '*.swift'|sort) Tests/Suite.swift Tests/Wheels.swift Tests/Panels.swift Tests/Pairing.swift Tests/LiveSession.swift Tests/Direct.swift Tests/Plans.swift Tests/International.swift -o "$cache/VoltLaneTests"
+"$cache/VoltLaneTests"
+if command -v node >/dev/null; then
+    node Tests/Report.mjs
+    node Tests/Callback.mjs
+    node RenderSource/orbit.test.mjs
+    node RenderSource/feedback.test.mjs
+    node RenderSource/startup.test.mjs
+    # The Swift app and its bundled renderer build without npm. The model
+    # geometry fixtures additionally need the pinned Three.js dependency.
+    if (cd RenderSource && node -e "require.resolve('three')" >/dev/null 2>&1); then
+        for test in charging driving framing plate wheels coach; do node "RenderSource/$test.test.mjs"; done
+    else
+        echo 'Für die ergänzenden 3D-Geometrietests im Ordner RenderSource einmal npm ci und npm test ausführen.'
+    fi
+fi

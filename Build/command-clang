@@ -1,0 +1,3 @@
+#!/bin/bash
+set -eu
+exec xcrun --sdk "$SNOW_PLATFORM" clang -isysroot "$SNOW_SYSROOT" -target "$SNOW_ARCH" "$@"

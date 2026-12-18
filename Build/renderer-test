@@ -1,0 +1,17 @@
+#!/bin/bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+cache="${1:-$PWD/.build}"
+bundle="$cache/NativeResourceTest.app/Contents"
+mkdir -p "$cache/swift" "$bundle/MacOS" "$bundle/Resources/Renderer"
+cp Support/Web/snowflake/return.html "$bundle/Resources/"
+cp VoltLane/Renderer/* "$bundle/Resources/Renderer/"
+Build/strings "$bundle/Resources"
+sed -e 's/$(EXECUTABLE_NAME)/NativeResourceTest/g' -e 's/$(PRODUCT_BUNDLE_IDENTIFIER)/org.example.voltlane.testrenderer/g' -e 's/$(PRINCIPAL_CLASS)/NSApplication/g' Support/Info.plist > "$bundle/Info.plist"
+# Launching a temporary rendering target must never register it as the
+# handler of the installed app's OAuth callback with Launch Services.
+/usr/bin/plutil -remove CFBundleURLTypes "$bundle/Info.plist"
+args=()
+if [[ "$(uname -m)" == "arm64" ]]; then args+=(-target arm64-apple-macos14.0); fi
+swiftc -import-objc-header Support/Command/SnowBridge.h -L Support/Command/macosx -lSnowCommands -framework Security -framework CoreFoundation -framework SystemConfiguration "${args[@]}" -D LOCAL_VERIFICATION -module-cache-path "$cache/swift" -parse-as-library -swift-version 5 -module-name NativeResourceTest $(find VoltLane -name '*.swift' |sort) Tests/Renderer.swift Tests/Native.swift -o "$bundle/MacOS/NativeResourceTest"
+"$bundle/MacOS/NativeResourceTest"

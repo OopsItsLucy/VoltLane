@@ -1,0 +1,29 @@
+# Local state and signing
+.DS_Store
+*.xcuserstate
+xcuserdata/
+*.mobileprovision
+*.provisionprofile
+*.p12
+*.p8
+*.pem
+*.certificate
+*.der
+*.key
+*.sfkey
+*.pair
+*.env
+.env*
+*.log
+*.xcresult
+# Reproducible outputs
+.build/
+DerivedData/
+node_modules/
+Support/Command/*/
+VoltLane/Renderer/Body-*.js
+VoltLane/Renderer/Studio.js
+*.app/
+*.xcarchive/
+*.dSYM/
+__pycache__/

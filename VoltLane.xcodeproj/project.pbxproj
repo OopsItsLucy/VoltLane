@@ -1,0 +1,1894 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+		CDA931666E10F2D137A43AD7 = {
+			isa = PBXFileReference;
+			explicitFileType = wrapper.application;
+			includeInIndex = 0;
+			path = VoltLane.app;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		5BA8B9F3744C5C4806FB46DD = {
+			isa = PBXGroup;
+			children = (
+				CDA931666E10F2D137A43AD7,
+				DBA70BCBC56B8C220071B4AE,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		907DD7AFE0327D2DC038FF90 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "VoltLane/VoltLaneApp.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		B99E50FDACF0F3DC02120BBC = {
+			isa = PBXBuildFile;
+			fileRef = 907DD7AFE0327D2DC038FF90;
+		};
+		19268D15AB866147E4485300 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "VoltLane/Model/Bodywork.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		DC985F2DA016945C54CD796E = {
+			isa = PBXBuildFile;
+			fileRef = 19268D15AB866147E4485300;
+		};
+		5969CB993527E0B40B680EF6 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "VoltLane/Model/Cabin.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		05D3298CBF1E74C402533ACA = {
+			isa = PBXBuildFile;
+			fileRef = 5969CB993527E0B40B680EF6;
+		};
+		4751944BD3B4C5F20797CB87 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "VoltLane/Model/CabinCycle.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		528C4FABEE0FCEBF3E7B4658 = {
+			isa = PBXBuildFile;
+			fileRef = 4751944BD3B4C5F20797CB87;
+		};
+		108D418218A02261C16DFD04 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "VoltLane/Model/CachedRefresh.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		41C507E8CF624D08C80A133E = {
+			isa = PBXBuildFile;
+			fileRef = 108D418218A02261C16DFD04;
+		};
+		8B859556C11DE5D8F43B9295 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "VoltLane/Model/Connections.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		CB655688C40C1C42D447D0F9 = {
+			isa = PBXBuildFile;
+			fileRef = 8B859556C11DE5D8F43B9295;
+		};
+		1878735A88C3430540D88053 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "VoltLane/Model/ControlPreparation.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		A8B20AF13A2D58C4A5519334 = {
+			isa = PBXBuildFile;
+			fileRef = 1878735A88C3430540D88053;
+		};
+		C2741A1E6B217F599A4639E0 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "VoltLane/Model/Controls.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		3643F56FE1232DA6E6D699AA = {
+			isa = PBXBuildFile;
+			fileRef = C2741A1E6B217F599A4639E0;
+		};
+		38D075497FCCB2B5B5EC6205 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "VoltLane/Model/Demo.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		C11D65791449EB69E04F320E = {
+			isa = PBXBuildFile;
+			fileRef = 38D075497FCCB2B5B5EC6205;
+		};
+		AE558C60C307C9D6E610302A = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "VoltLane/Model/Departure.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		8A404009C04AE6830B027F3E = {
+			isa = PBXBuildFile;
+			fileRef = AE558C60C307C9D6E610302A;
+		};
+		14D307D6A65F11E9039ACD3A = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "VoltLane/Model/DesignFile.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		6D013DEEBA100B124A74634B = {
+			isa = PBXBuildFile;
+			fileRef = 14D307D6A65F11E9039ACD3A;
+		};
+		19982B7197867670F50A96C7 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "VoltLane/Model/DisplayPublisher.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		2A850B38D322DDD539DA750A = {
+			isa = PBXBuildFile;
+			fileRef = 19982B7197867670F50A96C7;
+		};
+		48464A524A789F3A6D7B67D2 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "VoltLane/Model/DriveSample.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		3883C811C23A1753C1071D8C = {
+			isa = PBXBuildFile;
+			fileRef = 48464A524A789F3A6D7B67D2;
+		};
+		CC591183892359C1C30C255F = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "VoltLane/Model/DriverControl.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		C2E1CEFCC6673D5BA89D085B = {
+			isa = PBXBuildFile;
+			fileRef = CC591183892359C1C30C255F;
+		};
+		B475464A6086943D35702825 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "VoltLane/Model/EnergyPulse.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		6A696510727138F59133B4D6 = {
+			isa = PBXBuildFile;
+			fileRef = B475464A6086943D35702825;
+		};
+		16BDF02687C91721F1FE7FE5 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "VoltLane/Model/Entity.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		7D8212891D6CCE97F7B2DA2D = {
+			isa = PBXBuildFile;
+			fileRef = 16BDF02687C91721F1FE7FE5;
+		};
+		85B413287C08DBB122C8823C = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "VoltLane/Model/FirmwarePulse.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		758CBE1DE6FCE5518355D8DC = {
+			isa = PBXBuildFile;
+			fileRef = 85B413287C08DBB122C8823C;
+		};
+		5F53B7D33C473B795AFA6EF1 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "VoltLane/Model/FleetSession.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		3D555016F104D4C80F6A6E96 = {
+			isa = PBXBuildFile;
+			fileRef = 5F53B7D33C473B795AFA6EF1;
+		};
+		A876FB21AAB97B6CCE2BE0A8 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "VoltLane/Model/Garage.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		4DFF4E98AB84EEA6FBBF0B10 = {
+			isa = PBXBuildFile;
+			fileRef = A876FB21AAB97B6CCE2BE0A8;
+		};
+		FC5BA62394B8C6565EC2FB24 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "VoltLane/Model/InstallOffer.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		67C5B2DA2337053DDEC6CF27 = {
+			isa = PBXBuildFile;
+			fileRef = FC5BA62394B8C6565EC2FB24;
+		};
+		3ADBAC2CD743620FC858D6A1 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "VoltLane/Model/LaneGlyph.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		7BB5E4D182B9837B83B681B3 = {
+			isa = PBXBuildFile;
+			fileRef = 3ADBAC2CD743620FC858D6A1;
+		};
+		7026308CC85B93CCF10F4024 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "VoltLane/Model/LiveRefresh.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		99283218222E44DBD87086E9 = {
+			isa = PBXBuildFile;
+			fileRef = 7026308CC85B93CCF10F4024;
+		};
+		1EF251B3E676EB87545BAFD5 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "VoltLane/Model/Localization.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		AB5AEC4A53E8210F4F943603 = {
+			isa = PBXBuildFile;
+			fileRef = 1EF251B3E676EB87545BAFD5;
+		};
+		F64A10DD36C97278DD229DD5 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "VoltLane/Model/MileageWeeks.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		375568660A3A87696F6989AF = {
+			isa = PBXBuildFile;
+			fileRef = F64A10DD36C97278DD229DD5;
+		};
+		2D198AA50CA25F4509E38D99 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "VoltLane/Model/MonitorPairing.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		F4B4D7047D3B45A6B69F45C1 = {
+			isa = PBXBuildFile;
+			fileRef = 2D198AA50CA25F4509E38D99;
+		};
+		941229379DB9ED804F451C71 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "VoltLane/Model/Navigation.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		2EEA617D268B59FB960CBB37 = {
+			isa = PBXBuildFile;
+			fileRef = 941229379DB9ED804F451C71;
+		};
+		47E822F8A7F1AE08CDAB4EC1 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "VoltLane/Model/NearbyReadings.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		9D6AE8614785C0DE284B9C4F = {
+			isa = PBXBuildFile;
+			fileRef = 47E822F8A7F1AE08CDAB4EC1;
+		};
+		70EA5D7B3F5898FC58842285 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "VoltLane/Model/Offline.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		8D636C98ACF1F6A978A76C01 = {
+			isa = PBXBuildFile;
+			fileRef = 70EA5D7B3F5898FC58842285;
+		};
+		32CC793EBFBCA1C81979392C = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "VoltLane/Model/PairedPreferences.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		BB6B0E8B3D077DD1084E8AFF = {
+			isa = PBXBuildFile;
+			fileRef = 32CC793EBFBCA1C81979392C;
+		};
+		493705EABFD84E458F4C9218 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "VoltLane/Model/Personal.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		4F5C9A4E93B2019FF882CAD1 = {
+			isa = PBXBuildFile;
+			fileRef = 493705EABFD84E458F4C9218;
+		};
+		3E39EA45E8FCFE8C1ED93004 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "VoltLane/Model/PersonalLogin.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		F13607C993B34D65657D1CBE = {
+			isa = PBXBuildFile;
+			fileRef = 3E39EA45E8FCFE8C1ED93004;
+		};
+		6CCC0043F44AB1470A0214AF = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "VoltLane/Model/PlanReminders.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		F27F8F4A34C69AC96393FEF4 = {
+			isa = PBXBuildFile;
+			fileRef = 6CCC0043F44AB1470A0214AF;
+		};
+		48A1FA33CA3ACE1D0B6EEB28 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "VoltLane/Model/Planning.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		51E93BE505FEF1C0A579FFD1 = {
+			isa = PBXBuildFile;
+			fileRef = 48A1FA33CA3ACE1D0B6EEB28;
+		};
+		AA80F17E89ABC82390FF60DA = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "VoltLane/Model/PlateArt.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		0BCF3C441D5D9E18C361E2B0 = {
+			isa = PBXBuildFile;
+			fileRef = AA80F17E89ABC82390FF60DA;
+		};
+		C90151474A0C3C713367513D = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "VoltLane/Model/PreferenceSession.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		CDBB19A3B1F4324FBBD3F192 = {
+			isa = PBXBuildFile;
+			fileRef = C90151474A0C3C713367513D;
+		};
+		647CCD8E2146C9B8E840BBE5 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "VoltLane/Model/Readings.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		7B658376EFD4D0DEC6EA2877 = {
+			isa = PBXBuildFile;
+			fileRef = 647CCD8E2146C9B8E840BBE5;
+		};
+		D9B7AE866F48B3CFBD99B28C = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "VoltLane/Model/Setup.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		9960C622E34896C5C38AAA98 = {
+			isa = PBXBuildFile;
+			fileRef = D9B7AE866F48B3CFBD99B28C;
+		};
+		FBDC0FA8ABBAAD5714D8A4AF = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "VoltLane/Model/Shortcuts.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		FD9226B7B8BB711B1E93F4F8 = {
+			isa = PBXBuildFile;
+			fileRef = FBDC0FA8ABBAAD5714D8A4AF;
+		};
+		B8B4D18D658492902FB8CAAF = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "VoltLane/Model/StatusDisplay.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		5C693F37F17AE0BE7A2E36FB = {
+			isa = PBXBuildFile;
+			fileRef = B8B4D18D658492902FB8CAAF;
+		};
+		4767AE9172CC04A187F2E8CD = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "VoltLane/Model/VehicleProfile.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		10A93297A0F8405EDF5ABA38 = {
+			isa = PBXBuildFile;
+			fileRef = 4767AE9172CC04A187F2E8CD;
+		};
+		C04BF4B310D694FE12EC9C10 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "VoltLane/Model/VehicleStyle.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		26266A4AFCC5B2248A0F3E1C = {
+			isa = PBXBuildFile;
+			fileRef = C04BF4B310D694FE12EC9C10;
+		};
+		3884D385756AA4404EAB8999 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "VoltLane/Model/WheelDesign.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		EA0C82643F88102BCC5F1AD9 = {
+			isa = PBXBuildFile;
+			fileRef = 3884D385756AA4404EAB8999;
+		};
+		92FE8C4CD884D6730D6E6FC5 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "VoltLane/Model/WheelScan.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		FA42D76C94025051B36D8388 = {
+			isa = PBXBuildFile;
+			fileRef = 92FE8C4CD884D6730D6E6FC5;
+		};
+		1E60490A9785419E96F00F45 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "VoltLane/Model/Winter.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		99CE12E16CE8189A1A988A87 = {
+			isa = PBXBuildFile;
+			fileRef = 1E60490A9785419E96F00F45;
+		};
+		4B560796A10580304FC05D6B = {
+			isa = PBXGroup;
+			children = (
+				19268D15AB866147E4485300,
+				5969CB993527E0B40B680EF6,
+				4751944BD3B4C5F20797CB87,
+				108D418218A02261C16DFD04,
+				8B859556C11DE5D8F43B9295,
+				1878735A88C3430540D88053,
+				C2741A1E6B217F599A4639E0,
+				38D075497FCCB2B5B5EC6205,
+				AE558C60C307C9D6E610302A,
+				14D307D6A65F11E9039ACD3A,
+				19982B7197867670F50A96C7,
+				48464A524A789F3A6D7B67D2,
+				CC591183892359C1C30C255F,
+				B475464A6086943D35702825,
+				16BDF02687C91721F1FE7FE5,
+				85B413287C08DBB122C8823C,
+				5F53B7D33C473B795AFA6EF1,
+				A876FB21AAB97B6CCE2BE0A8,
+				FC5BA62394B8C6565EC2FB24,
+				3ADBAC2CD743620FC858D6A1,
+				7026308CC85B93CCF10F4024,
+				1EF251B3E676EB87545BAFD5,
+				F64A10DD36C97278DD229DD5,
+				2D198AA50CA25F4509E38D99,
+				941229379DB9ED804F451C71,
+				47E822F8A7F1AE08CDAB4EC1,
+				70EA5D7B3F5898FC58842285,
+				32CC793EBFBCA1C81979392C,
+				493705EABFD84E458F4C9218,
+				3E39EA45E8FCFE8C1ED93004,
+				6CCC0043F44AB1470A0214AF,
+				48A1FA33CA3ACE1D0B6EEB28,
+				AA80F17E89ABC82390FF60DA,
+				C90151474A0C3C713367513D,
+				647CCD8E2146C9B8E840BBE5,
+				D9B7AE866F48B3CFBD99B28C,
+				FBDC0FA8ABBAAD5714D8A4AF,
+				B8B4D18D658492902FB8CAAF,
+				4767AE9172CC04A187F2E8CD,
+				C04BF4B310D694FE12EC9C10,
+				3884D385756AA4404EAB8999,
+				92FE8C4CD884D6730D6E6FC5,
+				1E60490A9785419E96F00F45,
+			);
+			name = Model;
+			sourceTree = "<group>";
+		};
+		D2858D07F7AC7C6C65032582 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "VoltLane/Network/Authentication.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		60B571236323559FD7FAE433 = {
+			isa = PBXBuildFile;
+			fileRef = D2858D07F7AC7C6C65032582;
+		};
+		568E64517ED92DFAE6B3FDD0 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "VoltLane/Network/CommandIdentity.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		05E5B2004273493049DAE29C = {
+			isa = PBXBuildFile;
+			fileRef = 568E64517ED92DFAE6B3FDD0;
+		};
+		455EF79AE3B0CF13320F5694 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "VoltLane/Network/Fleet.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		BCBD906E655C4728B0F1218F = {
+			isa = PBXBuildFile;
+			fileRef = 455EF79AE3B0CF13320F5694;
+		};
+		AF94FDDCD65F50F675C3253C = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "VoltLane/Network/FleetCommands.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		5D601C7704BE8F01CF5D9EFD = {
+			isa = PBXBuildFile;
+			fileRef = AF94FDDCD65F50F675C3253C;
+		};
+		876970E1211E48A28F189665 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "VoltLane/Network/FleetEnrollment.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		C7B9E9C0229A71E4C3456DA3 = {
+			isa = PBXBuildFile;
+			fileRef = 876970E1211E48A28F189665;
+		};
+		A94EB5BEAB7A2ED787CE3BFD = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "VoltLane/Network/FleetPlans.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		493E17670451ED738A712D48 = {
+			isa = PBXBuildFile;
+			fileRef = A94EB5BEAB7A2ED787CE3BFD;
+		};
+		C75499D947CA5565D4CAE6F8 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "VoltLane/Network/MonitorIdentity.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		9CC39C16F9062563D070A914 = {
+			isa = PBXBuildFile;
+			fileRef = C75499D947CA5565D4CAE6F8;
+		};
+		DD9C390C508F85AD6DF7B2C3 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "VoltLane/Network/NearbyMonitor.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		3B9C453C1EBB9A4CEFD8199D = {
+			isa = PBXBuildFile;
+			fileRef = DD9C390C508F85AD6DF7B2C3;
+		};
+		2D6458D698C056C03DB669F0 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "VoltLane/Network/NearbyReader.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		6A84C48C8C02105237BE0C2E = {
+			isa = PBXBuildFile;
+			fileRef = 2D6458D698C056C03DB669F0;
+		};
+		6777F366694AB779F4496B63 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "VoltLane/Network/PersonalSetup.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		C43B4205878D0BC4409FC9DD = {
+			isa = PBXBuildFile;
+			fileRef = 6777F366694AB779F4496B63;
+		};
+		D7EA1CBF646F228A990E19F5 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "VoltLane/Network/RadioAction.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		A1D7CBE3245A6505A25DB58C = {
+			isa = PBXBuildFile;
+			fileRef = D7EA1CBF646F228A990E19F5;
+		};
+		1DE4C76FA86FD084AC76F271 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "VoltLane/Network/Reports.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		687E96B16EB0D6BA56E21003 = {
+			isa = PBXBuildFile;
+			fileRef = 1DE4C76FA86FD084AC76F271;
+		};
+		507322E86DA3D7A054C8120A = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "VoltLane/Network/SettingsLink.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		FA969388F465833C712E70D9 = {
+			isa = PBXBuildFile;
+			fileRef = 507322E86DA3D7A054C8120A;
+		};
+		D0DAC1BED7075495EB2A7FFD = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "VoltLane/Network/Transport.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		7B93CB73624A967CFC0DC26D = {
+			isa = PBXBuildFile;
+			fileRef = D0DAC1BED7075495EB2A7FFD;
+		};
+		73D3EA32748B6B45853B9F03 = {
+			isa = PBXGroup;
+			children = (
+				D2858D07F7AC7C6C65032582,
+				568E64517ED92DFAE6B3FDD0,
+				455EF79AE3B0CF13320F5694,
+				AF94FDDCD65F50F675C3253C,
+				876970E1211E48A28F189665,
+				A94EB5BEAB7A2ED787CE3BFD,
+				C75499D947CA5565D4CAE6F8,
+				DD9C390C508F85AD6DF7B2C3,
+				2D6458D698C056C03DB669F0,
+				6777F366694AB779F4496B63,
+				D7EA1CBF646F228A990E19F5,
+				1DE4C76FA86FD084AC76F271,
+				507322E86DA3D7A054C8120A,
+				D0DAC1BED7075495EB2A7FFD,
+			);
+			name = Network;
+			sourceTree = "<group>";
+		};
+		FD4B97E414CBA24A262E9DA3 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "VoltLane/Views/Accounts.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		D879BB054455F93C1BB1EBC1 = {
+			isa = PBXBuildFile;
+			fileRef = FD4B97E414CBA24A262E9DA3;
+		};
+		6B4711EFD8BF242173677A6C = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "VoltLane/Views/BodyStudio.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		4A5869D51F865552BB93A7F8 = {
+			isa = PBXBuildFile;
+			fileRef = 6B4711EFD8BF242173677A6C;
+		};
+		8206D8695F36EC31C92D4394 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "VoltLane/Views/CabinControls.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		E0CCBCB454583B46BFE61ACC = {
+			isa = PBXBuildFile;
+			fileRef = 8206D8695F36EC31C92D4394;
+		};
+		A821F0208C64D9B0BB906EAA = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "VoltLane/Views/CabinMap.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		2B540DDB5E640897EE4A82ED = {
+			isa = PBXBuildFile;
+			fileRef = A821F0208C64D9B0BB906EAA;
+		};
+		D32D6FBAC333CA2D08644FBB = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "VoltLane/Views/ClimateZones.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		44D39EE31D75A7E3E5EEB7D0 = {
+			isa = PBXBuildFile;
+			fileRef = D32D6FBAC333CA2D08644FBB;
+		};
+		C1C3D9BD905CDC1C94B88B44 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "VoltLane/Views/ControlPreparationView.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		B0F4E0D228BD7DEB38971FF2 = {
+			isa = PBXBuildFile;
+			fileRef = C1C3D9BD905CDC1C94B88B44;
+		};
+		D68CBBAAA11CF2361401D2E3 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "VoltLane/Views/Details.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		52E6727F69F731557EF79374 = {
+			isa = PBXBuildFile;
+			fileRef = D68CBBAAA11CF2361401D2E3;
+		};
+		556C2E5D3B72475B4880A921 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "VoltLane/Views/DeviceKeys.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		CF20180C2BAEFD3CCAB81764 = {
+			isa = PBXBuildFile;
+			fileRef = 556C2E5D3B72475B4880A921;
+		};
+		F1F459674ADD833515D4D61E = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "VoltLane/Views/DirectForm.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		D185DC8974BD1291C0D12ADE = {
+			isa = PBXBuildFile;
+			fileRef = F1F459674ADD833515D4D61E;
+		};
+		AA6A86EB2867F959F9231A93 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "VoltLane/Views/DisplaySettings.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		B482927284EB8B8CCE81C1BB = {
+			isa = PBXBuildFile;
+			fileRef = AA6A86EB2867F959F9231A93;
+		};
+		3BD4F3037874071F255466C7 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "VoltLane/Views/EdgeReturn.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		EEFB97B8440D9D6D4513319F = {
+			isa = PBXBuildFile;
+			fileRef = 3BD4F3037874071F255466C7;
+		};
+		089F180767471520BEBF93D4 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "VoltLane/Views/Elements.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		2DCFAE7BE9C9D36067355F2A = {
+			isa = PBXBuildFile;
+			fileRef = 089F180767471520BEBF93D4;
+		};
+		945DCC52362CB19FFE270471 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "VoltLane/Views/LanguageMenu.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		395DB01B648F89CC91C579B7 = {
+			isa = PBXBuildFile;
+			fileRef = 945DCC52362CB19FFE270471;
+		};
+		EB22F09207D6E22A163D171B = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "VoltLane/Views/Media.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		545B67730FD4ED3ACE8D36B2 = {
+			isa = PBXBuildFile;
+			fileRef = EB22F09207D6E22A163D171B;
+		};
+		BE081FB907E065410050DB7A = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "VoltLane/Views/MonitorSetupView.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		74EFDCCE3BCA5E560B905B1D = {
+			isa = PBXBuildFile;
+			fileRef = BE081FB907E065410050DB7A;
+		};
+		F8356A90392AF707A63B84C4 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "VoltLane/Views/PairSettings.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		1111A2065F8BFCC2A9E988F1 = {
+			isa = PBXBuildFile;
+			fileRef = F8356A90392AF707A63B84C4;
+		};
+		DAB7D0C7AB27AACFD4CBE765 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "VoltLane/Views/PersonalPanel.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		FE1C7269CE66E6D96A343465 = {
+			isa = PBXBuildFile;
+			fileRef = DAB7D0C7AB27AACFD4CBE765;
+		};
+		6E622881E03902696A411D4D = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "VoltLane/Views/PersonalSignIn.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		FFD9CD2FF16E896A5800465C = {
+			isa = PBXBuildFile;
+			fileRef = 6E622881E03902696A411D4D;
+		};
+		6F13DBD26E6000EC63079CF4 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "VoltLane/Views/PlanEditor.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		012B44DC6838F2F92173353C = {
+			isa = PBXBuildFile;
+			fileRef = 6F13DBD26E6000EC63079CF4;
+		};
+		1BAA36D468E5D39CED752787 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "VoltLane/Views/Planner.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		6D0A74C1A35B0FA13998300A = {
+			isa = PBXBuildFile;
+			fileRef = 1BAA36D468E5D39CED752787;
+		};
+		FBA790401D9A6E4EE28484B7 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "VoltLane/Views/PlateStudio.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		A70BA8AB3684C752DE04524C = {
+			isa = PBXBuildFile;
+			fileRef = FBA790401D9A6E4EE28484B7;
+		};
+		0ABE00E20FB3B11D4166D7E5 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "VoltLane/Views/PulseViews.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		5BB4B621448400AA8245A963 = {
+			isa = PBXBuildFile;
+			fileRef = 0ABE00E20FB3B11D4166D7E5;
+		};
+		549F7CEC66B9ADD712C54295 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "VoltLane/Views/StageScroll.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		21C41768106FB158ED0C5D75 = {
+			isa = PBXBuildFile;
+			fileRef = 549F7CEC66B9ADD712C54295;
+		};
+		2F68939C4B3F5CDAB576013F = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "VoltLane/Views/Studio.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		82F6A1F4976676068CD82E22 = {
+			isa = PBXBuildFile;
+			fileRef = 2F68939C4B3F5CDAB576013F;
+		};
+		433A35B6FEBBDA25DCCA4BCA = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "VoltLane/Views/StudioPortrait.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		AC8C33E581C9A9A9D183F885 = {
+			isa = PBXBuildFile;
+			fileRef = 433A35B6FEBBDA25DCCA4BCA;
+		};
+		84E17CC203C89801607C2E06 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "VoltLane/Views/TeslaConnection.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		31AA095507A77DCCF7602A54 = {
+			isa = PBXBuildFile;
+			fileRef = 84E17CC203C89801607C2E06;
+		};
+		23A091B39B2F8C866127CDC0 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "VoltLane/Views/TeslaDesignPanel.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		8F980515F7290B6111798989 = {
+			isa = PBXBuildFile;
+			fileRef = 23A091B39B2F8C866127CDC0;
+		};
+		72681762C19D0317B0FFED09 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "VoltLane/Views/Travel.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		B8092A58CA3B31BFC1BBDB29 = {
+			isa = PBXBuildFile;
+			fileRef = 72681762C19D0317B0FFED09;
+		};
+		591A6316119026A15120D0C2 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "VoltLane/Views/VehicleHero.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		89B4D943DFB3E060AB3CD977 = {
+			isa = PBXBuildFile;
+			fileRef = 591A6316119026A15120D0C2;
+		};
+		2360AB7E199E4075A5CF8B72 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "VoltLane/Views/VehiclePanels.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		A356232012DAD1C20AE2A968 = {
+			isa = PBXBuildFile;
+			fileRef = 2360AB7E199E4075A5CF8B72;
+		};
+		EA4CA926716720C9BB5443E1 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "VoltLane/Views/WeekBrowser.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		BD8A81224C39C28CF496890F = {
+			isa = PBXBuildFile;
+			fileRef = EA4CA926716720C9BB5443E1;
+		};
+		A7E7900ABD24079085043752 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "VoltLane/Views/Welcome.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		2F8F30A87566F1450E74B20F = {
+			isa = PBXBuildFile;
+			fileRef = A7E7900ABD24079085043752;
+		};
+		7F7C0614A17095D9E579CE9B = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "VoltLane/Views/WheelCropEditor.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		D5628913E65AF2EED370544F = {
+			isa = PBXBuildFile;
+			fileRef = 7F7C0614A17095D9E579CE9B;
+		};
+		48998EF3E8A2C0CAC1F3C58B = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "VoltLane/Views/WheelStage.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		8D46B6B69CCF60E1D8BEEE6E = {
+			isa = PBXBuildFile;
+			fileRef = 48998EF3E8A2C0CAC1F3C58B;
+		};
+		6092EA97CC66839DF07236E6 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "VoltLane/Views/WheelWorkshop.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		5515F870FC9986D20F2B885C = {
+			isa = PBXBuildFile;
+			fileRef = 6092EA97CC66839DF07236E6;
+		};
+		6597294CB04B259B4CA28D0D = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "VoltLane/Views/WindowGlass.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		88D57C4A86C4D4DBA1208A63 = {
+			isa = PBXBuildFile;
+			fileRef = 6597294CB04B259B4CA28D0D;
+		};
+		EE1BE5733437A342DB961772 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "VoltLane/Views/WinterStudio.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		578879F965A284637900E60D = {
+			isa = PBXBuildFile;
+			fileRef = EE1BE5733437A342DB961772;
+		};
+		BD8D01A37218D4FF449C8D0C = {
+			isa = PBXGroup;
+			children = (
+				FD4B97E414CBA24A262E9DA3,
+				6B4711EFD8BF242173677A6C,
+				8206D8695F36EC31C92D4394,
+				A821F0208C64D9B0BB906EAA,
+				D32D6FBAC333CA2D08644FBB,
+				C1C3D9BD905CDC1C94B88B44,
+				D68CBBAAA11CF2361401D2E3,
+				556C2E5D3B72475B4880A921,
+				F1F459674ADD833515D4D61E,
+				AA6A86EB2867F959F9231A93,
+				3BD4F3037874071F255466C7,
+				089F180767471520BEBF93D4,
+				945DCC52362CB19FFE270471,
+				EB22F09207D6E22A163D171B,
+				BE081FB907E065410050DB7A,
+				F8356A90392AF707A63B84C4,
+				DAB7D0C7AB27AACFD4CBE765,
+				6E622881E03902696A411D4D,
+				6F13DBD26E6000EC63079CF4,
+				1BAA36D468E5D39CED752787,
+				FBA790401D9A6E4EE28484B7,
+				0ABE00E20FB3B11D4166D7E5,
+				549F7CEC66B9ADD712C54295,
+				2F68939C4B3F5CDAB576013F,
+				433A35B6FEBBDA25DCCA4BCA,
+				84E17CC203C89801607C2E06,
+				23A091B39B2F8C866127CDC0,
+				72681762C19D0317B0FFED09,
+				591A6316119026A15120D0C2,
+				2360AB7E199E4075A5CF8B72,
+				EA4CA926716720C9BB5443E1,
+				A7E7900ABD24079085043752,
+				7F7C0614A17095D9E579CE9B,
+				48998EF3E8A2C0CAC1F3C58B,
+				6092EA97CC66839DF07236E6,
+				6597294CB04B259B4CA28D0D,
+				EE1BE5733437A342DB961772,
+			);
+			name = Views;
+			sourceTree = "<group>";
+		};
+		772C1E819F431233A69C1B57 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "VoltLane/Panels/Board.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		C8DCC9C57225E48CAE360ED3 = {
+			isa = PBXBuildFile;
+			fileRef = 772C1E819F431233A69C1B57;
+		};
+		C6808C0D88613C82E2FB48C4 = {
+			isa = PBXGroup;
+			children = (
+				772C1E819F431233A69C1B57,
+			);
+			name = Panels;
+			sourceTree = "<group>";
+		};
+		8E72CDD0A3370E21AD56CE1E = {
+			isa = PBXFileReference;
+			lastKnownFileType = folder;
+			path = "VoltLane/Renderer";
+			sourceTree = SOURCE_ROOT;
+		};
+		A029FA14559D3A076DCDF52B = {
+			isa = PBXBuildFile;
+			fileRef = 8E72CDD0A3370E21AD56CE1E;
+		};
+		F4C2B7914646DB25BF08EEEC = {
+			isa = PBXFileReference;
+			lastKnownFileType = folder.assetcatalog;
+			path = "VoltLane/Assets/Assets.xcassets";
+			sourceTree = SOURCE_ROOT;
+		};
+		7524DAF2E85A0013697CB2FF = {
+			isa = PBXBuildFile;
+			fileRef = F4C2B7914646DB25BF08EEEC;
+		};
+		BE7E9DEECDD9E03EC4ACE8BD = {
+			isa = PBXFileReference;
+			lastKnownFileType = text.json.xcstrings;
+			path = "VoltLane/Localization/AppShortcuts.xcstrings";
+			sourceTree = SOURCE_ROOT;
+		};
+		20D00558615D0E5037F02A1D = {
+			isa = PBXBuildFile;
+			fileRef = BE7E9DEECDD9E03EC4ACE8BD;
+		};
+		D127FBB75B0C25B8EB4F2782 = {
+			isa = PBXFileReference;
+			lastKnownFileType = text.json.xcstrings;
+			path = "VoltLane/Localization/InfoPlist.xcstrings";
+			sourceTree = SOURCE_ROOT;
+		};
+		A1860BE76230D8DE3EE0350B = {
+			isa = PBXBuildFile;
+			fileRef = D127FBB75B0C25B8EB4F2782;
+		};
+		14693AE61A123ACD4FF849C6 = {
+			isa = PBXFileReference;
+			lastKnownFileType = text.json.xcstrings;
+			path = "VoltLane/Localization/Localizable.xcstrings";
+			sourceTree = SOURCE_ROOT;
+		};
+		19DF0679B59F487D1DF8C1D1 = {
+			isa = PBXBuildFile;
+			fileRef = 14693AE61A123ACD4FF849C6;
+		};
+		F61BC05C0653F0B49DDC878A = {
+			isa = PBXGroup;
+			children = (
+				BE7E9DEECDD9E03EC4ACE8BD,
+				D127FBB75B0C25B8EB4F2782,
+				14693AE61A123ACD4FF849C6,
+			);
+			name = Localization;
+			sourceTree = "<group>";
+		};
+		157D0D6106686421BB309474 = {
+			isa = PBXFileReference;
+			lastKnownFileType = text.plist.xml;
+			path = "Support/Info.plist";
+			sourceTree = SOURCE_ROOT;
+		};
+		23142B1509929664916FEE7D = {
+			isa = PBXFileReference;
+			lastKnownFileType = text.xml;
+			path = "Support/PrivacyInfo.xcprivacy";
+			sourceTree = SOURCE_ROOT;
+		};
+		BD88BD1856B6DB67C6458AB8 = {
+			isa = PBXBuildFile;
+			fileRef = 23142B1509929664916FEE7D;
+		};
+		D5F0E0FF66BDC941B8991ACC = {
+			isa = PBXFileReference;
+			lastKnownFileType = text.html;
+			path = "Support/Web/snowflake/return.html";
+			sourceTree = SOURCE_ROOT;
+		};
+		1679B68A2CB657881A6F6359 = {
+			isa = PBXBuildFile;
+			fileRef = D5F0E0FF66BDC941B8991ACC;
+		};
+		453E6DF48656029F2A6EBF02 = {
+			isa = PBXFileReference;
+			lastKnownFileType = folder;
+			path = "Support/Command";
+			sourceTree = SOURCE_ROOT;
+		};
+		ECFE29C64BE8FB8BE12D2433 = {
+			isa = PBXFileReference;
+			lastKnownFileType = folder;
+			path = CommandSDK;
+			sourceTree = SOURCE_ROOT;
+		};
+		CAF8D3C43E067E6325AAE482 = {
+			isa = PBXGroup;
+			children = (
+				157D0D6106686421BB309474,
+				23142B1509929664916FEE7D,
+				D5F0E0FF66BDC941B8991ACC,
+				453E6DF48656029F2A6EBF02,
+				ECFE29C64BE8FB8BE12D2433,
+			);
+			name = Support;
+			sourceTree = "<group>";
+		};
+		E9A9088829F1690F10FA75A7 = {
+			isa = PBXGroup;
+			children = (
+				907DD7AFE0327D2DC038FF90,
+				4B560796A10580304FC05D6B,
+				73D3EA32748B6B45853B9F03,
+				BD8D01A37218D4FF449C8D0C,
+				C6808C0D88613C82E2FB48C4,
+				8E72CDD0A3370E21AD56CE1E,
+				F4C2B7914646DB25BF08EEEC,
+				F61BC05C0653F0B49DDC878A,
+			);
+			name = VoltLane;
+			sourceTree = "<group>";
+		};
+		B9846B3A48B09C7624068DEE = {
+			isa = PBXFileReference;
+			lastKnownFileType = folder;
+			path = RenderSource;
+			sourceTree = SOURCE_ROOT;
+		};
+		B597A6782CCE494F90A4B43B = {
+			isa = PBXFileReference;
+			lastKnownFileType = folder;
+			path = Build;
+			sourceTree = SOURCE_ROOT;
+		};
+		0BA0E88AEBA8C8744231B984 = {
+			isa = PBXFileReference;
+			lastKnownFileType = folder;
+			path = Tests;
+			sourceTree = SOURCE_ROOT;
+		};
+		EE2C3F3D670930A429D09298 = {
+			isa = PBXFileReference;
+			lastKnownFileType = folder;
+			path = Designs;
+			sourceTree = SOURCE_ROOT;
+		};
+		41880A438E1EB875D6742600 = {
+			isa = PBXGroup;
+			children = (
+				B9846B3A48B09C7624068DEE,
+				B597A6782CCE494F90A4B43B,
+				0BA0E88AEBA8C8744231B984,
+				EE2C3F3D670930A429D09298,
+			);
+			name = Development;
+			sourceTree = "<group>";
+		};
+		69B4414B9EA879F7E0C44B70 = {
+			isa = PBXGroup;
+			children = (
+				E9A9088829F1690F10FA75A7,
+				CAF8D3C43E067E6325AAE482,
+				41880A438E1EB875D6742600,
+				5BA8B9F3744C5C4806FB46DD,
+				DA524C8391860DC2AB27F322,
+			);
+			sourceTree = "<group>";
+		};
+		E38A9720A807A5950E6ECCCE = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B99E50FDACF0F3DC02120BBC,
+				DC985F2DA016945C54CD796E,
+				05D3298CBF1E74C402533ACA,
+				528C4FABEE0FCEBF3E7B4658,
+				41C507E8CF624D08C80A133E,
+				CB655688C40C1C42D447D0F9,
+				A8B20AF13A2D58C4A5519334,
+				3643F56FE1232DA6E6D699AA,
+				C11D65791449EB69E04F320E,
+				8A404009C04AE6830B027F3E,
+				6D013DEEBA100B124A74634B,
+				2A850B38D322DDD539DA750A,
+				3883C811C23A1753C1071D8C,
+				C2E1CEFCC6673D5BA89D085B,
+				6A696510727138F59133B4D6,
+				7D8212891D6CCE97F7B2DA2D,
+				758CBE1DE6FCE5518355D8DC,
+				3D555016F104D4C80F6A6E96,
+				4DFF4E98AB84EEA6FBBF0B10,
+				67C5B2DA2337053DDEC6CF27,
+				7BB5E4D182B9837B83B681B3,
+				99283218222E44DBD87086E9,
+				AB5AEC4A53E8210F4F943603,
+				375568660A3A87696F6989AF,
+				F4B4D7047D3B45A6B69F45C1,
+				2EEA617D268B59FB960CBB37,
+				9D6AE8614785C0DE284B9C4F,
+				8D636C98ACF1F6A978A76C01,
+				BB6B0E8B3D077DD1084E8AFF,
+				4F5C9A4E93B2019FF882CAD1,
+				F13607C993B34D65657D1CBE,
+				F27F8F4A34C69AC96393FEF4,
+				51E93BE505FEF1C0A579FFD1,
+				0BCF3C441D5D9E18C361E2B0,
+				CDBB19A3B1F4324FBBD3F192,
+				7B658376EFD4D0DEC6EA2877,
+				9960C622E34896C5C38AAA98,
+				FD9226B7B8BB711B1E93F4F8,
+				5C693F37F17AE0BE7A2E36FB,
+				10A93297A0F8405EDF5ABA38,
+				26266A4AFCC5B2248A0F3E1C,
+				EA0C82643F88102BCC5F1AD9,
+				FA42D76C94025051B36D8388,
+				99CE12E16CE8189A1A988A87,
+				60B571236323559FD7FAE433,
+				05E5B2004273493049DAE29C,
+				BCBD906E655C4728B0F1218F,
+				5D601C7704BE8F01CF5D9EFD,
+				C7B9E9C0229A71E4C3456DA3,
+				493E17670451ED738A712D48,
+				9CC39C16F9062563D070A914,
+				3B9C453C1EBB9A4CEFD8199D,
+				6A84C48C8C02105237BE0C2E,
+				C43B4205878D0BC4409FC9DD,
+				A1D7CBE3245A6505A25DB58C,
+				687E96B16EB0D6BA56E21003,
+				FA969388F465833C712E70D9,
+				7B93CB73624A967CFC0DC26D,
+				D879BB054455F93C1BB1EBC1,
+				4A5869D51F865552BB93A7F8,
+				E0CCBCB454583B46BFE61ACC,
+				2B540DDB5E640897EE4A82ED,
+				44D39EE31D75A7E3E5EEB7D0,
+				B0F4E0D228BD7DEB38971FF2,
+				52E6727F69F731557EF79374,
+				CF20180C2BAEFD3CCAB81764,
+				D185DC8974BD1291C0D12ADE,
+				B482927284EB8B8CCE81C1BB,
+				EEFB97B8440D9D6D4513319F,
+				2DCFAE7BE9C9D36067355F2A,
+				395DB01B648F89CC91C579B7,
+				545B67730FD4ED3ACE8D36B2,
+				74EFDCCE3BCA5E560B905B1D,
+				1111A2065F8BFCC2A9E988F1,
+				FE1C7269CE66E6D96A343465,
+				FFD9CD2FF16E896A5800465C,
+				012B44DC6838F2F92173353C,
+				6D0A74C1A35B0FA13998300A,
+				A70BA8AB3684C752DE04524C,
+				5BB4B621448400AA8245A963,
+				21C41768106FB158ED0C5D75,
+				82F6A1F4976676068CD82E22,
+				AC8C33E581C9A9A9D183F885,
+				31AA095507A77DCCF7602A54,
+				8F980515F7290B6111798989,
+				B8092A58CA3B31BFC1BBDB29,
+				89B4D943DFB3E060AB3CD977,
+				A356232012DAD1C20AE2A968,
+				BD8A81224C39C28CF496890F,
+				2F8F30A87566F1450E74B20F,
+				D5628913E65AF2EED370544F,
+				8D46B6B69CCF60E1D8BEEE6E,
+				5515F870FC9986D20F2B885C,
+				88D57C4A86C4D4DBA1208A63,
+				578879F965A284637900E60D,
+				C8DCC9C57225E48CAE360ED3,
+				E0D51453509E48389B013559,
+				6132DF1C50B25E21F25CA2B8,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		8810B4630E096BD0DC5A1B5D = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		500820418C540A84F9AD5C1B = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A029FA14559D3A076DCDF52B,
+				7524DAF2E85A0013697CB2FF,
+				20D00558615D0E5037F02A1D,
+				A1860BE76230D8DE3EE0350B,
+				19DF0679B59F487D1DF8C1D1,
+				BD88BD1856B6DB67C6458AB8,
+				1679B68A2CB657881A6F6359,
+				81660F66CE017D0EC40F5FF4,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F05195BB698F822322807EA5 = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				SDKROOT = auto;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				SWIFT_VERSION = 5.0;
+				SWIFT_STRICT_CONCURRENCY = minimal;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_NO_COMMON_BLOCKS = YES;
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				ENABLE_TESTABILITY = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SWIFT_COMPILATION_MODE = singlefile;
+			};
+			name = Debug;
+		};
+		2180EEA5C0B921E3647B9D07 = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				SDKROOT = auto;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				SWIFT_VERSION = 5.0;
+				SWIFT_STRICT_CONCURRENCY = minimal;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_NO_COMMON_BLOCKS = YES;
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited)";
+				ENABLE_TESTABILITY = NO;
+				ONLY_ACTIVE_ARCH = NO;
+				SWIFT_COMPILATION_MODE = wholemodule;
+			};
+			name = Release;
+		};
+		8C3D275271921C21FCEB14E0 = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F05195BB698F822322807EA5,
+				2180EEA5C0B921E3647B9D07,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		F5910909C9F774E1F62B0A17 = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ARCHS = arm64;
+				SWIFT_OBJC_BRIDGING_HEADER = "Support/Command/SnowBridge.h";
+				LIBRARY_SEARCH_PATHS = (
+					"$(inherited)",
+					"\"$(SRCROOT)/Support/Command/$(PLATFORM_NAME)\"",
+				);
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-lSnowCommands",
+					"-framework",
+					Security,
+					"-framework",
+					CoreFoundation,
+					"-framework",
+					SystemConfiguration,
+				);
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				PRODUCT_BUNDLE_IDENTIFIER = org.example.voltlane;
+				CODE_SIGN_STYLE = Automatic;
+				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "-";
+				"CODE_SIGN_ENTITLEMENTS[sdk=iphone*]" = "Support/Status.entitlements";
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = "Support/Info.plist";
+				TARGETED_DEVICE_FAMILY = "1,2";
+				MARKETING_VERSION = 2.0;
+				CURRENT_PROJECT_VERSION = 24;
+				SWIFT_VERSION = 5.0;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = NO;
+				ENABLE_PREVIEWS = YES;
+				"ENABLE_HARDENED_RUNTIME[sdk=macosx*]" = YES;
+				PRINCIPAL_CLASS = UIApplication;
+				"PRINCIPAL_CLASS[sdk=macosx*]" = NSApplication;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+			};
+			name = Debug;
+		};
+		B8FCCD1547F4BE67A14C4800 = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ARCHS = arm64;
+				SWIFT_OBJC_BRIDGING_HEADER = "Support/Command/SnowBridge.h";
+				LIBRARY_SEARCH_PATHS = (
+					"$(inherited)",
+					"\"$(SRCROOT)/Support/Command/$(PLATFORM_NAME)\"",
+				);
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-lSnowCommands",
+					"-framework",
+					Security,
+					"-framework",
+					CoreFoundation,
+					"-framework",
+					SystemConfiguration,
+				);
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				PRODUCT_BUNDLE_IDENTIFIER = org.example.voltlane;
+				CODE_SIGN_STYLE = Automatic;
+				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "-";
+				"CODE_SIGN_ENTITLEMENTS[sdk=iphone*]" = "Support/Status.entitlements";
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = "Support/Info.plist";
+				TARGETED_DEVICE_FAMILY = "1,2";
+				MARKETING_VERSION = 2.0;
+				CURRENT_PROJECT_VERSION = 24;
+				SWIFT_VERSION = 5.0;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = NO;
+				ENABLE_PREVIEWS = YES;
+				"ENABLE_HARDENED_RUNTIME[sdk=macosx*]" = YES;
+				PRINCIPAL_CLASS = UIApplication;
+				"PRINCIPAL_CLASS[sdk=macosx*]" = NSApplication;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+			};
+			name = Release;
+		};
+		C5901869FDD5085CCA9DE529 = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F5910909C9F774E1F62B0A17,
+				B8FCCD1547F4BE67A14C4800,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		4E25D3D074B8C576F45B05C3 = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = C5901869FDD5085CCA9DE529;
+			buildPhases = (
+				E38A9720A807A5950E6ECCCE,
+				8810B4630E096BD0DC5A1B5D,
+				500820418C540A84F9AD5C1B,
+				9151D8477873DA3B2EA3F6CD,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				74287183F9BBC22897CBB011,
+			);
+			name = VoltLane;
+			productName = VoltLane;
+			productReference = CDA931666E10F2D137A43AD7;
+			productType = "com.apple.product-type.application";
+		};
+		DBA70BCBC56B8C220071B4AE = {
+			isa = PBXFileReference;
+			explicitFileType = "wrapper.app-extension";
+			includeInIndex = 0;
+			path = VoltLaneWidgets.appex;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		863380E57F87AE16F54C1C0F = {
+			isa = PBXBuildFile;
+			fileRef = 772C1E819F431233A69C1B57;
+		};
+		A78F6D3F4755D1AFFFE404FC = {
+			isa = PBXBuildFile;
+			fileRef = 23142B1509929664916FEE7D;
+		};
+		3B932DD02470CF889C00610E = {
+			isa = PBXFileReference;
+			lastKnownFileType = text.plist.xml;
+			path = "VoltLaneWidgets/Info.plist";
+			sourceTree = SOURCE_ROOT;
+		};
+		7CB573DE90630D1927CB377F = {
+			isa = PBXFileReference;
+			lastKnownFileType = text.plist.entitlements;
+			path = "Support/Status.entitlements";
+			sourceTree = SOURCE_ROOT;
+		};
+		BB16852BDC029EB471D8D2D6 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "VoltLaneWidgets/BoardViews.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		62B5F8881D9CC3BDDB6B6146 = {
+			isa = PBXBuildFile;
+			fileRef = BB16852BDC029EB471D8D2D6;
+		};
+		E0D51453509E48389B013559 = {
+			isa = PBXBuildFile;
+			fileRef = BB16852BDC029EB471D8D2D6;
+			platformFilter = ios;
+		};
+		E028D0718398040A189207F0 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "VoltLaneWidgets/LiveCard.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		3112DA098A0828F3E89ECBA1 = {
+			isa = PBXBuildFile;
+			fileRef = E028D0718398040A189207F0;
+		};
+		6132DF1C50B25E21F25CA2B8 = {
+			isa = PBXBuildFile;
+			fileRef = E028D0718398040A189207F0;
+			platformFilter = ios;
+		};
+		E626EF02452073D23E34E144 = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = "VoltLaneWidgets/Widgets.swift";
+			sourceTree = SOURCE_ROOT;
+		};
+		064F5946BC917C96C1303751 = {
+			isa = PBXBuildFile;
+			fileRef = E626EF02452073D23E34E144;
+		};
+		AF31B232F8CE4A7287A4ED43 = {
+			isa = PBXFileReference;
+			lastKnownFileType = image.png;
+			path = "VoltLane/Renderer/Poster.png";
+			sourceTree = SOURCE_ROOT;
+		};
+		8374668F1D183A6A03B1E29A = {
+			isa = PBXBuildFile;
+			fileRef = AF31B232F8CE4A7287A4ED43;
+		};
+		9E01C06A9F9D077874B75AF4 = {
+			isa = PBXFileReference;
+			lastKnownFileType = text.json.xcstrings;
+			path = "VoltLaneWidgets/Widget.xcstrings";
+			sourceTree = SOURCE_ROOT;
+		};
+		9AF1F4C52510BA2C5D80AFFB = {
+			isa = PBXBuildFile;
+			fileRef = 9E01C06A9F9D077874B75AF4;
+		};
+		81660F66CE017D0EC40F5FF4 = {
+			isa = PBXBuildFile;
+			fileRef = 9E01C06A9F9D077874B75AF4;
+			platformFilter = ios;
+		};
+		DA524C8391860DC2AB27F322 = {
+			isa = PBXGroup;
+			children = (
+				3B932DD02470CF889C00610E,
+				7CB573DE90630D1927CB377F,
+				BB16852BDC029EB471D8D2D6,
+				E028D0718398040A189207F0,
+				E626EF02452073D23E34E144,
+				AF31B232F8CE4A7287A4ED43,
+				9E01C06A9F9D077874B75AF4,
+			);
+			name = VoltLaneWidgets;
+			sourceTree = "<group>";
+		};
+		7D2E523689D526719ADA9C3D = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				863380E57F87AE16F54C1C0F,
+				62B5F8881D9CC3BDDB6B6146,
+				3112DA098A0828F3E89ECBA1,
+				064F5946BC917C96C1303751,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		0EB58BD24EA17C32A658961B = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		FD21A3213B6E84F2D863DF2B = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A78F6D3F4755D1AFFFE404FC,
+				8374668F1D183A6A03B1E29A,
+				9AF1F4C52510BA2C5D80AFFB,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B2F1545FE273AC4B475F2964 = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				SDKROOT = iphoneos;
+				ARCHS = arm64;
+				SWIFT_VERSION = 5.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = "VoltLaneWidgets/Info.plist";
+				PRODUCT_BUNDLE_IDENTIFIER = org.example.voltlane.status;
+				PRODUCT_NAME = VoltLaneWidgets;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				MARKETING_VERSION = 2.0;
+				CURRENT_PROJECT_VERSION = 24;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "VOLTLANE_WIDGET $(inherited)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+			};
+			name = Debug;
+		};
+		1ACA6DECE0155D91A65875EB = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				SDKROOT = iphoneos;
+				ARCHS = arm64;
+				SWIFT_VERSION = 5.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = "VoltLaneWidgets/Info.plist";
+				PRODUCT_BUNDLE_IDENTIFIER = org.example.voltlane.status;
+				PRODUCT_NAME = VoltLaneWidgets;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				MARKETING_VERSION = 2.0;
+				CURRENT_PROJECT_VERSION = 24;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "VOLTLANE_WIDGET $(inherited)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+			};
+			name = Release;
+		};
+		6809A7531D0DD34111730F87 = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B2F1545FE273AC4B475F2964,
+				1ACA6DECE0155D91A65875EB,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		54490428F4FA93F8E7AAED50 = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 6809A7531D0DD34111730F87;
+			buildPhases = (
+				7D2E523689D526719ADA9C3D,
+				0EB58BD24EA17C32A658961B,
+				FD21A3213B6E84F2D863DF2B,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = VoltLaneWidgets;
+			productName = VoltLaneWidgets;
+			productReference = DBA70BCBC56B8C220071B4AE;
+			productType = "com.apple.product-type.app-extension";
+		};
+		854BBDF50461C0E6950AB0D8 = {
+			isa = PBXContainerItemProxy;
+			containerPortal = D018F67D90D8BB5707775F2F;
+			proxyType = 1;
+			remoteGlobalIDString = 54490428F4FA93F8E7AAED50;
+			remoteInfo = VoltLaneWidgets;
+		};
+		74287183F9BBC22897CBB011 = {
+			isa = PBXTargetDependency;
+			target = 54490428F4FA93F8E7AAED50;
+			targetProxy = 854BBDF50461C0E6950AB0D8;
+			platformFilter = ios;
+		};
+		B70F5D36D553105B783DB870 = {
+			isa = PBXBuildFile;
+			fileRef = DBA70BCBC56B8C220071B4AE;
+			platformFilter = ios;
+			settings = {
+				ATTRIBUTES = (
+					RemoveHeadersOnCopy,
+				);
+			};
+		};
+		9151D8477873DA3B2EA3F6CD = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				B70F5D36D553105B783DB870,
+			);
+			name = "Embed Widget Extension";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D018F67D90D8BB5707775F2F = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					4E25D3D074B8C576F45B05C3 = {
+						CreatedOnToolsVersion = 16.0;
+						ProvisioningStyle = Automatic;
+					};
+					54490428F4FA93F8E7AAED50 = {
+						CreatedOnToolsVersion = 16.0;
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = 8C3D275271921C21FCEB14E0;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = de;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				de,
+				en,
+				fr,
+				es,
+				it,
+				nl,
+				pt,
+				Base,
+			);
+			mainGroup = 69B4414B9EA879F7E0C44B70;
+			productRefGroup = 5BA8B9F3744C5C4806FB46DD;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				4E25D3D074B8C576F45B05C3,
+				54490428F4FA93F8E7AAED50,
+			);
+		};
+	};
+	rootObject = D018F67D90D8BB5707775F2F;
+}

@@ -1,0 +1,29 @@
+{
+  "accent": "78E7CD",
+  "air": true,
+  "camera": "studio",
+  "carbon": true,
+  "format": "voltlane.design.v1",
+  "interior": "C0C0B9",
+  "lamps": true,
+  "light": "ice",
+  "nightMode": false,
+  "overview": [
+    "charge",
+    "climate",
+    "journeys",
+    "software",
+    "links"
+  ],
+  "paint": "F3F6FC",
+  "rims": "A3ABB3",
+  "satin": false,
+  "shortcuts": [
+    "lock",
+    "climate",
+    "charge",
+    "trunk"
+  ],
+  "tinted": false,
+  "trim": false
+}

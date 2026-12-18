@@ -1,0 +1,9 @@
+#!/bin/bash
+set -eu
+cd "$(dirname "$0")/.."
+cache="${MAC_CACHE:-$PWD/.build}"
+mkdir -p "$cache/logs" "$cache/swift"
+out="$cache/logs/mac-check"
+args=(-module-cache-path "$cache/swift" -swift-version 5 -target arm64-apple-macos14.0 -parse-as-library -module-name VoltLane)
+if ! /usr/bin/swiftc -typecheck -import-objc-header Support/Command/SnowBridge.h "${args[@]}" $(find VoltLane -name '*.swift'|sort) "$@" >"$out" 2>&1;then head -80 "$out";exit 1;fi
+head -18 "$out";echo "mac swift typecheck ok"

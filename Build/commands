@@ -1,0 +1,30 @@
+#!/bin/bash
+# Needs Xcode with iOS support and Go. Signed archives are not required.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+root=$PWD
+export PATH="$root/Build:$PATH" CC=command-clang CGO_ENABLED=1 GOARCH=arm64
+cd CommandSDK
+go mod download
+go mod verify
+for platform in macosx iphoneos iphonesimulator;do
+    export SNOW_PLATFORM="$platform"
+    export SNOW_SYSROOT="$(xcrun --sdk "$platform" --show-sdk-path)"
+    case "$platform" in
+      macosx) export GOOS=darwin SNOW_ARCH=arm64-apple-macos14.0 ;;
+      iphoneos) export GOOS=ios SNOW_ARCH=arm64-apple-ios17.0 ;;
+      iphonesimulator) export GOOS=ios SNOW_ARCH=arm64-apple-ios17.0-simulator ;;
+    esac
+    # Include the target triple in Go's cache key. Both iOS environments
+    # use GOOS=ios/arm64 but their Mach-O platform identifiers differ.
+    export CGO_CFLAGS="-O2 -target $SNOW_ARCH" CGO_LDFLAGS="-target $SNOW_ARCH"
+    echo "$platform · $SNOW_ARCH"
+    out="$root/Support/Command/$platform"
+    mkdir -p "$out"
+    go build -mod=readonly -buildmode=c-archive -buildvcs=false -trimpath -ldflags="-s -w" -o "$out/libSnowCommands.a" .
+    rm -f "$out/libSnowCommands.h"
+    xcrun ranlib "$out/libSnowCommands.a"
+    case "$platform" in macosx) sdk_id=1 ;; iphoneos) sdk_id=2 ;; iphonesimulator) sdk_id=7 ;; esac
+    found="$(xcrun otool -l "$out/libSnowCommands.a" | awk '$1=="platform"{print $2}' | sort -u)"
+    [[ "$found" = "$sdk_id" ]] || { echo "SDK mismatch for $platform" >&2; exit 1; }
+done

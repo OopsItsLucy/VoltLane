@@ -1,0 +1,28 @@
+#!/bin/bash
+# Compile only, without signing, installing an app or changing an Apple account.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+if [[ -z "${DEVELOPER_DIR:-}" || "${DEVELOPER_DIR:-}" == /Library/Developer/CommandLineTools ]];then
+    if [[ -d /Applications/Xcode.app/Contents/Developer ]];then
+        export DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer
+    else
+        echo 'Bitte Xcode mit der iOS-Plattform einrichten.' >&2;exit 1
+    fi
+fi
+if ! xcodebuild -checkFirstLaunchStatus > /dev/null 2>&1;then
+    echo 'Bitte Xcode einmal selbst öffnen, die Apple-Bedingungen prüfen und die Ersteinrichtung für iOS abschließen.' >&2
+    exit 1
+fi
+for sdk in iphoneos iphonesimulator;do
+    if ! xcrun --sdk "$sdk" --show-sdk-path >/dev/null 2>&1;then
+        echo 'Die iOS-Plattform fehlt. Öffne in Xcode die Einstellungen unter Components.' >&2
+        exit 1
+    fi
+done
+base="${1:-$PWD/.build/ios}"
+mkdir -p "$base"
+for dest in 'generic/platform=iOS Simulator' 'generic/platform=iOS';do
+    xcodebuild -project VoltLane.xcodeproj -scheme VoltLane -configuration Debug \
+        -derivedDataPath "$base" -destination "$dest" CODE_SIGNING_ALLOWED=NO build
+done
+echo 'Beide unsignierten Varianten wurden gebaut. Für die Installation auf einem iPhone in Xcode ein Team wählen.'

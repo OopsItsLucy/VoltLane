@@ -1,0 +1,38 @@
+#!/bin/bash
+# Simulator-only XCUITest. Generate the disposable project beside the
+# disposable derived data. No edits to personal Xcode signing settings.
+set -euo pipefail
+umask 077
+cd "$(dirname "$0")/.."
+if [[ -d /Applications/Xcode.app/Contents/Developer && ! -x "$(printenv DEVELOPER_DIR || true)/usr/bin/xcodebuild" ]];then
+    export DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer
+fi
+root=$(mktemp -d -t VoltLaneUI)
+sim=""
+cleanup_test_instance() {
+    if [ -n "$sim" ];then
+        xcrun simctl shutdown "$sim" >/dev/null 2>&1 || true
+        xcrun simctl delete "$sim" >/dev/null 2>&1 || true
+    fi
+    if [ -d "$root" ];then rm -rf -- "$root";fi
+}
+trap cleanup_test_instance EXIT
+mkdir -p "$root/src"
+cp -R Build Tests VoltLane VoltLaneWidgets Support "$root/src/"
+model="$(printenv VOLTLANE_UI_MODEL || true)"
+if [ -z "$model" ];then model='iPhone 17 Pro';fi
+device=$(xcrun simctl list devicetypes --json | python3 -c '
+import sys,json
+types=[i for i in json.load(sys.stdin)["devicetypes"] if i["name"]==sys.argv[1] and i["name"].startswith("iPhone")]
+if not types: raise SystemExit("Installiere zuerst eine passende iOS-Simulatorlaufzeit.")
+print(types[0]["identifier"])' "$model")
+sim=$(xcrun simctl create "VoltLane · UI-Test $$" "$device")
+echo "Prüfe VoltLane in einem neuen Simulator · $model"
+xcrun simctl boot "$sim"
+cd "$root/src"
+VOLTLANE_UI_TEST=1 python3 Build/project.py
+xcrun simctl bootstatus "$sim" -b >"$root/ready.log" 2>&1
+xcodebuild -project VoltLane.xcodeproj -scheme VoltLane -configuration "${VOLTLANE_UI_CONFIGURATION:-Debug}" \
+    -destination "id=$sim" -derivedDataPath "$root/derived" \
+    -parallel-testing-enabled NO -maximum-concurrent-test-simulator-destinations 1 \
+    COMPILER_INDEX_STORE_ENABLE=NO test "$@"
