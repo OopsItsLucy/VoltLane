@@ -1,0 +1,29 @@
+{
+  "accent": "FF9EBB",
+  "air": true,
+  "camera": "rear",
+  "carbon": true,
+  "format": "voltlane.design.v1",
+  "interior": "C0C0B9",
+  "lamps": true,
+  "light": "dusk",
+  "nightMode": false,
+  "overview": [
+    "charge",
+    "climate",
+    "journeys",
+    "software",
+    "links"
+  ],
+  "paint": "990D27",
+  "rims": "292A30",
+  "satin": false,
+  "shortcuts": [
+    "lock",
+    "media",
+    "charge",
+    "trunk"
+  ],
+  "tinted": false,
+  "trim": false
+}

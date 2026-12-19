@@ -1,0 +1,23 @@
+# Workstation-specific files
+.gradle/
+.idea/
+.kotlin/
+local.properties
+**/build/
+*.iml
+.externalNativeBuild/
+.cxx/
+*.apk
+*.aab
+*.idsig
+*.jks
+*.keystore
+*.pfx
+*.properties.local
+captures/
+# Shared sources get copied into an isolated build directory by tools/native.sh.
+CommandSDK/*
+!CommandSDK/bridge_android.c
+app/src/main/jniLibs/
+app/src/main/assets/studio/Studio.js
+app/src/main/assets/studio/Body-*.js

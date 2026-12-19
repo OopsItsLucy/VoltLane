@@ -2,11 +2,16 @@
   <img src="Docs/VoltLane.png" width="100%" alt="VoltLane 2.0 · Your 3D garage for iPhone and Mac">
 </p>
 
-<h1 align="center">VoltLane 2.0 Alpha · Build 24</h1>
+<h1 align="center">VoltLane 2.0 Alpha</h1>
 <p align="center">
   <b><a href="https://github.com/OopsItsLucy/VoltLane/releases/download/v2.0.0-alpha.24/VoltLane-2.0-macOS-Universal.dmg">↓ Download for Mac · Universal DMG</a></b> · <a href="Docs/Mac.md">Install &amp; verify</a> · <a href="https://github.com/OopsItsLucy/VoltLane/releases/tag/v2.0.0-alpha.24">Release notes</a> · <a href="#install-on-your-iphone">Build for iPhone</a>
 </p>
-<p align="center">macOS 14+ · Apple silicon &amp; Intel · iOS 17+ · Build with Xcode for iPhone</p>
+<p align="center">macOS 14+ · Apple silicon &amp; Intel · iOS 17+ · Build with Xcode for iPhone · Apple build 24</p>
+
+<p align="center">
+  <b><a href="https://github.com/OopsItsLucy/VoltLane/releases/download/v2.0.0-android-alpha.25/VoltLane-2.0-Android-Alpha-25.apk">↓ Download for Android · Signed APK</a></b> · <a href="Android/README.md">Install &amp; test</a> · <a href="Android/Testen.md">Deutsch</a> · <a href="https://github.com/OopsItsLucy/VoltLane/releases/tag/v2.0.0-android-alpha.25">Android alpha 25</a>
+</p>
+<p align="center">Android 8+ · ARM64 &amp; x86-64 · Offline demo · Optional diagnostics export</p>
 
 <p align="center">
   <a href="VoltLane/Renderer/Guide-en.md">English</a> ·
@@ -27,6 +32,15 @@
 
 **Start with the demo.** Explore the car, open a door, adjust the cabin and try a charging plan with simulated data. The demo needs no Tesla account, payment or vehicle connection. The screenshots above are from the iPhone simulator.
 
+**Android** · [Install the Android alpha](Android/README.md) and choose **Start demo**. The app combines native Android controls with the same 3D garage and command library. To report an issue, open **More → Diagnostics → Preview log**, review the text and choose **Save** or **Share**. [Android screenshots and testing notes](Android/TESTING.md) · [Android testen und Protokoll exportieren](Android/Testen.md)
+
+<p align="center">
+  <img width="23%" alt="Android dashboard" src="Docs/Android/Home.jpg">
+  <img width="23%" alt="Android cabin controls" src="Docs/Android/Climate.jpg">
+  <img width="23%" alt="Android charging animation" src="Docs/Android/Energy.jpg">
+  <img width="23%" alt="Android diagnostics and export" src="Docs/Android/Diag.jpg">
+</p>
+
 **Mac** · Open the [DMG](https://github.com/OopsItsLucy/VoltLane/releases/download/v2.0.0-alpha.24/VoltLane-2.0-macOS-Universal.dmg) and drag VoltLane into Applications. The demo runs without Xcode. This alpha has an ad hoc signature and lacks Apple notarization. macOS may block the first launch. [Check the file and read the installation notes](Docs/Mac.md).
 
 **Deutsch** · [Mac-Version laden](https://github.com/OopsItsLucy/VoltLane/releases/download/v2.0.0-alpha.24/VoltLane-2.0-macOS-Universal.dmg), VoltLane in „Programme“ ziehen und „Demo starten“ wählen. Für die Demo brauchst du weder Xcode noch ein Tesla-Konto. Die Alpha ist lokal signiert und hat keine Apple-Notarisierung. macOS kann den Start blockieren. [Installation und Prüfsumme](Docs/Mac.md#deutsch) · [iPhone selbst mit Xcode einrichten](#install-on-your-iphone) · [Anleitung auf Deutsch](Anleitung.md)
@@ -40,6 +54,12 @@
 - **Santa.** Try the snow scene in Studio. Automatic mode requires a recent Santa status from the vehicle. Some cars and data sources omit this field.
 
 ## Build from a clean checkout
+
+### Android
+
+Follow the [Android build guide](Android/README.md#build-from-a-clean-checkout) on macOS or Linux. Android preparation uses the shared scene, tests and Go adapter in this repository.
+
+### iPhone and Mac
 
 Use an Apple silicon Mac with a full Xcode installation, the iOS SDK and a simulator runtime. Install Python 3, Node.js with npm and Go 1.24 or newer. The first preparation downloads dependencies pinned by the npm lockfile and Go checksums.
 
@@ -59,9 +79,9 @@ Select the **VoltLane** scheme and **My Mac** or an iPhone simulator. Build and 
 
 ## Using a real vehicle
 
-Use **Connections** in the app and follow the [setup guide](VoltLane/Renderer/Guide-en.md). A live integration needs your own [Tesla Fleet API application](https://developer.tesla.com/docs/fleet-api/getting-started/what-is-fleet-api), permissions and domain. Follow the callback shown by your own build. Check the current [Fleet API pricing](https://developer.tesla.com/docs/fleet-api/billing-and-limits) before enabling it. This project has no shared Tesla credentials or central login service.
+Use **Connections** in the app and follow the [Apple setup guide](VoltLane/Renderer/Guide-en.md) or [Android setup guide](Android/README.md#connecting-a-real-vehicle-is-optional). Remote access over Fleet needs your own [Tesla Fleet API application](https://developer.tesla.com/docs/fleet-api/getting-started/what-is-fleet-api), permissions and domain. Follow the callback shown by your own build. Check the current [Fleet API pricing](https://developer.tesla.com/docs/fleet-api/billing-and-limits) before enabling it. This project has no shared Tesla credentials or central login service.
 
-Vehicle features vary with hardware, software, region and permissions. A separate local Bluetooth key on iPhone requires confirmation in the parked car. A driver key can confer significant access. Choose the read-only role if you only want data. The regular Tesla app and an independent physical key remain important. Never test controls while driving.
+Vehicle features vary with hardware, software, region and permissions. A separate local Bluetooth key on iPhone or Android requires confirmation in the parked car. A driver key can confer significant access. Choose the read-only role if you only want data. The regular Tesla app and an independent physical key remain important. Never test controls while driving.
 
 **Privacy.** Keep client secrets, private keys, device codes, pairing files and tokens out of the repository. Avoid sharing VINs, precise location, plates or private logs when reporting issues. The optional Not a Tesla App connection is unofficial and depends on the provider's page structure.
 
@@ -69,6 +89,7 @@ Vehicle features vary with hardware, software, region and permissions. A separat
 
 | Folder | Purpose |
 | --- | --- |
+| [Android](Android/README.md) | Native Kotlin and Jetpack Compose app, Android widget and notifications, JNI bridge and tester diagnostics |
 | VoltLane | Native SwiftUI app, connections, settings, rendering bridge and localized guides |
 | VoltLaneWidgets | WidgetKit and Live Activities |
 | RenderSource | Three.js scene, motion, model assets, tests and [3D credits](RenderSource/Quellen.md) |
