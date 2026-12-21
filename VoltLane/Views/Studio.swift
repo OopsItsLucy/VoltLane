@@ -411,14 +411,14 @@ struct StudioSurface: View {
                 return (knob.unit == "°F" ? (knob.value - 32) * 5 / 9 : knob.value) > current
             } ?? false
         var data: Fields = [
-            "paint": "#" + l.paint, "rims": "#" + l.wheels, "seats": "#" + l.seats,
+            "paint": "#" + l.paint, "rims": "#" + g.shownRimTint, "calipers": l.brakeFinish, "seats": "#" + l.seats,
             "studio": l.light.rawValue,
             "wheel": g.shownWheels.sceneValue,
             "series": g.shownBody.series.rawValue, "edition": g.shownBody.edition.rawValue,
             "satin": l.satin, "trim": g.shownTrim, "spoiler": g.shownLip, "tinted": l.tinted,
             "reduce": l.reduce || motion,
             "paused": !g.foreground || covered || g.studioWorkbench, "inDrawer": inDrawer,
-            "flash": g.flash, "lockEvent": g.lockFeedback, "markers": l.showMarkers && !g.welcome && !covered && g.page != .control,
+            "flash": g.flash, "lockEvent": g.lockFeedback, "unlocking": g.unlocking, "markers": l.showMarkers && !g.welcome && !covered && g.page != .control,
             "shot": g.serial, "angle": g.shot.rawValue, "replay": g.replay,
             "plugged": g.welcome ? false : (observed?.plugged ?? (v.plugged && !v.driving)),
             "charging": g.welcome ? false : (current ?? (v.charging && !v.driving)),
@@ -445,6 +445,7 @@ struct StudioSurface: View {
         data["winRL"] = v.flag(.winRL) == true
         data["winRR"] = v.flag(.winRR) == true
         data["locked"] = v.flag(.locked)
+        data["inGear"] = v.driving
         data["winter"] = g.showWinter
         data["plate"] = g.plateTitle
         data["plateArt"] = g.plateArt.sceneData
@@ -528,7 +529,7 @@ struct StudioSurface: View {
         #endif
         // The native editor can stay alive across keyboard and scroll layout
         // changes even when SwiftUI reuses its platform view unchanged.
-        .onChange(of: [g.look.paint, g.look.wheels, g.look.seats, g.plateTitle]) { _, _ in
+        .onChange(of: [g.look.paint, g.look.wheels, g.look.brakeFinish, g.look.seats, g.plateTitle]) { _, _ in
             if !covered && g.foreground { engine.update(params) }
         }
         .onChange(of: g.look.wheelModel) { _, _ in

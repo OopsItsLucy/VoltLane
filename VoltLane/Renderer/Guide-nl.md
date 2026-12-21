@@ -40,13 +40,13 @@ Onder **Ontwerp** pas je lak, velgen, stoelen, verlichting en spoiler aan. **Ken
 
 Houd een snelle actie ingedrukt om die te vervangen. Tik op de batterij om tussen percentage en bereik te wisselen. Een gedeeld ontwerp bevat geen namen, kentekens, ritgegevens of aanmeldingen.
 
-Open **Mijn studio → Ontwerp → Velgenstudio**. Kies een nagemaakte Model 3-velg bij **Standaardvelgen** of tik op **Uit foto**. Fotografeer één heel wiel recht van voren. Leg bij **Uitsnede aanpassen** de lijn op de metalen rand en het punt op de naaf. Een paar spaken telt als één herhaling. Stel diameter, diepte en kleur op het oog in. Bekijk de hele auto en tik op het vinkje. VoltLane bewaart en synchroniseert de berekende vorm. Kies de foto opnieuw om de uitsnede te wijzigen. Het origineel blijft buiten de ontwerpen en de wifisynchronisatie.
+Open **Mijn studio → Ontwerp → Velgenstudio**. Kies een velg van 18 tot 22 inch bij **Standaardvelgen** of tik op **Uit foto**. Fotografeer één heel wiel recht van voren. Leg bij **Uitsnede aanpassen** de lijn op de metalen rand en het punt op de naaf. Een paar spaken telt als één herhaling. Stel diameter, diepte en kleur op het oog in. Bekijk de hele auto en tik op het vinkje. VoltLane bewaart en synchroniseert de berekende vorm. Kies de foto opnieuw om de uitsnede te wijzigen. Het origineel blijft buiten de ontwerpen en de wifisynchronisatie.
 
-**Automatisch** zoekt beide randen van elke spaak. Kies **Recht** als rechte spaken golven, ook bij een opgeslagen velg. Kies **Fotocontour** voor gebogen of dubbele spaken. Controleer de diameter op de band. **Zilveren remklauwen** verandert alleen de weergave.
+**Automatisch** zoekt beide randen van elke spaak. Kies **Recht** als rechte spaken golven, ook bij een opgeslagen velg. Kies **Fotocontour** voor gebogen of dubbele spaken. Controleer de diameter op de band. Kies of meng een kleur voor de remklauwen. Met de ronde pijl herstel je de fabriekskleur. Bij het vergrendelen klappen de spiegels in de voorvertoning in.
 
 Kies bij **Van Tesla overnemen** voor **Uitlezen via Bluetooth** op de iPhone vlak bij de wakkere auto, of **Uitlezen via Tesla Fleet** op beide apparaten. Fleet kan kosten met zich meebrengen. Selecteer de juiste onderdelen en bevestig. De auto kent achteraf gemonteerde velgen en folie mogelijk niet. Alleen het model in VoltLane verandert.
 
-Met **Velg exporteren** bewaar je de velg uit je foto als een klein JSON-bestand. Open het via **Uit foto → Bestanden**. Met het vinkje verander je alleen de velgen. Lak, interieur en bediening blijven behouden.
+Met **Velg exporteren** bewaar je de velg uit je foto als een klein JSON-bestand. Open het via **Uit foto → Bestanden**. Met het vinkje pas je de velgen en de kleur van de remklauwen toe. Lak, interieur en bediening blijven behouden.
 
 ## Je ritten zonder Fleet-app
 
@@ -63,6 +63,8 @@ Kies in **Ritten** 7, 14 of 30 dagen. De laatste periode eindigt vandaag. Veeg n
 Kies in **Plannen** → **Vertrek** bijvoorbeeld 07:30 van maandag tot en met vrijdag. Geef aan wanneer je wilt vertrekken. Tesla bepaalt wanneer de cabine en de batterij worden voorbereid. Wil je van 22:00 tot 06:00 laden, kies dan **Laadtijd** → **Tijdvenster** en de dagen waarop het laden begint.
 
 Met **Opslaan als sjabloon** bewaar je maximaal 14 sjablonen op dit apparaat. Een herinnering komt op de ingestelde tijd of 15, 30 of 45 minuten eerder. Een melding start het laden of verwarmen niet. Demoplannen worden bij het opstarten hersteld.
+
+Kies vandaag en laat het laden over twee minuten beginnen om de demo te testen. Pas het schema toe op de demoauto. Houd de kabel aangesloten en de accu onder de laadlimiet. Als je terugkomt, verwerkt de simulatie de verstreken tijd.
 
 ### Bewaar een schema in de auto
 

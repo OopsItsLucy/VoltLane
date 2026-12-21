@@ -10,7 +10,7 @@ struct PairedPreferences: Codable, Equatable {
     var wheelModel: WheelDesign
     var plateStyle: PlateArt
     var bodyStyle: CoachworkChoice
-    var accent, paint, wheels, seats: String
+    var accent, paint, wheels, seats, calipers: String
     var studio: Studio
     var satin, spoiler, trim, tinted, lamps, air, night: Bool
     var markers, reduce, feedback, distanceFirst: Bool
@@ -26,6 +26,7 @@ struct PairedPreferences: Codable, Equatable {
         self.language = language.rawValue
         glass = look.glass
         wheelModel = look.wheelModel
+        calipers = look.calipers ?? ""
         plateStyle = look.plateStyle(for:profile)
         bodyStyle = look.shell(profile)
         (accent,paint,wheels,seats) = (look.accent,look.paint,look.wheels,look.seats)
@@ -41,7 +42,7 @@ struct PairedPreferences: Codable, Equatable {
         (first,second,third) = (.init(preset:slots[1]),.init(preset:slots[2]),.init(preset:slots[3]))
     }
     var valid: Bool {
-        guard AppLanguage(rawValue: language) != nil, wheelModel.valid, bodyStyle.valid, plateStyle.valid, (0...100).contains(glass),
+        guard calipers.isEmpty || DesignFile.hex(calipers), AppLanguage(rawValue: language) != nil, wheelModel.valid, bodyStyle.valid, plateStyle.valid, (0...100).contains(glass),
               name.count <= 24, name.utf8.count <= 180, name.rangeOfCharacter(from:.controlCharacters) == nil,
               plate == Look.plateText(plate), rate.isFinite && (0...2).contains(rate),
               goal.isFinite && (1000...120000).contains(goal),
@@ -51,6 +52,7 @@ struct PairedPreferences: Codable, Equatable {
     func applying(to base: Look, profile: String?) -> Look {
         var next = base
         next.wheelModel = wheelModel
+        next.calipers = calipers.isEmpty ? nil : calipers
         next.setShell(bodyStyle,for:profile)
         next.setPlateArt(plateStyle,for:profile)
         if next.glass != glass { next.glass = glass }
@@ -99,14 +101,14 @@ struct PreferenceVersions: Codable, Equatable {
     private(set) var items = [String: Field]()
     // Keep the 27-field payload understood by 1.6 intact. A 1.6 peer
     // ignores the new sibling; a missing field never overrides a local edit.
-    private enum CodingKeys: String, CodingKey { case version, items, glass, wheelModel, plateStyle, bodyStyle }
+    private enum CodingKeys: String, CodingKey { case version, items, glass, wheelModel, plateStyle, bodyStyle, calipers }
     init() {}
     init(from decoder: Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
         version = try c.decode(Int.self, forKey: .version)
         items = try c.decode([String: Field].self, forKey: .items)
         guard items["glass"] == nil, items["wheelModel"] == nil else { throw MergeError.invalid }
-        for key in [CodingKeys.plateStyle, .bodyStyle] {
+        for key in [CodingKeys.plateStyle, .bodyStyle, .calipers] {
             guard items[key.rawValue] == nil else { throw MergeError.invalid }
             if c.contains(key) {
                 items[key.rawValue] = try c.decode(Field.self,forKey:key)
@@ -130,6 +132,7 @@ struct PreferenceVersions: Codable, Equatable {
         var legacy = items
         let strength = legacy.removeValue(forKey: "glass")
         let wheel = legacy.removeValue(forKey: "wheelModel")
+        try c.encodeIfPresent(legacy.removeValue(forKey:"calipers"),forKey:.calipers)
         try c.encodeIfPresent(legacy.removeValue(forKey:"bodyStyle"),forKey:.bodyStyle)
         try c.encodeIfPresent(legacy.removeValue(forKey:"plateStyle"),forKey:.plateStyle)
         try c.encode(version, forKey: .version)

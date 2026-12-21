@@ -136,6 +136,16 @@ struct SessionView: View {
         .onChange(of: g.look.accent) { _,_ in DisplayPublisher.shared.refreshStyle(g) }
         .onChange(of: g.language) { _,_ in DisplayPublisher.shared.refreshStyle(g) }
         #endif
+        .task(id: scene == .active ? g.vehicle.nextDemoTick : nil) {
+            guard scene == .active, let due = g.vehicle.nextDemoTick else { return }
+            // Sleep only until the next simulated edge or a visible progress change.
+            // Switching vehicles, editing a plan or backgrounding cancels this task.
+            if due > Date() {
+                do { try await Task.sleep(for: .seconds(due.timeIntervalSinceNow)) } catch { return }
+            }
+            guard !Task.isCancelled, g.isDemo, g.vehicle.nextDemoTick == due else { return }
+            g.vehicle.advanceDemo(to: Date())
+        }
         .task(id: scene == .active) {
             guard scene == .active else { return }
             await g.run()

@@ -40,13 +40,13 @@ Sous **Style**, choisis la peinture, les jantes, les sièges, la lumière et le 
 
 Un appui long remplace un raccourci. Touche la batterie pour alterner entre autonomie et pourcentage. Le fichier de personnalisation exclut les noms, la plaque, les trajets et les connexions.
 
-Ouvre **Mon studio → Style → Atelier de jantes**. Choisis une réplique de Model 3 dans **Jantes de série** ou touche **Depuis une photo**. Prends une roue entière de face. Dans **Ajuster le cadrage**, place le contour sur le bord métallique et le point sur le moyeu. Une paire de branches compte pour une répétition. Ajuste le diamètre, la profondeur et la couleur à vue d’œil. Vérifie la voiture entière et valide avec la coche. VoltLane enregistre et synchronise la forme calculée. Pour modifier le cadrage, sélectionne à nouveau la photo. Elle reste hors des styles enregistrés et de la synchronisation Wi-Fi.
+Ouvre **Mon studio → Style → Atelier de jantes**. Choisis une jante de 18 à 22 pouces dans **Jantes de série** ou touche **Depuis une photo**. Prends une roue entière de face. Dans **Ajuster le cadrage**, place le contour sur le bord métallique et le point sur le moyeu. Une paire de branches compte pour une répétition. Ajuste le diamètre, la profondeur et la couleur à vue d’œil. Vérifie la voiture entière et valide avec la coche. VoltLane enregistre et synchronise la forme calculée. Pour modifier le cadrage, sélectionne à nouveau la photo. Elle reste hors des styles enregistrés et de la synchronisation Wi-Fi.
 
-Le mode **Automatique** recherche les deux bords de chaque branche. Choisis **Droites** si les branches droites semblent ondulées, même pour une jante déjà enregistrée. Utilise **Contour photo** pour les branches courbées ou doubles. Vérifie le diamètre sur le pneu. **Étriers argentés** modifie seulement le rendu.
+Le mode **Automatique** recherche les deux bords de chaque branche. Choisis **Droites** si les branches droites semblent ondulées, même pour une jante déjà enregistrée. Utilise **Contour photo** pour les branches courbées ou doubles. Vérifie le diamètre sur le pneu. Choisis ou crée la couleur des étriers de frein. La flèche circulaire rétablit la teinte de série. Au verrouillage, les rétroviseurs se rabattent uniquement dans l’aperçu.
 
 Dans **Importer de Tesla**, utilise **Lire via Bluetooth** sur l’iPhone près du véhicule éveillé ou **Lire via Tesla Fleet** sur les deux appareils. Fleet peut être payant. Sélectionne les éléments à reprendre et valide. La voiture peut ignorer les jantes ajoutées ou le film posé sur la carrosserie. Seul le modèle dans VoltLane change.
 
-Avec **Exporter la jante**, enregistre la jante issue de la photo au format JSON. Ouvre-la via **Depuis une photo → Fichiers**. La coche change uniquement les jantes et préserve la peinture, l’intérieur et les commandes.
+Avec **Exporter la jante**, enregistre la jante issue de la photo au format JSON. Ouvre-la via **Depuis une photo → Fichiers**. La coche applique les jantes et la teinte des étriers et préserve la peinture, l’intérieur et les commandes.
 
 ## Consulter tes trajets sans application Fleet
 
@@ -63,6 +63,8 @@ Dans **Trajets**, choisis 7, 14 ou 30 jours. La dernière période se termine au
 Dans **Planning** → **Départ**, sélectionne 07:30 du lundi au vendredi. Indique l’heure à laquelle tu veux partir. Tesla choisit quand préparer l’habitacle et la batterie. Pour recharger entre 22:00 et 06:00, choisis **Heure de charge** → **Créneau** et les jours de début.
 
 **Enregistrer comme modèle** conserve jusqu’à 14 modèles sur cet appareil. Un rappel peut arriver à l’heure prévue ou 15, 30 ou 45 minutes avant. Il ne lance ni le chauffage ni la recharge. Les horaires de démonstration sont réinitialisés à chaque démarrage.
+
+Pour tester la recharge en démo, choisis le jour même et un début dans deux minutes. Applique le programme à la voiture de démonstration. Laisse le câble branché et la batterie sous la limite de charge. La simulation tient compte du temps écoulé à ton retour.
 
 ### Enregistrer un horaire dans la voiture
 

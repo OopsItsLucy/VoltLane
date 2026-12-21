@@ -55,6 +55,36 @@ class DemoTests {
         ui{g->g.select(Route.DEMO);g.style(Look())}
         await("3D first paint",30000){Trace.report(app,false).contains("RENDER_SHOWN")}
     }
+    @Test fun demoChargeStartsOnTheForegroundClock(){
+        val wall=java.time.ZonedDateTime.now()
+        val due=wall.plusMinutes(if(wall.second>45)2 else 1).withSecond(0).withNano(0)
+        val minute=due.hour*60+due.minute
+        val p=Plan(charge=true,mask=127,start=minute,end=(minute+2)%1440,local=false)
+        var replay=0
+        ui{g->
+            g.go(Page.PLANS)
+            g.openPlan(p)
+            g.savePlan(p)
+            assertFalse("plugged and waiting",g.car.charging!=false)
+            assertEquals(due.toInstant().toEpochMilli(),g.car.demoClock?.nextStart)
+            replay=g.replay
+            g.go(Page.ENERGY)
+        }
+        await("wall clock did not start demo charging",90000){
+            var ready=false
+            ui{g->
+                if(g.car.charging==true){
+                    assertTrue(timeMs()>=due.toInstant().toEpochMilli())
+                    assertEquals(replay+1,g.replay)
+                    assertTrue(g.car.power!!>0)
+                    assertTrue(g.car.eta!!>timeMs())
+                    ready=true
+                }
+            }
+            ready
+        }
+        ui{g->g.quick("charge");assertEquals(false,g.car.charging)}
+    }
     @After fun finish(){
         if(::screen.isInitialized){
             ui{it.style(Look());it.go(Page.CAR)}

@@ -85,7 +85,7 @@ fun Plan.humanTime():String=if(charge){
         H(15)
         Row(M.fillMaxWidth(),horizontalArrangement=Arrangement.spacedBy(9.dp)){
             Chip(g,t("Abfahrt","Departure"),I.Add,true,M.weight(1f)){g.openPlan(Plan(local=!g.demo&&g.route!=Route.FLEET))}
-            Chip(g,t("Ladezeit","Charge time"),I.Add,true,M.weight(1f)){g.openPlan(Plan(charge=true,start=1320,end=360,local=!g.demo&&g.route!=Route.FLEET))}
+            Chip(g,t("Ladezeit","Charge time"),I.Add,true,M.weight(1f)){g.openPlan(Plan(charge=true,mask=if(g.demo)127 else 62,start=1320,end=360,local=!g.demo&&g.route!=Route.FLEET))}
         }
         H(14)
         Hint(if(g.demo)t("In der Demo testest du die Zeiten am Modell. Vorlagen und Erinnerungen bleiben auf diesem Gerät.","You’re testing schedules on the model. Templates and reminders stay on this device.")
@@ -148,7 +148,7 @@ fun Plan.humanTime():String=if(charge){
             }
         }
         Toggle(g,t("Aktiv","Enabled"),p.enabled,I.CheckCircleOutline){p=p.copy(enabled=it)}
-        Toggle(g,t("Einmalig","Once"),p.once,I.RepeatOne){p=p.copy(once=it,mask=if(it)1 shl(LocalDate.now().dayOfWeek.value%7)else 62)}
+        Toggle(g,t("Einmalig","Once"),p.once,I.RepeatOne){p=p.copy(once=it,mask=if(it)1 shl(LocalDate.now().dayOfWeek.value%7)else if(g.demo && p.charge)127 else 62)}
     }
     H(12)
     Row(M.fillMaxWidth(),horizontalArrangement=Arrangement.spacedBy(4.dp)){

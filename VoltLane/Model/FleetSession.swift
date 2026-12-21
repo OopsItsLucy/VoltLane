@@ -309,7 +309,7 @@ import Foundation
             if ticket.target == .software { installAttempt?.uncertain = false }
             record(ticket.title + L(" · Bestätigt"))
             if ticket.target == .flash { flash &+= 1 }
-            if ticket.target == .locked { lockFeedback &+= 1 }
+            if ticket.target == .locked { lockSignal(ticket) }
             status = L("Befehl bestätigt. Prüfe Fahrzeugstand …")
             lastOutcome = status
         } catch {

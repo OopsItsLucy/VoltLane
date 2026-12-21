@@ -40,13 +40,13 @@ Under **Design**, change paint, wheels, seats, lighting and spoiler. **Model lic
 
 Hold a quick action to replace it. Tap the battery to switch between range and percentage. A shared design file omits names, plates, driving data and sign-ins.
 
-Open **My studio → Design → Wheel studio**. Choose a Model 3 replica under **Factory wheels** or select **From photo**. Take a head-on photo of a single wheel with the whole rim in view. Use **Adjust framing** to align the outline with the metal rim and the dot with the hub. Count each pair of spokes as one repeat. Adjust diameter, depth and colour by eye. Check the full car and tap the checkmark to apply. VoltLane saves and syncs the calculated shape. To change the crop later, select the original again. Your picture stays out of saved designs and Wi-Fi sync.
+Open **My studio → Design → Wheel studio**. Choose an 18–22 inch wheel under **Factory wheels** or select **From photo**. Take a head-on photo of a single wheel with the whole rim in view. Use **Adjust framing** to align the outline with the metal rim and the dot with the hub. Count each pair of spokes as one repeat. Adjust diameter, depth and colour by eye. Check the full car and tap the checkmark to apply. VoltLane saves and syncs the calculated shape. To change the crop later, select the original again. Your picture stays out of saved designs and Wi-Fi sync.
 
-**Automatic** looks for both edges of each spoke. If straight spokes look wavy, select **Straight**. You can also fix a saved wheel this way. For curved blades and split spokes, choose **Photo outline**. Check the diameter on the tire. **Silver calipers** only changes the rendering.
+**Automatic** looks for both edges of each spoke. If straight spokes look wavy, select **Straight**. You can also fix a saved wheel this way. For curved blades and split spokes, choose **Photo outline**. Check the diameter on the tire. **Brake calipers** lets you choose or mix a color. The circular arrow restores the trim’s factory color. Locking folds the mirrors in the preview only.
 
 **Import from Tesla** previews the reported equipment. On an iPhone near the awake car, choose **Read via Bluetooth**. Both devices also offer **Read via Tesla Fleet**, which may incur fees. Select the matching details and confirm. The car may be unaware of aftermarket wheels or wraps. Only the VoltLane model changes.
 
-Use **Export wheel** to save a photo-based wheel as a small JSON file. In Wheel studio, use **From photo → Files** to open it. Tap the checkmark to apply just the wheels, keeping your paint, interior and controls.
+Use **Export wheel** to save a photo-based wheel as a small JSON file. In Wheel studio, use **From photo → Files** to open it. Tap the checkmark to apply the wheels and any caliper color changes, keeping your paint, interior and controls.
 
 ## Your trips without a Fleet app
 
@@ -63,6 +63,8 @@ In **Trips**, select 7, 14 or 30 days. The latest period ends today. Swipe right
 In **Schedule** → **Departure** choose 07:30 and Monday to Friday. Set the time you want to leave. Tesla decides when to condition the cabin and battery. For overnight charging choose **Charge time** → **Time window**, 22:00 to 06:00, and select the days on which charging starts.
 
 **Save as template** keeps up to 14 templates locally. A reminder can arrive at the chosen time or 15, 30 or 45 minutes earlier. It never starts heating or charging. Demo schedules reset on launch.
+
+To test charging in the demo, choose today, set the start two minutes ahead and apply the plan to the demo car. Leave the cable plugged in and the battery below the charge limit. The simulation catches up when you return to VoltLane.
 
 ### Save a schedule in the car
 

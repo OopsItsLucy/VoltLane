@@ -42,15 +42,33 @@ class InterchangeTests {
         assertTrue(runCatching{DesignCodec.load(obj,Look(),rims)}.isFailure)
     }
     @Test fun allFactoryRimsAndTrimsRoundTrip(){
-        assertTrue(rims.size>=23)
+        assertEquals(52,rims.size)
+        assertEquals(22,models.sumOf{it.variants.size})
+        assertEquals(50,wheelFamilies.size)
         rims.forEach{r->
             val l=phone.copy(wheel=r.id)
             assertEquals(l,apply(wire.encode(capture(l))))
         }
         models.forEach{model->model.variants.forEach{variant->
-            val l=phone.choose(model,variant)
+            val l=phone.copy(calipers="A20156").choose(model,variant)
+            assertEquals("A20156",l.calipers)
+            assertEquals(l,Look.read(l.asJson()))
+            assertEquals(model.family,wheelFamilies[l.displayedWheel])
+            assertEquals(if(variant in setOf("performance","plaid"))"D72129" else "DCE0E5",l.factoryBrake)
             assertEquals(l,apply(wire.encode(capture(l))))
         }}
+    }
+    @Test fun tintAndOlderDesignFrames(){
+        val custom=phone.copy(calipers="E8326F")
+        val exported=DesignCodec.export(custom,rims)
+        assertEquals("E8326F",DesignCodec.load(exported,phone,rims).calipers)
+        assertEquals("E8326F",apply(wire.encode(capture(custom))).calipers)
+        val frame=JSONObject(wire.encode(capture(custom)).decodeToString())
+        frame.remove("calipers")
+        assertEquals("",apply(frame.toString().encodeToByteArray()).calipers)
+        assertTrue(runCatching{DesignCodec.load(exported.put("calipers","BAD"),phone,rims)}.isFailure)
+        exported.remove("calipers")
+        assertEquals("",DesignCodec.load(exported,custom,rims).calipers)
     }
     @Test fun conflictPolicyIsPerField(){
         val phoneData=capture(phone)

@@ -151,7 +151,7 @@ struct OverlayView: View {
     // compact studio with the split layout, or the Mac window is resized.
     @ViewBuilder var body: some View {
         switch item {
-        case .wheelEditor: WheelWorkshop(original:g.look).privacySensitive()
+        case .wheelEditor: WheelWorkshop(original:g.wheelPreview).privacySensitive()
         case .designEditor: TeslaDesignPanel().privacySensitive()
         default: form
         }

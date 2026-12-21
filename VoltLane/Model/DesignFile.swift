@@ -9,6 +9,7 @@ struct DesignFile: Codable, Equatable, FileDocument {
     private let format: String
     var light: Studio
     var paint, rims, interior, accent: String
+    var calipers: String?
     var wheel: WheelDesign?
     var satin, carbon, trim, tinted, lamps, air, nightMode: Bool
     var camera: Shot
@@ -20,6 +21,7 @@ struct DesignFile: Codable, Equatable, FileDocument {
         light = l.environment
         paint = l.paint
         rims = l.wheels
+        calipers = l.calipers
         wheel = l.wheelModel.style == .standard ? nil : l.wheelModel
         interior = l.seats
         accent = l.accent
@@ -39,6 +41,7 @@ struct DesignFile: Codable, Equatable, FileDocument {
     }
     var valid: Bool {
         ["voltlane.design.v1", "snowflake.design.v1"].contains(format)
+            && calipers.map(Self.hex) != false
             && wheel?.valid != false
             && [paint, rims, interior].allSatisfy(Self.hex)
             && Look.colors.contains(where: { $0.1 == accent }) && Shot.views.contains(camera) && shortcuts.count == 4
@@ -49,6 +52,7 @@ struct DesignFile: Codable, Equatable, FileDocument {
         var l = base
         l.paint = paint
         l.wheels = rims
+        l.calipers = calipers
         l.wheelModel = wheel ?? WheelDesign()
         l.seats = interior
         l.accent = accent

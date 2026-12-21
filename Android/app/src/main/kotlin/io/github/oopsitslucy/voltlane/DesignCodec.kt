@@ -96,6 +96,7 @@ object DesignCodec {
             }
             bands.put(mapJson("n" to n,"finish" to 0,"z" to 0,"lean" to if(flat)0 else flip*4,"rows" to rows))
         }
+        require(w.getInt("diameter") in 18..20)
         return mapJson("size" to w.getInt("diameter"),"depth" to w.getInt("depth"),"straight" to flat,
             "silverBrake" to w.optBoolean("silverBrake",walls!=null),"studs" to true,"shell" to false,"covered" to false,"bands" to bands)
             .toString().also{require(WheelLab.valid(it))}
@@ -115,7 +116,7 @@ object DesignCodec {
             require(l.wheel=="photo")
             return mapJson("format" to WHEEL,"wheel" to w,"tint" to l.rims)
         }
-        return mapJson("format" to FORMAT,"light" to l.studio,"paint" to l.paint,"rims" to l.rims,"interior" to l.seats,
+        return mapJson("format" to FORMAT,"light" to l.studio,"paint" to l.paint,"rims" to l.rims,"calipers" to l.calipers.ifEmpty{null},"interior" to l.seats,
             "accent" to l.accent.takeIf{it in studioAccents}.orEmpty().ifEmpty{studioAccents[0]},"wheel" to w.takeIf{l.wheel!="standard"},
             "satin" to l.satin,"carbon" to l.spoiler,"trim" to l.trim,"tinted" to l.tinted,
             "lamps" to l.lights,"air" to l.fx,"nightMode" to l.night,"camera" to l.preferred,
@@ -137,6 +138,7 @@ object DesignCodec {
         require(quick.size==4 && quick.distinct().size==4 && quicks.containsAll(quick) && order.isNotEmpty() &&
             order.distinct().size==order.size && sections.containsAll(order)&&camera in defaultShots&&studio in mapNames&&accent in studioAccents)
         return applyWheel(j.optJSONObject("wheel"),l,options).copy(paint=color("paint"),seats=color("interior"),accent=accent,rims=color("rims"),
+            calipers=if(j.has("calipers"))color("calipers") else "",
             studio=studio,satin=j.getBoolean("satin"),spoiler=j.getBoolean("carbon"),trim=j.getBoolean("trim"),tinted=j.getBoolean("tinted"),
             lights=j.getBoolean("lamps"),fx=j.getBoolean("air"),night=j.getBoolean("nightMode"),preferred=camera,quick=quick,order=order,follow=false)
     }

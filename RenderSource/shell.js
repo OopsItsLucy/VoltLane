@@ -1,3 +1,4 @@
+import {splitGate} from './truckLights.js';
 import * as T from 'three';
 import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
 // Material and part codes are from our offline mesh preparation. Only
@@ -74,7 +75,7 @@ export function finishContact(m) {
  return m;
 }
 export function loadParts(shape,surface,attach){
- const [wheels,batches]=bodies.get(assetId(shape.id));
+ const [wheels,batches,legacyKit]=bodies.get(assetId(shape.id));
  const mat=(color,metalness=.1,roughness=.38,other)=>new T.MeshStandardMaterial({color,metalness,roughness,side:T.DoubleSide,...other});
  const materials={
    p:surface.paint,G:surface.roof,g:surface.glass,L:surface.leather,
@@ -87,7 +88,7 @@ export function loadParts(shape,surface,attach){
  };
  for(const [key,record] of Object.entries(batches)){
    const [owner,m]=key.split(':');
-   const geometry=unpack(record);
+   let geometry=unpack(record);
    let finish=materials[m]||materials.k;
    if(shape.nativeCabin&&m==='L')finish=surface.upholstery||surface.leather;
    if(shape.X&&m==='c')finish=surface.chrome;
@@ -100,18 +101,55 @@ export function loadParts(shape,surface,attach){
         if(z< -2.175&&x<.49&&y>.69)a.setZ(i,z+.155);
      }
    }
+   if(shape.asset==='X2'&&owner.startsWith('doorF')&&m==='b'){
+     const a=geometry.attributes.position;
+     for(let i=0;i<a.count;i++){
+       const x=Math.abs(a.getX(i)),y=a.getY(i),z=a.getZ(i);
+       if(x>.91&&y>1.054&&y<1.11&&z<-.89&&z> -1.02){
+          const t=T.MathUtils.smoothstep(x,.910,.953);
+          a.setZ(i,T.MathUtils.lerp(z,-.89+(z+.89)*.2,t));
+       }
+     }
+   }
    if(shape.id==='highland'&&m==='c'&&owner==='shell')finish=materials.d;
    if(shape.truck&&(m==='g'||m==='G'))finish=materials.b;
    if(shape.asset==='SA'&&['l','p','c'].includes(m)&&owner.startsWith('doorF')){
+     // Remove the duplicate metal casting. Retain the original stem
+     // as the anchor for the curved early-S housing fitted in mirrors.js.
+     if(m==='l'){geometry.dispose();continue}
      const points=geometry.attributes.position;
      for(let i=0;i<points.count;i++){
-       const x=points.getX(i);
-       if(Math.abs(x)>.968)points.setX(i,Math.sign(x)*(.968+(Math.abs(x)-.968)*.495));
+       const x=points.getX(i),z=points.getZ(i);
+       if(Math.abs(x)>.84 && z<-.405 && points.getY(i)>.977){
+         const weight=T.MathUtils.smoothstep(Math.abs(x),.84,.969);
+         points.setX(i,Math.sign(x)*(.84+(Math.abs(x)-.84)*.696));
+         points.setZ(i,T.MathUtils.lerp(z,-.584+(z+.584)*.706,weight));
+       }
      }
+   }
+   if(shape.truck&&owner==='trunk'){
+     const [gate,corners]=splitGate(geometry);
+     geometry=gate;
+     const rim=new T.Mesh(corners,finish);
+     rim.name='VLModel-corners:'+m;attach('shell',rim);
+   }
+   if(shape.truck&&key==='shell:r'){
+     // In this batch the front indicators share a material with the
+     // rear reflectors. They must not glow red with the tail lights.
+     const front=[],rear=[],z=geometry.attributes.position;
+     const index=geometry.index.array;
+     for(let i=0;i<index.length;i+=3){
+       (z.getZ(index[i])<0?front:rear).push(index[i],index[i+1],index[i+2]);
+     }
+     const amber=geometry.clone();amber.setIndex(front);
+     geometry.setIndex(rear);
+     const bezel=new T.Mesh(amber,materials.b);
+     bezel.name='VLModel-front-bezel';attach('shell',bezel);
    }
    if(geometry.attributes.contactShade && finish!==surface.leather)finishContact(finish);
    const item=new T.Mesh(geometry,finish);
    item.name='VLModel-'+key;
+   if(legacyKit&&owner.startsWith('doorF')&&m==='p')item.userData.mirrorKit=legacyKit;
    if(item.material.transparent)item.renderOrder=3;
    attach(owner,item);
  }

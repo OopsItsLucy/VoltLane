@@ -163,6 +163,7 @@ struct Telemetry {
     var motionEvidence: MotionEvidence?
     var preconditioning: Bool?
     var plans: ScheduleBook?
+    var demoCharge: DemoChargeClock?
     var isFresh: Bool {
         if isDemo { return true }
         guard !afterSubmission, connected, !snapshotOnly, source == .tesla, let capturedAt else { return false }
@@ -227,6 +228,7 @@ struct Telemetry {
         if chargeConflict { return L("Ladestatus unklar") }
         if charging { return L("Lädt") }
         if plugged, let n = battery, let l = val(.limit), n >= l { return L("Ladeziel erreicht") }
+        if isDemo, plugged, let start = demoCharge?.nextStart { return L("Ladebeginn") + " · " + timeLabel(start) }
         return plugged ? L("Angeschlossen") : flag(.plugged) == false ? L("Kabel getrennt") : L("Batterie")
     }
     var firmware: String? {

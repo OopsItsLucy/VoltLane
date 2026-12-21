@@ -63,7 +63,28 @@ checkGeometry();
 for(const [part,source] of brakes)assert.notEqual(part.material,source);
 kit.style(style);checkGeometry();
 for(const [part,source] of brakes)assert.equal(part.material,source);
-for(const broken of [null,undefined,'','{',Array(9700).join('0'),{},JSON.stringify({...spec,size:21}),
+// A colour change updates the brake material, never the rotating rim.
+for(const series of ['classic3','highland','originalY','juniper','classicS','refreshS','classicX','refreshX','truck']){
+ const a={...style,series,edition:'base'};
+ kit.style(a);
+ const brake=brakes[0][0],stock=brakes[0][1],face=faces()[0];
+ assert.notEqual(brake.material,stock);
+ for(const calipers of ['#AF31C2','#E7BF24','#000000']){
+   kit.style({...a,calipers});
+   const shader={uniforms:{},fragmentShader:'#include <map_fragment>'};
+   brake.material.onBeforeCompile(shader);
+   assert.equal(shader.uniforms.vlCaliper.value.getHexString(),calipers.slice(1).toLowerCase());
+   assert.equal(faces()[0],face);
+ }
+ const edition=series==='truck'?'beast':series.endsWith('X')||series.endsWith('S')?'plaid':'performance';
+ kit.style({...a,edition,calipers:''});
+ assert.equal(brake.material===stock,series!=='truck');
+ kit.style({...a,edition,calipers:'#43D057'});
+ assert.notEqual(brake.material,stock);
+ kit.style({...a,edition,calipers:'anything else'});
+ assert.equal(brake.material===stock,series!=='truck');
+}
+for(const broken of [null,undefined,'','{',Array(9700).join('0'),{},JSON.stringify({...spec,size:23}),
  JSON.stringify({...spec,straight:1}),JSON.stringify({...spec,silverBrake:'yes'}),
  JSON.stringify({...spec,straight:true,bands:[band,band]}),
  JSON.stringify({...spec,bands:[{...band,n:99}]}),JSON.stringify({...spec,bands:[{...band,rows:[]}]}),

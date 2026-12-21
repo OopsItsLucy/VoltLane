@@ -62,16 +62,23 @@ struct BodyFit: Codable, Equatable {
         if edition != .base { tail += (tail.isEmpty ? "" : " · ") + edition.name }
         return series.family + (tail.isEmpty ? "" : " · " + tail)
     }
+    var factoryBrake: String {
+        edition == .performance || edition == .plaid ? "D72129" : "DCE0E5"
+    }
     var recommendedWheel: WheelStyle {
         switch series {
         case .classic3: return edition == .performance ? .stiletto20 : .aeroCover
         case .highland: return edition == .performance ? .warp20 : .photonCover
-        case .originalY: return edition == .performance ? .uberturbine : .geminiCover
-        case .standardY: return .aeroRefresh
-        case .juniper, .longY: return edition == .performance ? .warpAero : .geminiDark
-        case .classicS, .classicX, .noseS: return .turbine13
-        case .refreshS, .refreshX: return edition == .plaid ? .turbine13 : .novaDark
-        case .truck: return .prismataCover
+        case .originalY: return edition == .performance ? .uberturbine21 : .geminiCoverY
+        case .juniper: return edition == .performance ? .arachnidY : .crossflow
+        case .standardY: return .aperture
+        case .longY: return .machina19
+        case .noseS: return edition == .performance ? .turbine21 : .cyclone
+        case .classicS: return edition == .performance ? .twinTurbine : .slipstream19
+        case .refreshS: return edition == .plaid ? .arachnidS : .tempest
+        case .classicX: return edition == .performance ? .turbine22 : .slipstream20
+        case .refreshX: return edition == .plaid ? .turbineBlack22 : .cyberstream
+        case .truck: return edition == .beast ? .cyberCover : .core20
         }
     }
 
@@ -94,18 +101,18 @@ struct BodyFit: Codable, Equatable {
         let plaid = ["plaid","plaidplus"].contains(trim)
         switch chars[3] {
         case "3":
-            let modern = family.contains("highland") || wheels.hasPrefix("photon") || wheels.hasPrefix("warp") ||
-                wheels.hasPrefix("nova") || motor == "T" || (year ?? 0) >= 2024
+            let modern = family.contains("highland") ||
+                ["photon","warp","nova","glider","helix","prismata","wishbone"].contains(where:{ wheels.hasPrefix($0) }) || motor == "T" || (year ?? 0) >= 2024
             return .init(series:modern ? .highland : .classic3,
                          edition:perf || motor == "C" || motor == "T" ? .performance : .base)
         case "Y":
             let premium = family.contains("juniper") || family == "modelyrefresh" ||
-                ["crossflow","helix","helix2","araxy","spider","m53","machina","supernova"].contains(where:{ wheels.hasPrefix($0) })
-            let legacy = wheels.hasPrefix("gemini") || wheels.hasPrefix("induction") || wheels.hasPrefix("uberturbine")
+                ["crossflow","helix","helix2","araxy","arachnid","spider","m53","machina","supernova"].contains(where:{ wheels.hasPrefix($0) })
+            let legacy = ["gemini","induction","uberturbine","apollo"].contains(where:{ wheels.hasPrefix($0) })
             let modern = premium || (!legacy && (year ?? 0) >= 2025)
             let performance = perf || motor == "F" || motor == "L"
             if !performance {
-                if ["modelyl","modelylong","juniperl"].contains(family) { return .init(series:.longY) }
+                if ["modelyl","modelylong","juniperl"].contains(family) || wheels.hasPrefix("machina") { return .init(series:.longY) }
                 if family == "modelystandard" || family == "juniperstandard" ||
                    wheels.hasPrefix("aperture") || (modern && ["standard","standardrangebase"].contains(trim)) {
                     return .init(series:.standardY)
@@ -134,13 +141,15 @@ struct CoachworkChoice: Codable, Equatable {
 struct BodyEvidence: Codable, Equatable {
     var fit: BodyFit
     var wheel: WheelStyle?
+    var darkTrim: Bool?
     var lip: Bool?
     var rightHandDrive: Bool?
     init?(_ vin: String, _ config: Fields?) {
         guard let config, !config.isEmpty, let fit = BodyFit.inferred(vin,config:config) else { return nil }
         self.fit = fit
-        let appearance = VehicleStyle(config, model3: fit.series.family == "Model 3")
+        let appearance = VehicleStyle(config, model3: fit.series.family == "Model 3", family: fit.series.family)
         wheel = appearance?.wheels
+        darkTrim = appearance?.trim
         lip = appearance?.spoiler
         rightHandDrive = config["rhd"] as? Bool
     }
@@ -197,17 +206,34 @@ extension Look {
         return studioShell.selection == nil && bodyEvidence?.lip == true
     }
     var shownTrim: Bool {
-        studioShell.blackTrim ?? shownBody.series.darkTrim
+        studioShell.blackTrim ?? (studioShell.selection == nil ? bodyEvidence?.darkTrim : nil) ?? shownBody.series.darkTrim
     }
     var shownWheels: WheelDesign {
         if look.wheelModel.style != .standard { return look.wheelModel }
         if let wheel = bodyEvidence?.wheel, studioShell.selection == nil { return WheelDesign(wheel) }
-        if shownBody == BodyFit(series:.classic3) { return look.wheelModel }
         return WheelDesign(shownBody.recommendedWheel)
+    }
+    var shownRimTint: String {
+        look.wheelModel.style == .standard && look.wheels == WheelStyle.standard.tint
+            ? shownWheels.style.tint : look.wheels
+    }
+    var wheelPreview: Look {
+        var copy = look
+        copy.wheelModel = shownWheels
+        copy.wheels = shownRimTint
+        return copy
+    }
+    func restoreFactoryWheels() {
+        var copy = look
+        copy.wheelModel = WheelDesign()
+        copy.wheels = WheelStyle.standard.tint
+        look = copy
     }
     func chooseBody(_ display: BodyFit?) {
         guard display?.valid != false else { return }
+        let changed = studioShell.selection != display
         studioShell = CoachworkChoice(selection:display, winter:studioShell.winter)
+        if changed && look.wheelModel.style != .photo { restoreFactoryWheels() }
         camera(.studio)
     }
 }

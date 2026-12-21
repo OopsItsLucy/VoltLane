@@ -1,4 +1,5 @@
 import {build} from 'esbuild';
+import {legacyMirror} from './legacyMirror.mjs';
 import {readFileSync as read,writeFileSync as write,mkdirSync} from 'node:fs';
 import {dirname,join} from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -15,7 +16,12 @@ const result=await build({absWorkingDir:cwd,entryPoints:['driver.js'],bundle:tru
 write(folder+'Studio.js','/*!\n'+license+'\n*/\n'+result.outputFiles[0].text);
 write(folder+'Studio.html',read('Studio.html'));
 for(const id of ['X2','XF','Y','J','HL','CT','SA','SP']){
- const mesh=read('Shapes/'+id+'.vlm','utf8');
+ let mesh=read('Shapes/'+id+'.vlm','utf8');
+ if(id==='SA'){
+   const early=JSON.parse(mesh);
+   early.push(await legacyMirror(JSON.parse(read('Shapes/SP.vlm','utf8'))));
+   mesh=JSON.stringify(early);
+ }
  write(folder+'Body-'+id+'.js','/* See Lizenzen.txt */ globalThis.VLModel'+id+'='+mesh+';');
 }
 write(folder+'Report.js',read('Report.js'));

@@ -2,7 +2,9 @@ import {studio,makeShadow} from './photometry.js';
 import {sleigh} from './winter.js';
 import {coachworks} from './coach.js';
 import {finishContact} from './shell.js';
+import {mirrorTarget,neutralMirrors} from './mirrors.js';
 import {lightEvents} from './feedback.js';
+import {shieldSignals} from './signals.js';
 import {makeDrive} from './driving.js';
 import * as T from 'three';
 import {tiltDelta,idleOrbit,returnEase} from './orbit.js';
@@ -98,7 +100,8 @@ export async function makeScene(host,onError){
   returning=null;target=angle;el=elevation;goalScale=userScale;
  }
  const acceptLights=lightEvents();
- let indicatorsAt=-10000,flashAt=-10000,pan=new Map(),startPinch=null;
+ let folding=0,foldTarget=0,foldSeries;
+ let unlocking=false,indicatorsAt=-10000,flashAt=-10000,pan=new Map(),startPinch=null;
  const styles={
   midnight:[0xb6d5ff,1.08,0x899fed,3.4,.60,.83],
   ice:[0xfff5ec,1.12,0xb4cdfd,1.95,.79,.862],
@@ -118,6 +121,9 @@ export async function makeScene(host,onError){
   surface.paint.clearcoat=o.satin?.14:.78;
   surface.paint.clearcoatRoughness=o.satin?.39:.127;
   surface.rim.color.set(o.rims??'#8c949d');
+  const changed=foldSeries!==o.series;
+  foldTarget=mirrorTarget(o,changed?0:foldTarget);
+  if(changed){folding=foldTarget;foldSeries=o.series}
   coach.set(o);shadow.fit(coach.shape);
   driving.kit.style(o);
   surface.leather.color.set(o.seats??'#c0c0b9');
@@ -128,7 +134,7 @@ export async function makeScene(host,onError){
   scene.environmentIntensity=e;r.toneMappingExposure=f;
   const event=acceptLights(o);
   if(event.flash)flashAt=performance.now();
-  if(event.lock)indicatorsAt=performance.now();
+  if(event.lock){indicatorsAt=performance.now();unlocking=o.unlocking??(o.locked===false)}
   if(paused||still)indicatorsAt=flashAt=-10000;
   if(paused){cancelAnimationFrame(frame);frame=0;clearTimeout(timer)}else request();
  }
@@ -182,8 +188,9 @@ export async function makeScene(host,onError){
    angle=approach(angle,target);elevation=approach(elevation,el);
   }
   for(const h of hinges)if(h.node){h.p=approach(h.p,data[h.key]===true?1:0);h.node.rotation[h.axis]=h.init+h.p*h.angle}
-  coach.animate();
-  const extra=details(now,dt,data,reduce,approach,angle,lamp,indicatorsAt);
+  folding=approach(folding,foldTarget);
+  coach.animate(folding);
+  const extra=details(now,dt,data,reduce,approach,angle,lamp,indicatorsAt,unlocking);
   const keepAnimating=cabin(now,data,reduce,approach);
   near=home?T.MathUtils.lerp(home.near,detail?1:0,travel):approach(near,detail?1:0);
   const up=data.frunk||data.trunk||data.doorFL||data.doorFR||data.doorRL||data.doorRR;
@@ -228,6 +235,7 @@ export async function makeScene(host,onError){
   const pitchAtPlate=elevation+plateFocus*(coach.shape.fixedPlate?0:bootHinge?.p||0)*1.02;
   camera.position.set(Math.sin(angle)*10*Math.cos(pitchAtPlate),10*Math.sin(pitchAtPlate),-Math.cos(angle)*10*Math.cos(pitchAtPlate)).add(look);
   camera.lookAt(look);
+  shieldSignals(surface,camera,look);
   if(preview)preview.draw(fullQuality);
   else if(winter){
     const signature=[data.series,data.edition,data.spoiler,data.paint,data.seats].join('|');
@@ -380,7 +388,8 @@ export async function makeScene(host,onError){
    for(const hinge of hinges)if(hinge.node){
     coach.neutral(body,hinge);
    }
-   body.traverse(o=>{if(o.name.includes('platnomor'))o.visible=false});
+   neutralMirrors(body);
+   body.traverse(o=>{if(o.name.includes('platnomor')||/^VoltLane(Rear|Front|Lower)Turn$/.test(o.name))o.visible=false});
    for(const part of scene.children)if(['VoltLaneAxle','VoltLaneCaliperMount'].includes(part.name)){
     const copy=part.clone(true);stage.add(copy);
     if(copy.name==='VoltLaneAxle')copy.rotation.x=0;

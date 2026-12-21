@@ -127,7 +127,6 @@ struct WheelAdjustments: View {
                 L("Speichenbreite"), Binding(get: { 16 - model.threshold }, set: { model.threshold = 16 - $0 }), 4...12)
             if !model.isStraight { SwitchLine(L("Hell und dunkel tauschen"), $model.invert) }
             SwitchLine(L("Spiegeln"), $model.mirror)
-            SwitchLine(L("Silberne Bremssättel"), Binding(get: { model.hasSilverBrake }, set: { model.silverBrake = $0 }))
         }
     }
     private func slider(_ label: String, _ value: Binding<Int>, _ range: ClosedRange<Int>) -> some View {

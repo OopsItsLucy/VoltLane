@@ -135,12 +135,11 @@ import org.json.JSONObject
     var inches by remember{mutableIntStateOf(19)}
     var depth by remember{mutableIntStateOf(40)}
     var flat by remember{mutableStateOf(true)}
-    var silver by remember{mutableStateOf(false)}
     val l=g.look
-    val current=g.wheels.firstOrNull{it.id==l.wheel}
+    val current=g.wheels.firstOrNull{it.id==l.displayedWheel}
     val img=pic
     fun apply(manualTint:String?=null){
-        val form=WheelLab.shape(n,phase.toDouble(),breadth.toDouble(),bend.toDouble(),inches,depth,flat,silver)
+        val form=WheelLab.shape(n,phase.toDouble(),breadth.toDouble(),bend.toDouble(),inches,depth,flat,false)
         if(WheelLab.valid(form))g.style(g.look.copy(wheel="photo",photoWheel=form,rims=manualTint?:g.look.rims,follow=false))
     }
     fun scan(b:Bitmap,auto:Boolean){
@@ -152,16 +151,28 @@ import org.json.JSONObject
         }
     }
     Row(verticalAlignment=Alignment.CenterVertically){
-        Ink(current?.title?:t("Eigene Felge","Custom wheel"),19,weight=FontWeight.Bold,mod=M.weight(1f),lines=2)
+        Ink(current?.label?:t("Eigene Felge","Custom wheel"),19,weight=FontWeight.Bold,mod=M.weight(1f),lines=2)
         PhotoButton(g,t("Aus Foto","From photo")){pic=it;scan(it,true)}
     }
+    BrakeSwatches(g)
     H(9)
     if(img==null){
-        Picker(g,listOf("all" to t("Alle","All"),"18" to "18″","19" to "19″","20" to "20″"),profile){profile=it}
-        val group=g.wheels.filter{profile=="all" || json(it.form).optInt("size").toString()==profile}
-        group.chunked(2).forEach{row->
-            Row(M.fillMaxWidth().padding(vertical=4.dp),horizontalArrangement=Arrangement.spacedBy(8.dp)){
-                row.forEach{rim->Chip(g,rim.title,on=rim.id==l.wheel,mod=M.weight(1f)){g.style(l.copy(wheel=rim.id,rims=rim.tint,follow=false))}}
+        Chip(g,t("Serienfelgen","Factory wheels")+" · "+l.model.family,I.Refresh,on=l.wheel=="standard"){
+            g.style(l.copy(wheel="standard",rims="A3ABB3",follow=false))
+        }
+        Picker(g,listOf("all" to t("Alle","All"))+(18..22).map{it.toString() to "$it″"},profile){profile=it}
+        val groups=g.wheels.filter{it.id!="standard" && (profile=="all" || it.diameter.toString()==profile)}
+            .groupBy{wheelFamilies[it.id]?:"VoltLane"}
+        groups.keys.sortedBy{if(it==l.model.family)0 else 1}.forEach{family->
+            H(12)
+            Ink(family,16,weight=FontWeight.SemiBold)
+            groups.getValue(family).chunked(2).forEach{row->
+                Row(M.fillMaxWidth().padding(vertical=4.dp),horizontalArrangement=Arrangement.spacedBy(8.dp)){
+                    row.forEach{rim->Chip(g,rim.label,on=rim.id==l.displayedWheel,mod=M.weight(1f)){
+                        g.style(l.copy(wheel=rim.id,rims=rim.tint,follow=false))
+                    }}
+                    if(row.size==1)Spacer(M.weight(1f))
+                }
             }
         }
         if(l.photoWheel.isNotEmpty())Item(I.Star,t("Eigene Felge","Custom wheel")){g.style(l.copy(wheel="photo"))}
@@ -196,10 +207,9 @@ import org.json.JSONObject
         if(!flat)Slide(g,t("Schwung","Curve"),bend*100,-80f..80f,1f){bend=it/100;apply()}
         Slide(g,t("Tiefe","Depth"),depth.toFloat(),0f..100f,1f){depth=it.toInt();apply()}
         Picker(g,listOf("18" to "18″","19" to "19″","20" to "20″"),inches.toString()){inches=it.toInt();apply()}
-        Toggle(g,t("Silberne Bremse","Silver caliper"),silver){silver=it;apply()}
         Item(I.Check,t("Auswahl behalten","Keep selection")){pic=null}
     }
-    GarageColor(g,t("Felgenfarbe","Wheel color"),l.rims){g.style(l.copy(rims=it))}
+    GarageColor(g,t("Felgenfarbe","Wheel color"),l.displayedRims){g.style(l.copy(wheel=l.displayedWheel,rims=it))}
     H()
     Hint(t("Die 3D-Form ist eine Annäherung. Das Originalbild bleibt auf dem Gerät.","The 3D shape is an approximation. The original photo stays on this device."))
     H();DesignExchange(g,true)

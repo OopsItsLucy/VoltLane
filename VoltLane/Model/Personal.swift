@@ -178,6 +178,9 @@ struct Look: Codable, Equatable {
     var environment: Studio = .ice
     var paint = "F3F6FC"
     var wheels = "A3ABB3"
+    // A missing value follows the brake package, even as the vehicle changes.
+    var calipers: String?
+    var brakeFinish: String { calipers.map { "#" + $0 } ?? "" }
     private var wheelStorage: WheelDesign?
     var wheelModel: WheelDesign {
         get { wheelStorage ?? WheelDesign() }

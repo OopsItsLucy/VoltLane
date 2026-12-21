@@ -213,6 +213,59 @@ extension Check {
         demo.simulate(mock)
         check(demo.plans?.items.count == count + 1, "demo creates a plan")
         denied("demo never signs") { _ = try TeslaJob.make(mock, vehicle: demo) }
+        try testDemoClock()
+    }
+
+    private static func testDemoClock() throws {
+        var c = Calendar(identifier: .gregorian)
+        c.timeZone = TimeZone(identifier: "Europe/Berlin")!
+        let now = timestamp("2026-12-19T13:29:31+01:00")!
+        let due = now.addingTimeInterval(29)
+        let timing = Routine(kind: .charging, days: 64, first: 810, last: 812, once: false)
+        func planned(_ p: Routine, _ at: Date) throws -> Telemetry {
+            var v = Telemetry.sample()
+            let row = try v.newPlan(p, now: at)
+            let gate = SessionGuard(vehicle: v, generation: UUID(), canControl: true)
+            v.simulate(try gate.prepare(.plan(.create(row))), now: at, calendar: c)
+            return v
+        }
+        let waiting = try planned(timing, now)
+        check(!waiting.charging && waiting.power == 0 && waiting.nextDemoTick == due, "armed and waiting")
+        var car = waiting
+        car.advanceDemo(to: due.addingTimeInterval(-0.2), calendar: c)
+        check(!car.charging, "not early")
+        car.advanceDemo(to: due, calendar: c)
+        check(car.charging && (car.power ?? 0) > 10 && car.val(.current) == 16, "start on the minute")
+        car.advanceDemo(to: due.addingTimeInterval(120), calendar: c)
+        check(!car.charging && car.val(.current) == 0 && car.val(.energy)! > 19.6, "finish and progress")
+        var missed = waiting
+        missed.advanceDemo(to: due.addingTimeInterval(300), calendar: c)
+        check(missed.battery == car.battery && !missed.charging, "finish across a pause")
+        missed.advanceDemo(to: due.addingTimeInterval(7 * 86400), calendar: c)
+        check(missed.charging, "recurring")
+        var cable = waiting
+        cable.simulatePlug(now: now, calendar: c)
+        cable.advanceDemo(to: due, calendar: c)
+        check(!cable.charging && !cable.plugged, "unplugged")
+        cable.simulatePlug(now: due, calendar: c)
+        check(cable.charging, "replug in window")
+        let eve = timestamp("2026-12-19T23:58:02+01:00")!
+        var night = try planned(.init(kind: .charging, days: 64, first: 1439, last: 1, once: true), eve)
+        night.advanceDemo(to: eve.addingTimeInterval(120), calendar: c)
+        check(night.charging, "past midnight")
+        night.advanceDemo(to: eve.addingTimeInterval(180), calendar: c)
+        check(!night.charging && night.plans?.items.last?.timing.enabled == false, "one-shot consumed")
+        var open = try planned(.init(kind: .charging, days: 64, first: 810, last: nil, once: true), now)
+        open.advanceDemo(to: due.addingTimeInterval(36000), calendar: c)
+        check(!open.charging && open.battery == 90 && open.nextDemoTick == nil, "limit reached")
+        var finish = try planned(.init(kind: .charging, days: 64, first: nil, last: 960, once: false), now)
+        check(!finish.charging, "work back from requested end")
+        finish.advanceDemo(to: now.addingTimeInterval(5400), calendar: c)
+        check(finish.charging, "end-only charge")
+        var real = waiting
+        real.source = .tesla
+        real.advanceDemo(to: due, calendar: c)
+        check(real.flag(.charging) == false && real.nextDemoTick == nil, "no real telemetry changes")
     }
 }
 

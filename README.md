@@ -2,14 +2,14 @@
   <img src="Docs/VoltLane.png" width="100%" alt="VoltLane 2.0 · Your 3D garage for iPhone and Mac">
 </p>
 
-<h1 align="center">VoltLane 2.0 Alpha</h1>
+<h1 align="center">VoltLane 2.0.1 Alpha</h1>
 <p align="center">
-  <b><a href="https://github.com/OopsItsLucy/VoltLane/releases/download/v2.0.0-alpha.24/VoltLane-2.0-macOS-Universal.dmg">↓ Download for Mac · Universal DMG</a></b> · <a href="Docs/Mac.md">Install &amp; verify</a> · <a href="https://github.com/OopsItsLucy/VoltLane/releases/tag/v2.0.0-alpha.24">Release notes</a> · <a href="#install-on-your-iphone">Build for iPhone</a>
+  <b><a href="https://github.com/OopsItsLucy/VoltLane/releases/download/v2.0.1-alpha.28/VoltLane-2.0.1-macOS-Universal.dmg">↓ Download for Mac · Universal DMG</a></b> · <a href="Docs/Mac.md">Install &amp; verify</a> · <a href="https://github.com/OopsItsLucy/VoltLane/releases/tag/v2.0.1-alpha.28">Release notes</a> · <a href="#install-on-your-iphone">Build for iPhone</a>
 </p>
-<p align="center">macOS 14+ · Apple silicon &amp; Intel · iOS 17+ · Build with Xcode for iPhone · Apple build 24</p>
+<p align="center">macOS 14+ · Apple silicon &amp; Intel · iOS 17+ · Build with Xcode for iPhone · Apple build 28</p>
 
 <p align="center">
-  <b><a href="https://github.com/OopsItsLucy/VoltLane/releases/download/v2.0.0-android-alpha.25/VoltLane-2.0-Android-Alpha-25.apk">↓ Download for Android · Signed APK</a></b> · <a href="Android/README.md">Install &amp; test</a> · <a href="Android/Testen.md">Deutsch</a> · <a href="https://github.com/OopsItsLucy/VoltLane/releases/tag/v2.0.0-android-alpha.25">Android alpha 25</a>
+  <b><a href="https://github.com/OopsItsLucy/VoltLane/releases/download/v2.0.1-alpha.28/VoltLane-2.0.1-Android-Alpha-28.apk">↓ Download for Android · Signed APK</a></b> · <a href="Android/README.md">Install &amp; test</a> · <a href="Android/Testen.md">Deutsch</a> · <a href="https://github.com/OopsItsLucy/VoltLane/releases/tag/v2.0.1-alpha.28">Android alpha 28</a>
 </p>
 <p align="center">Android 8+ · ARM64 &amp; x86-64 · Offline demo · Optional diagnostics export</p>
 
@@ -41,9 +41,17 @@
   <img width="23%" alt="Android diagnostics and export" src="Docs/Android/Diag.jpg">
 </p>
 
-**Mac** · Open the [DMG](https://github.com/OopsItsLucy/VoltLane/releases/download/v2.0.0-alpha.24/VoltLane-2.0-macOS-Universal.dmg) and drag VoltLane into Applications. The demo runs without Xcode. This alpha has an ad hoc signature and lacks Apple notarization. macOS may block the first launch. [Check the file and read the installation notes](Docs/Mac.md).
+**Mac** · Open the [DMG](https://github.com/OopsItsLucy/VoltLane/releases/download/v2.0.1-alpha.28/VoltLane-2.0.1-macOS-Universal.dmg) and drag VoltLane into Applications. The demo runs without Xcode. This alpha has an ad hoc signature and lacks Apple notarization. macOS may block the first launch. [Check the file and read the installation notes](Docs/Mac.md).
 
-**Deutsch** · [Mac-Version laden](https://github.com/OopsItsLucy/VoltLane/releases/download/v2.0.0-alpha.24/VoltLane-2.0-macOS-Universal.dmg), VoltLane in „Programme“ ziehen und „Demo starten“ wählen. Für die Demo brauchst du weder Xcode noch ein Tesla-Konto. Die Alpha ist lokal signiert und hat keine Apple-Notarisierung. macOS kann den Start blockieren. [Installation und Prüfsumme](Docs/Mac.md#deutsch) · [iPhone selbst mit Xcode einrichten](#install-on-your-iphone) · [Anleitung auf Deutsch](Anleitung.md)
+**Deutsch** · [Mac-Version laden](https://github.com/OopsItsLucy/VoltLane/releases/download/v2.0.1-alpha.28/VoltLane-2.0.1-macOS-Universal.dmg), VoltLane in „Programme“ ziehen und „Demo starten“ wählen. Für die Demo brauchst du weder Xcode noch ein Tesla-Konto. Die Alpha ist lokal signiert und hat keine Apple-Notarisierung. macOS kann den Start blockieren. [Installation und Prüfsumme](Docs/Mac.md#deutsch) · [iPhone selbst mit Xcode einrichten](#install-on-your-iphone) · [Anleitung auf Deutsch](Anleitung.md)
+
+## What changed in 2.0.1
+
+* **Test a charge in two minutes.** In the demo, leave the cable connected and the battery below the limit. Set a charge start two minutes ahead for today and apply the plan to the demo car. Check the scheduled time on the dashboard, then check the power and charging animation. A local template only stores the plan.
+* **Compare the trims.** Switch between Model 3 Highland and Performance to see the front air inlets, wheels and brake finish change. Choose the 18-inch Photon with or without its cover. Pick a caliper color or use the circular arrow to restore the trim’s finish.
+* **See both ends of the car.** In the demo, rotate to the rear and lock or unlock. The indicator strips follow the lamp housings. Open the rear lid on a Model 3 Highland or a Model Y Juniper to see the indicators switch to the bumper. The Cybertruck keeps the outer lamps on the body as the tailgate drops. The mirrors follow the displayed lock state when parked.
+
+These are visual approximations. The mirror animation sends no command to a car. Some trims share a base mesh, and equipment differs by model year and market.
 
 ## What's new in 2.0
 

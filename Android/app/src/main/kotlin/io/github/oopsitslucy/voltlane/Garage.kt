@@ -41,6 +41,8 @@ class Garage(val app:Application):AndroidViewModel(app){
     var shot by mutableStateOf(look.preferred)
     var rev by mutableIntStateOf(1)
     var flash by mutableIntStateOf(0)
+    var unlocking = false
+        private set
     var lockEvent by mutableIntStateOf(0)
     var replay by mutableIntStateOf(0)
     var retry by mutableIntStateOf(0)
@@ -81,7 +83,7 @@ class Garage(val app:Application):AndroidViewModel(app){
     val title get()=look.nick.ifBlank{if(demo||welcome)look.model.family else car.name.ifBlank{car.model.ifBlank{look.model.family}}}
     val isStage get()=page in setOf(Page.CAR,Page.DOORS,Page.ENERGY,Page.STUDIO,Page.PLATE,Page.WHEEL)
     val language get()=Lex.choice
-    fun wheelForm()=if(look.wheel=="photo")look.photoWheel else wheels.find{it.id==look.wheel}?.form.orEmpty()
+    fun wheelForm()=if(look.wheel=="photo")look.photoWheel else wheels.find{it.id==look.displayedWheel}?.form.orEmpty()
     fun distance(km:Double?,digits:Int=0)=if(km==null)"–" else arc(if(look.miles)km/1.609344 else km,digits)+if(look.miles)" mi" else " km"
     fun temp(c:Double?,unit:Boolean=true)=if(c==null)"–" else arc(if(look.fahrenheit)c*1.8+32 else c)+"°"+if(unit) {if(look.fahrenheit)"F" else "C"} else ""
     fun speed(k:Double?)=if(k==null)"–" else distance(k)+if(look.miles)"ph" else "/h"
@@ -102,17 +104,27 @@ class Garage(val app:Application):AndroidViewModel(app){
             while(isActive) {
                 if(foreground){
                     now=timeMs()
-                    if(demo && previewRide)car=car.copy(movementAt=now)
+                    if(demo)tickDemo()
                     hub.tick(now)
                 }
                 delay(1000)
             }
         }
     }
+    private fun tickDemo(){
+        val old=car
+        val next=old.advanceDemo(now)
+        if(next!==old){
+            car=next
+            if(next.charging==true && old.charging!=true)replay++
+            if(old.charging!=next.charging)hub.publish()
+        }
+        if(previewRide)car=car.copy(movementAt=now)
+    }
     fun visible(on:Boolean){
         foreground=on
         Trace.event(if(on)EventCode.RESUME else EventCode.PAUSE)
-        if(on){now=timeMs();hub.resume()} else { previewRide=false;hub.pause() }
+        if(on){now=timeMs();if(demo)tickDemo();hub.resume()} else { previewRide=false;hub.pause() }
     }
     override fun onCleared(){hub.release();super.onCleared()}
     fun refreshDiag(){
@@ -202,7 +214,11 @@ class Garage(val app:Application):AndroidViewModel(app){
         sheet=Panel.EDIT_PLAN
     }
     fun savePlan(p:Plan,remove:Boolean=false){
-        val plan=if(p.id==0L)p.copy(id=timeMs()/1000+templates.size+car.plans.size) else p
+        val plan=if(p.id==0L){
+            var id=timeMs()/1000 + if(demo)0 else templates.size+car.plans.size
+            while((templates+car.plans).any{it.id==id})id++
+            p.copy(id=id)
+        }else p
         if(!plan.valid)return toast(t("Zeitplan prüfen","Check the schedule"))
         if(plan.local){
             val next=templates.filterNot{it.id==plan.id}+if(remove)emptyList() else listOf(plan)
@@ -232,8 +248,11 @@ class Garage(val app:Application):AndroidViewModel(app){
     fun act(op:String,value:Number=0,other:Number=0)=act(Job(op,value.toDouble(),other.toDouble()))
     fun feedback(j:Job,old:Reading){
         if(j.op=="flash")flash++
-        if(j.op=="unlock"||j.op=="lock")lockEvent++
-        if(j.op=="start" && old.charging!=true)replay++
+        if(j.op=="unlock"||j.op=="lock"){
+            unlocking=j.op=="unlock"
+            lockEvent++
+        }
+        if((if(demo)car.charging==true else j.op=="start") && old.charging!=true)replay++
         if(j.op in listOf("chargeOpen","chargeClose","start","stop")&&page==Page.ENERGY)view("port")
         if(j.op=="frunk" || j.op=="trunk" || j.op=="closeTrunk")view(if(j.op=="frunk")"front" else "rear")
     }

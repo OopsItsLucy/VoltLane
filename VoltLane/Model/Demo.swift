@@ -83,8 +83,9 @@ extension Telemetry {
         return v
     }
 
-    mutating func simulate(_ t: Ticket) {
+    mutating func simulate(_ t: Ticket, now: Date = Date(), calendar: Calendar = localCalendar) {
         guard isDemo else { return }
+        advanceDemo(to: now, calendar: calendar)
         let key = t.target
         let service = t.service
         func change(_ value: String, _ st: Reading?) -> Reading {
@@ -108,10 +109,8 @@ extension Telemetry {
                 let on = service == "turn_on"
                 self[key] = change(on ? (key == .climate ? "heat_cool" : "on") : "off", self[key])
                 if key == .start {
-                    self[.charging] = change(on ? "charging" : "stopped", self[.charging])
-                    self[.power] = change(on ? "11" : "0", self[.power])
-                    self[.current] = change(on ? "16" : "0", self[.current])
-                    if on { self[.cableLock] = change("locked", self[.cableLock]) }
+                    if demoCharge == nil { demoCharge = DemoChargeClock(at: now) }
+                    demoFlow(on, at: now)
                 }
             }
         case .adjust(_, let n):
@@ -122,12 +121,14 @@ extension Telemetry {
                 self[key]?.attributes["passenger_temperature"] = n
             } else {
                 self[key] = change(String(n), self[key])
+                if key == .limit || key == .amps { adjustDemoPower(at: now, calendar: calendar) }
             }
         case .plan(let action):
             if var book = plans {
                 book.apply(action)
-                book.received = Date()
+                book.received = now
                 installPlans(book)
+                applyDemoCharge(action, now: now, calendar: calendar)
             }
         case .temperatures(let left, let right):
             self[.climate]?.attributes["temperature"] = left
@@ -141,15 +142,160 @@ extension Telemetry {
             self[.media]?.attributes["media_title"] = oldTitle == "Afterglow" ? L("Nachtfahrt") : "Afterglow"
         }
     }
-    mutating func simulatePlug() {
+    mutating func simulatePlug(now: Date = Date(), calendar: Calendar = localCalendar) {
         guard isDemo else { return }
+        advanceDemo(to: now, calendar: calendar)
         let on = !plugged
         self[.plugged]?.state = on ? "on" : "off"
-        self[.start]?.state = on ? "on" : "off"
-        self[.charging]?.state = on ? "charging" : "disconnected"
         self[.chargePort]?.state = on ? "open" : "closed"
-        self[.power]?.state = on ? "11" : "0"
-        self[.current]?.state = on ? "16" : "0"
         self[.cableLock]?.state = on ? "locked" : "unlocked"
+        let clock = demoCharge ?? DemoChargeClock(at: now)
+        demoCharge = clock
+        demoFlow(on && (clock.slots.isEmpty || clock.slots.values.contains { $0.active(now) }), at: now)
+    }
+}
+
+// Local to a single demo session. Neither a notification nor a wake request
+// can reach a real vehicle from this clock. An edge triggers a transition once,
+// so a manual stop within a window is respected on subsequent ticks.
+struct DemoChargeClock {
+    struct Slot {
+        let start: Date
+        let end: Date?
+        func active(_ at: Date) -> Bool { start <= at && (end ?? .distantFuture) > at }
+        func edge(_ at: Date) -> Date? { start > at ? start : end }
+    }
+    var at: Date
+    var slots: [String: Slot] = [:]
+    var nextStart: Date? { slots.values.map(\.start).filter { $0 > at }.min() }
+    var nextEdge: Date? { slots.values.compactMap { $0.edge(at) }.min() }
+}
+
+extension Telemetry {
+    // Match the Android sample. 80 kWh usable, 85% effective charge, 415 km range.
+    private var demoPower: Double { min(16, max(0, val(.amps) ?? 16)) * 0.69 }
+    private var demoRemaining: Double { max(0, (val(.limit) ?? 90) - (battery ?? 76)) }
+    private var demoDuration: TimeInterval { demoRemaining * 0.8 * 3600 / (max(demoPower, 0.69) * 0.85) }
+    var nextDemoTick: Date? {
+        guard isDemo, let clock = demoCharge else { return nil }
+        guard charging else { return clock.nextEdge }
+        return min(clock.nextEdge ?? .distantFuture, clock.at.addingTimeInterval(min(15, max(0.1, demoDuration))))
+    }
+
+    private func demoSlot(_ p: Routine, _ now: Date, _ calendar: Calendar, initial: Bool) -> DemoChargeClock.Slot? {
+        guard p.kind == .charging, p.enabled, p.validation == nil else { return nil }
+        let base = calendar.startOfDay(for: now)
+        func time(_ date: Date, _ minute: Int) -> Date? {
+            guard let t = calendar.date(bySettingHour: minute / 60, minute: minute % 60, second: 0, of: date,
+                    matchingPolicy: .strict, repeatedTimePolicy: .first, direction: .forward),
+                  calendar.isDate(t, inSameDayAs: date) else { return nil }
+            return t
+        }
+        // A window can have started yesterday. Use calendar days, never 86400 seconds.
+        for n in (initial ? -1 : 0)...14 {
+            guard let day = calendar.date(byAdding: .day, value: n, to: base),
+                  p.days & Routine.dayBit(day, calendar: calendar) != 0 else { continue }
+            var end: Date?
+            if let last = p.last {
+                guard let finishDay = calendar.date(byAdding: .day, value: p.overnight ? 1 : 0, to: day),
+                      let stop = time(finishDay, last), stop > now else { continue }
+                end = stop
+            }
+            let start: Date
+            if let first = p.first {
+                guard let t = time(day, first) else { continue }
+                if t <= now && (!initial || (end == nil && now.timeIntervalSince(t) >= 60)) { continue }
+                start = t
+            } else if let end {
+                start = end.addingTimeInterval(-max(60, demoDuration))
+            } else { continue }
+            if let end, start >= end { continue }
+            return .init(start: max(start, now), end: end)
+        }
+        return nil
+    }
+
+    private mutating func demoFlow(_ requested: Bool, at now: Date) {
+        let full = demoRemaining < 0.000001
+        let on = requested && plugged && !driving && demoPower > 0 && !full
+        let state = !plugged ? "disconnected" : full ? "complete" : on ? "charging" : "stopped"
+        let readings: [Entity:String] = [
+            .charging: state, .start: on ? "on" : "off",
+            .power: String(on ? demoPower : 0), .current: String(on ? (val(.amps) ?? 16) : 0),
+            .rate: String(on ? demoPower * 0.85 / 0.8 * 315 / 76 : 0),
+            .eta: on ? ISO8601DateFormatter().string(from: now.addingTimeInterval(demoDuration)) : "unknown"
+        ]
+        for (key,value) in readings {
+            self[key]?.state = value
+            self[key]?.updated = now
+        }
+        if on { self[.cableLock]?.state = "locked" }
+    }
+    private mutating func integrateDemo(_ from: Date, _ to: Date) {
+        guard charging, to > from else { return }
+        guard plugged && !driving else { demoFlow(false, at: to); return }
+        let delta = min(demoRemaining, demoPower * 0.85 * to.timeIntervalSince(from) / 3600 / 0.8)
+        let level = (battery ?? 76) + delta
+        let distance = (val(.range) ?? 315) + delta * 315 / 76
+        let energy = (val(.energy) ?? 0) + delta * 0.8
+        self[.battery]?.state = String(level)
+        self[.range]?.state = String(distance)
+        self[.energy]?.state = String(energy)
+        for key in [Entity.battery, .range, .energy] { self[key]?.updated = to }
+        demoFlow(true, at: to)
+    }
+
+    private mutating func finishDemo(_ id: String, at now: Date, _ calendar: Calendar, _ clock: inout DemoChargeClock) {
+        clock.slots.removeValue(forKey: id)
+        guard var book = plans, let i = book.items.firstIndex(where: { $0.id == id }) else { return }
+        let p = book.items[i].timing
+        if p.once {
+            book.items[i].timing.enabled = false
+            book.received = now
+            installPlans(book)
+        } else {
+            clock.slots[id] = demoSlot(p, now, calendar, initial: false)
+        }
+    }
+
+    mutating func advanceDemo(to now: Date, calendar: Calendar = localCalendar) {
+        guard isDemo, var clock = demoCharge, now > clock.at else { return }
+        while clock.at < now {
+            let edge = clock.nextEdge
+            let at = min(now, edge ?? now)
+            integrateDemo(clock.at, at)
+            clock.at = at
+            if edge != at { break }
+            let starts = clock.slots.values.contains { $0.start == at }
+            for (id, slot) in clock.slots where slot.end == at || (slot.start == at && slot.end == nil) {
+                finishDemo(id, at: at, calendar, &clock)
+            }
+            if starts || !clock.slots.values.contains(where: { $0.active(at) }) { demoFlow(starts, at: at) }
+        }
+        demoCharge = clock
+    }
+    mutating func applyDemoCharge(_ action: PlanChange, now: Date, calendar: Calendar) {
+        guard isDemo, action.row.timing.kind == .charging else { return }
+        var clock = demoCharge ?? DemoChargeClock(at: now)
+        let id = action.row.id
+        let old = clock.slots.removeValue(forKey: id)
+        let next = action.removes ? nil : demoSlot(action.row.timing, now, calendar, initial: true)
+        clock.slots[id] = next
+        if next != nil || old?.active(now) == true {
+            demoFlow(clock.slots.values.contains { $0.active(now) }, at: now)
+        }
+        if let next, next.start <= now, next.end == nil { finishDemo(id, at: now, calendar, &clock) }
+        demoCharge = clock
+    }
+    private mutating func adjustDemoPower(at now: Date, calendar: Calendar) {
+        var clock = demoCharge ?? DemoChargeClock(at: now)
+        var run = charging
+        for row in plans?.items ?? [] where row.timing.first == nil && clock.slots[row.id]?.active(now) == false {
+            let slot = demoSlot(row.timing, now, calendar, initial: true)
+            clock.slots[row.id] = slot
+            run = run || slot?.active(now) == true
+        }
+        demoCharge = clock
+        demoFlow(run, at: now)
     }
 }

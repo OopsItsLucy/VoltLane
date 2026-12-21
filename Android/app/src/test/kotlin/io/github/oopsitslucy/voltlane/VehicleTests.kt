@@ -23,6 +23,22 @@ class VehicleTests{
         assertEquals("truck",VehicleCodec.vinBody(vin.replace('3','C')))
         assertEquals(12,models.size)
     }
+    @Test fun matchingWheelCodesStayInFamily(){
+        fun wheel(body:String,name:String,caps:Boolean?=null)=VehicleCodec.appearance(
+            mapJson("wheel_type" to name,"wheel_caps_on" to caps),body).wheel
+        assertEquals("geminiCover",wheel("classic3","Gemini19"))
+        assertEquals("geminiCoverY",wheel("originalY","Gemini19"))
+        assertEquals("uberturbine21",wheel("originalY","Überturbine21"))
+        assertEquals("photonCover",wheel("highland","Glider18"))
+        assertEquals("photon",wheel("highland","Photon18",false))
+        assertEquals("crossflowBare",wheel("juniper","Crossflow19",false))
+        assertEquals("arachnidY",wheel("juniper","Arachnid21"))
+        assertEquals("arachnidS",wheel("refreshS","Arachnid21"))
+        assertEquals("turbineBlack22",wheel("refreshX","Turbine22Black"))
+        assertEquals("cyber20",wheel("truck","Cyber20",false))
+        assertEquals("",wheel("refreshX","Warp20"))
+        assertEquals("",wheel("","Photon18"))
+    }
     @Test fun rejectOtherVehicle(){
         assertThrows(IllegalArgumentException::class.java){read(mapJson("vin" to vin.reversed()))}
     }

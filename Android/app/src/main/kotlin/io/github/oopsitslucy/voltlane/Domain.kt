@@ -33,24 +33,10 @@ enum class Route { DEMO, FLEET, LOCAL, REPORT, PREVIEW }
 enum class Panel { NONE, CAMERAS, CHOOSE_BODY, EDIT_PLAN, ACTIONS, DIAG_PREVIEW, LANGUAGE, OUTBOUND, OFFLINE, SETTINGS, VEHICLES, IMPORT, CREDENTIALS, STUDIO_COLORS }
 enum class Link { OFF, PERMISSION, SEARCH, CONNECT, VERIFY, APPROVE, READY, SLEEP, LOST, REJECTED, NOKEY, ADDED, UNSUPPORTED }
 enum class Priority { NONE, WARNING, AUTH }
-data class Model(val id:String,val family:String,val title:String,val base:String,val sport:String="standard",val edition:String="performance"){
+data class Model(val id:String,val family:String,val title:String,val base:String,val sport:String,val edition:String,val darkTrim:Boolean,val lip:Boolean){
     val variants get()=if(edition=="") listOf("base") else listOf("base",edition)
-    val lip get()=id !in listOf("truck","classicX","refreshX")
     fun wheel(ed:String)=if(ed=="base") base else sport
 }
-val models=listOf(
-    Model("classic3","Model 3","2017–2023","aeroCover","stiletto20"),
-    Model("highland","Model 3","Highland","photonCover","warp20"),
-    Model("originalY","Model Y","2020–2025","geminiCover","uberturbine"),
-    Model("juniper","Model Y","Juniper · Premium","geminiDark","warpAero"),
-    Model("standardY","Model Y","Juniper · Standard","aeroRefresh",edition=""),
-    Model("longY","Model Y","Juniper · L","geminiDark",edition=""),
-    Model("noseS","Model S","2012–2016","turbine13","turbine13"),
-    Model("classicS","Model S","2016–2020","turbine13","turbine13"),
-    Model("refreshS","Model S","2021+","novaDark","turbine13","plaid"),
-    Model("classicX","Model X","2015–2020","turbine13","turbine13"),
-    Model("refreshX","Model X","2021+","novaDark","turbine13","plaid"),
-    Model("truck","Cybertruck","","prismataCover","prismataCover","beast"))
 fun modelOf(id:String)=models.find{it.id==id}?:models.first()
 val mapNames=mapOf("ice" to "Ice","graphite" to "Graphite","dusk" to "Dusk","midnight" to "Midnight","aurora" to "Aurora")
 val defaultShots=listOf("studio","front","side","rear","top","port")
@@ -65,10 +51,13 @@ val pressureKeys=listOf("fl","fr","rl","rr")
 val palette=listOf("EFF3FC","14171F","505760","87919D","A41926","BE152B","243B75","1E5675","428478","2B4743","ECD4B3","BB765A","675387","F3ABC7","FAC94E","FF7433")
 val paintRE=Regex("^[A-Fa-f0-9]{6}$")
 fun safeHex(s:String,other:String)=s.takeIf(paintRE::matches)?.uppercase(Locale.ROOT)?:other
-data class Rim(val id:String,val title:String,val tint:String,val form:String)
+data class Rim(val id:String,val title:String,val tint:String,val form:String){
+    val label get()=title.replace("Blende",t("Blende","Cover"))
+    val diameter get()=if(form.isEmpty())0 else json(form).optInt("size")
+}
 data class Look(
     val series:String="classic3",val edition:String="base",val paint:String="EFF3FC",
-    val rims:String="9399A1",val seats:String="E1E0DB",val wheel:String="standard",val photoWheel:String="",
+    val rims:String="A3ABB3",val seats:String="E1E0DB",val wheel:String="standard",val photoWheel:String="",
     val studio:String="ice",val satin:Boolean=false,val trim:Boolean=false,val spoiler:Boolean=false,
     val tinted:Boolean=false,val reduce:Boolean=false,val lights:Boolean=false,val fx:Boolean=true,val markers:Boolean=false,
     val plate:String="VOLTLANE",val plateMode:String="graphite",val plateTag:String="D",val ink:String="F7FBFF",val fill:String="15212D",
@@ -76,11 +65,15 @@ data class Look(
     val glass:Int=64,val nick:String="",val quick:List<String> = quicks.take(4), val order:List<String> = sections,
     val language:String="",val miles:Boolean=false,val fahrenheit:Boolean=false,val right:Boolean=false,
     val follow:Boolean=false,val batteryFirst:Boolean=true,val hiddenPlate:Boolean=false,val motionHome:Boolean=true,
-    val preferred:String="studio",val night:Boolean=false,val feedback:Boolean=true,val rate:Double=.32,val goal:Int=16000,val shade:Int=36
+    val preferred:String="studio",val night:Boolean=false,val feedback:Boolean=true,val rate:Double=.32,val goal:Int=16000,val shade:Int=36,val calipers:String=""
 ) {
     val model get()=modelOf(series)
+    val displayedWheel get()=if(wheel=="standard")model.wheel(edition) else wheel
+    val displayedRims get()=if(wheel=="standard" && rims in listOf("9399A1","A3ABB3"))
+        factoryTints[displayedWheel]?:rims else rims
+    val factoryBrake get()=if(edition=="performance"||edition=="plaid")"D72129" else "DCE0E5"
     val lip get()= model.lip && (spoiler || edition=="performance" || edition=="plaid")
-    fun asJson()= mapJson("series" to series,"edition" to edition,"paint" to paint,"rims" to rims,"seats" to seats,
+    fun asJson()= mapJson("series" to series,"edition" to edition,"paint" to paint,"rims" to rims,"calipers" to calipers,"seats" to seats,
         "wheel" to wheel,"photoWheel" to photoWheel,"studio" to studio,"satin" to satin,"trim" to trim,"spoiler" to spoiler,
         "tinted" to tinted,"reduce" to reduce,"lights" to lights,"fx" to fx,"markers" to markers,"plate" to plate,
         "plateMode" to plateMode,"plateTag" to plateTag,"ink" to ink,"fill" to fill,"compact" to compact,
@@ -92,8 +85,8 @@ data class Look(
         "ink" to "#$ink","fill" to "#$fill","shadow" to if(shadow)shade else 0,"pixels" to if(plateMode=="picture"&&!hide)pixels else null)
     fun choose(m:Model,ed:String):Look {
         val e=ed.takeIf{it in m.variants}?:"base"
-        return copy(series=m.id,edition=e,wheel=m.wheel(e),spoiler=false,trim=m.id !in listOf("classic3","noseS","classicS","classicX"),
-            rims=if(e=="base") "999EA6" else "494D57",follow=false)
+        return copy(series=m.id,edition=e,wheel=m.wheel(e),spoiler=false,trim=m.darkTrim,
+            rims=factoryTints.getValue(m.wheel(e)),follow=false)
     }
     companion object {
         fun read(v:JSONObject):Look=with(v){
@@ -114,7 +107,8 @@ data class Look(
                 str("language").takeIf{it in LANGUAGES}.orEmpty(),optBoolean("miles"),optBoolean("fahrenheit"),optBoolean("right"),
                 optBoolean("follow"),optBoolean("batteryFirst",true),optBoolean("hiddenPlate"),optBoolean("motionHome",true),
                 str("preferred").takeIf{it in defaultShots}?:"studio",optBoolean("night"),optBoolean("feedback",true),
-                dec("rate")?.takeIf{it in 0.0..2.0}?:.32,optInt("goal",16000).coerceIn(1000,120000),optInt("shade",36).coerceIn(0,85))
+                dec("rate")?.takeIf{it in 0.0..2.0}?:.32,optInt("goal",16000).coerceIn(1000,120000),optInt("shade",36).coerceIn(0,85),
+                str("calipers").takeIf{paintRE.matches(it)}?.uppercase().orEmpty())
         }
     }
 }
@@ -169,7 +163,7 @@ data class Reading(
  val localFields:Set<RadioField> = emptySet(),
  val planKinds:Set<Boolean> = emptySet(),val planLimits:Map<Boolean,Int> = emptyMap(),
  val planAt:Long=0,val chargeAt:Long=0,val climateAt:Long=0,val bodyAt:Long=0,val appearance:AutoLook?=null,
- val mediaAt:Long=0,val tiresAt:Long=0,val locationAt:Long=0,val chargeState:String="",val maxVol:Double?=null
+ val mediaAt:Long=0,val tiresAt:Long=0,val locationAt:Long=0,val chargeState:String="",val maxVol:Double?=null,val demoClock:DemoClock?=null
 ) {
     val demo get()=source==Source.DEMO
     val active get()=source==Source.CLOUD || source==Source.BLUETOOTH
@@ -207,8 +201,11 @@ fun demoReport():Report {
         "2026.40.4","",listOf(Install(LocalDate.now().minusDays(4).toString(),"2026.40.4"),Install(LocalDate.now().minusDays(12).toString(),"2026.38.1","13.4"),Install(LocalDate.now().minusDays(27).toString(),"2026.32.3","13.2")),timeMs())
 }
 fun <T> List<T>.replacing(i:Int,v:T)=mapIndexed{n,x->if(n==i)v else x}
-fun Reading.simulate(j:Job):Reading {
+fun Reading.simulate(j:Job,now:Long=timeMs(),zone:ZoneId=ZoneId.systemDefault()):Reading {
     require(demo)
+    return advanceDemo(now,zone,true).changeDemo(j,now,zone)
+}
+private fun Reading.changeDemo(j:Job,now:Long,zone:ZoneId):Reading {
     val v=j.a!=0.0
     val c=when(j.op){
         "lock","unlock"->copy(locked=j.op=="lock")
@@ -217,12 +214,11 @@ fun Reading.simulate(j:Job):Reading {
         in doorKeys->copy(doors=doors.replacing(doorKeys.indexOf(j.op),doors[doorKeys.indexOf(j.op)]!=true),locked=false)
         "vent","windows"->copy(windows=List(4){j.op=="vent"})
         "sentry"->copy(sentry=v)
-        "start"->copy(plugged=true,port=true,charging=true,power=11.0,current=amp?.toDouble(),eta=timeMs()+4_320_000)
-        "stop"->copy(charging=false,power=0.0,current=0.0,eta=null)
-        "chargeOpen","chargeClose","cable"->copy(port=j.op=="chargeOpen",charging=false,plugged=false,power=0.0,current=0.0,eta=null)
-        "plug"->copy(plugged=v,charging=v,port=v,power=if(v)11.0 else 0.0,current=if(v)16.0 else 0.0,eta=if(v)timeMs()+4320000 else null)
+        "start","stop"->this
+        "chargeOpen","chargeClose","cable"->copy(port=j.op=="chargeOpen",plugged=false)
+        "plug"->copy(plugged=v,port=v)
         "limit"->copy(limit=j.a.toInt())
-        "amps"->copy(amp=j.a.toInt(),current=if(charging==true) j.a else 0.0,power=if(charging==true)j.a*.69 else 0.0)
+        "amps"->copy(amp=j.a.toInt())
         "heat"->copy(climate=true)
         "off"->copy(climate=false,defrost=false,keeper=0,wheel=false,heat=List(5){0})
         "defrost"->copy(defrost=v,climate=v||climate==true)
@@ -237,9 +233,11 @@ fun Reading.simulate(j:Job):Reading {
         "volume"->copy(volume=j.a)
         "play"->copy(playing=playing!=true)
         "previous","next"->copy(playing=true,song=when(song){"Northern Line"->"After Hours";"After Hours"->"Polar Lights";else->"Northern Line"})
-        "addPrecondition","addChargePlan"->j.plan?.let{p->copy(plans=plans.filterNot{it.id==p.id}+p.copy(local=false),left=p.temperature?:left,right=p.temperature?:right)}?:this
-        "removePrecondition","removeChargePlan"->copy(plans=plans.filterNot{it.id==j.plan?.id})
+        "addPrecondition","addChargePlan"->j.plan?.takeIf{it.valid && !it.local}?.let{p->
+            copy(plans=plans.filterNot{it.id==p.id && it.charge==p.charge}+p,planAt=now,left=p.temperature?:left,right=p.temperature?:right)
+        }?:return this
+        "removePrecondition","removeChargePlan"->copy(plans=plans.filterNot{it.id==j.plan?.id && it.charge==j.plan.charge},planAt=now)
         else->this
     }
-    return c.copy(timestamp=timeMs())
+    return c.copy(timestamp=now).configureDemo(j,now,zone)
 }

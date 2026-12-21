@@ -1,6 +1,6 @@
 # VoltLane for Android
 
-**2.0.0 alpha 25** · [Download the signed APK](https://github.com/OopsItsLucy/VoltLane/releases/download/v2.0.0-android-alpha.25/VoltLane-2.0-Android-Alpha-25.apk) · [SHA-256](https://github.com/OopsItsLucy/VoltLane/releases/download/v2.0.0-android-alpha.25/VoltLane-2.0-Android-Alpha-25.apk.sha256) · [Anleitung auf Deutsch](Testen.md)
+**2.0.1 alpha 28** · [Download the signed APK](https://github.com/OopsItsLucy/VoltLane/releases/download/v2.0.1-alpha.28/VoltLane-2.0.1-Android-Alpha-28.apk) · [SHA-256](https://github.com/OopsItsLucy/VoltLane/releases/download/v2.0.1-alpha.28/VoltLane-2.0.1-Android-Alpha-28.apk.sha256) · [Anleitung auf Deutsch](Testen.md)
 
 <p align="center">
   <img src="../Docs/Android/Home.jpg" width="23%" alt="Model 3 charging in the Android demo">
@@ -11,13 +11,19 @@
 
 ## Try it in two minutes
 
-1. Download **VoltLane-2.0-Android-Alpha-25.apk** from the [Android prerelease](https://github.com/OopsItsLucy/VoltLane/releases/tag/v2.0.0-android-alpha.25). The minimum is Android 8 (API 26) on a 64-bit ARM or x86 device. Use a current Android System WebView for the 3D scene.
+1. Download **VoltLane-2.0.1-Android-Alpha-28.apk** from the [Android prerelease](https://github.com/OopsItsLucy/VoltLane/releases/tag/v2.0.1-alpha.28). The minimum is Android 8 (API 26) on a 64-bit ARM or x86 device. Use a current Android System WebView for the 3D scene.
 2. Open the APK from Downloads and check that Android shows **VoltLane**. Follow your phone’s install prompts for this source only. If your device or administrator blocks sideloading, leave those protections in place.
 3. Choose **Start demo**. Rotate the model, open a door in **Doors**, try a seat heater, replay the charging animation and create a departure. No account, car, Internet or Bluetooth permissions are needed for the demo.
 4. In **More**, change the body, finish, wheels or plate in Studio. Pick a trip interval and swipe to compare periods. Try rotating the phone into landscape.
 5. After the first launch, long-press the VoltLane icon on supported launchers. Try **Climate**, **Departure**, **Charge time** and **Trips**. Planning shortcuts open a draft for review. They do not send commands.
 
 The package ID is `io.github.oopsitslucy.voltlane`. Future builds distributed here should use the same signing certificate. A debug build has a different signature. Keep the installation that holds your real car keys until you understand the consequences of deleting its data.
+
+## Test the update
+
+Set a charging start for two minutes from now with the demo car plugged in, the correct weekday selected and its charge limit above the current percentage. Apply the plan to the demo car. Check that the dashboard changes from the start time to charging power. A saved template does not run. The simulation also advances when you return to the app, until a fresh launch resets the demo.
+
+View the Highland and Performance trims from the front and inspect the wheels. Try the caliper color picker and restore the factory color with the circular arrow. Lock the demo car in rear view to see both indicator strips. Check the bumper lamps with the rear lid open on Model 3 Highland and Model Y Juniper. On Cybertruck, check both fixed corner lights with the tailgate down. Mirrors fold in the scene based on the displayed lock state when parked. No separate mirror command is sent.
 
 **Signing certificate SHA-256**
 `F2:39:09:10:6B:D4:4C:38:69:5C:B3:B6:56:57:78:18:13:5C:9B:5D:29:80:83:A1:19:4F:5D:10:10:2F:90:8B`

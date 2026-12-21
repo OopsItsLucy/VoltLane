@@ -10,10 +10,10 @@ struct WheelPanel: View {
                 g.overlay = .wheelEditor
             } label: {
                 HStack(spacing: 13) {
-                    WheelGlyph(design: g.look.wheelModel, tint: g.look.wheels).equatable().frame(width: 62, height: 62)
+                    WheelGlyph(design: g.shownWheels, tint: g.shownRimTint).equatable().frame(width: 62, height: 62)
                     VStack(alignment: .leading, spacing: 4) {
                         Text(L("Felgenstudio")).font(.sf(16, .semibold))
-                        Text(g.look.wheelModel.title).font(.sf(13)).foregroundStyle(Color.textSoft)
+                        Text(g.shownWheels.title).font(.sf(13)).foregroundStyle(Color.textSoft)
                     }
                     Spacer(minLength: 0)
                     Image(systemName: "photo.badge.plus").foregroundStyle(g.color)
@@ -21,6 +21,15 @@ struct WheelPanel: View {
                 }.padding(.horizontal, 15).padding(.vertical, 10).contentShape(Rectangle())
                     .laneGlass(.action, in: RoundedRectangle(cornerRadius: 23, style: .continuous))
             }.buttonStyle(SpringPress()).accessibilityIdentifier("wheel.open")
+            if g.look.wheelModel.style != .standard || g.look.wheels != WheelStyle.standard.tint {
+                Button {
+                    g.restoreFactoryWheels()
+                    g.camera(.rim)
+                } label: {
+                    Label(L("Serienfelgen") + " · " + L("Zurücksetzen"), systemImage: "arrow.counterclockwise")
+                        .font(.sf(14, .semibold)).foregroundStyle(g.color).frame(minHeight: 40)
+                }.buttonStyle(SpringPress()).accessibilityIdentifier("wheel.factory")
+            }
             if g.isFleet {
                 Button {
                     g.overlay = .designEditor
@@ -45,10 +54,15 @@ private struct WheelCatalog: View {
     private var grid: [GridItem] { [GridItem(.adaptive(minimum: 91, maximum: 152), spacing: 9)] }
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
-            Choices(labels: [L("Alle"), "18″", "19″", "20″"], selected: filter) { filter = $0 }
+            Choices(labels: [L("Alle"), "18″", "19″", "20″", "21″", "22″"], selected: filter) { filter = $0 }
             group("Model 3   ·   2017 – 2023", WheelStyle.classic)
             group("Model 3   ·   2024 +", WheelStyle.refresh)
-            group("VoltLane", [.standard, .turbine13])
+            group("Model Y   ·   2020 – 2025", WheelStyle.originalY)
+            group("Model Y   ·   Juniper", WheelStyle.refreshY)
+            group("Model S", WheelStyle.modelS)
+            group("Model X", WheelStyle.modelX)
+            group("Cybertruck", WheelStyle.truck)
+            group("VoltLane", [.turbine13])
             Text(L("Die Modelle sind für die Vorschau nachgebildet.")).font(.sf(12)).foregroundStyle(Color.hint)
         }
     }
@@ -108,6 +122,7 @@ struct WheelWorkshop: View {
     @ViewState private var photoItem: PhotosPickerItem?
     @ViewState private var choosing = false
     @ViewState private var exporting = false
+    @ViewState private var brakeTint: String?
     @ViewState private var sourceTint: String
     @ViewState private var photoWork: Task<Void, Never>?
     @ViewState private var pending = false
@@ -128,6 +143,7 @@ struct WheelWorkshop: View {
         _rimTint = ViewState(initialValue: custom ? WheelStyle.standard.tint : original.wheels)
         _photo = ViewState(initialValue: custom ? stored : WheelDesign(.photo))
         _photoTint = ViewState(initialValue: original.wheels)
+        _brakeTint = ViewState(initialValue: original.calipers)
         _sourceTint = ViewState(initialValue: original.wheels)
     }
 
@@ -137,6 +153,7 @@ struct WheelWorkshop: View {
     }
     private var preview: Look {
         var next = original
+        next.calipers = brakeTint
         if current.valid {
             next.wheelModel = current
             next.wheels = mode == 0 ? rimTint : photoTint
@@ -147,7 +164,10 @@ struct WheelWorkshop: View {
     var body: some View {
         WorkshopLayout(title: L("Felgenstudio"), look: preview, closeUp: $closeUp, canSave: ready, action: apply) {
             Choices(labels: [L("Serienfelgen"), L("Aus Foto")], selected: mode) { mode = $0 }
-            if current.valid { finish }
+            if current.valid {
+                finish
+                BrakeSwatches(calipers: $brakeTint)
+            }
             if mode == 0 {
                 WheelCatalog(selected: catalog.style) { next in
                     catalog = WheelDesign(next)
@@ -283,6 +303,7 @@ struct WheelWorkshop: View {
     private func apply() {
         guard ready else { return }
         var next = g.look
+        if brakeTint != original.calipers { next.calipers = brakeTint }
         next.wheelModel = current
         next.wheels = mode == 0 ? rimTint : photoTint
         g.look = next

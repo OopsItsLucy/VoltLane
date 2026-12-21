@@ -150,7 +150,7 @@ object WheelLab{
     fun valid(text:String):Boolean=runCatching{
         require(text.length in 10..9600)
         val o=JSONObject(text)
-        require(o.getInt("size") in 18..20 && o.getInt("depth") in 0..100)
+        require(o.getInt("size") in 18..22 && o.getInt("depth") in 0..100)
         val a=o.getJSONArray("bands");require(a.length() in 1..5)
         var total=0
         repeat(a.length()){

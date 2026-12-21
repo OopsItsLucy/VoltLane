@@ -102,11 +102,13 @@ import androidx.compose.ui.graphics.drawscope.Stroke
     val on=c.charging==true && live
     val goal=c.limit
     val v=c.battery?.toFloat()?.coerceIn(0f,100f)
+    val scheduled=c.demoClock?.nextStart?.takeIf{plug && c.demo && !on}
     val label=when{
         !live->t("Letzter Stand","Last reading")
         on && (c.power?:0.0)>0 ->t("Lädt mit","Charging at")+" "+arc(c.power)+" kW"
         on->t("Lädt","Charging")
         c.chargeState=="Complete"->t("Geladen","Charged")
+        scheduled!=null->t("Ladebeginn","Charging starts")+" · "+demoStartLabel(scheduled,g.language)
         plug->t("Kabel verbunden","Cable connected")
         c.plugged==false->t("Kabel getrennt","Cable disconnected")
         else->t("Batterie","Battery")

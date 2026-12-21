@@ -55,7 +55,9 @@ enum WheelFixture {
 
 extension Check {
     @MainActor static func wheels() async throws {
-        let catalog = WheelStyle.classic + WheelStyle.refresh + [.standard, .turbine13]
+        let groups: [[WheelStyle]] = [WheelStyle.classic, WheelStyle.refresh, WheelStyle.originalY,
+            WheelStyle.refreshY, WheelStyle.modelS, WheelStyle.modelX, WheelStyle.truck, [.standard, .turbine13]]
+        let catalog = groups.flatMap { $0 }
         check(
             Set(catalog) == Set(WheelStyle.allCases.filter { $0 != .photo }) && Set(catalog).count == catalog.count,
             "each wheel is reachable")
@@ -181,6 +183,35 @@ extension Check {
 
 extension Check {
     @MainActor static func appearanceChecks() async throws {
+        for family in BodySeries.allCases {
+            for edition in family.editions {
+                let fit = BodyFit(series: family, edition: edition)
+                let red = edition == .performance || edition == .plaid
+                check(fit.valid && fit.factoryBrake == (red ? "D72129" : "DCE0E5"),"brake package \(family)")
+                check(WheelDesign(fit.recommendedWheel).valid,"factory fit \(family)")
+            }
+        }
+        let combinations: [(String,String,Bool?,WheelStyle)] = [
+            ("Model 3","Glider18",nil,.photonCover),
+            ("Model 3","Photon18",false,.photon),
+            ("Model 3","Gemini19",true,.geminiCover),
+            ("Model Y","Gemini19",true,.geminiCoverY),
+            ("Model Y","Crossflow19",false,.crossflowBare),
+            ("Model Y","Überturbine21",nil,.uberturbine21),
+            ("Model S","Arachnid21",nil,.arachnidS),
+            ("Model Y","Arachnid21",nil,.arachnidY),
+            ("Model X","Turbine22Black",nil,.turbineBlack22),
+            ("Cybertruck","Cyber20",false,.cyber20)]
+        for (family,code,caps,expected) in combinations {
+            var fields: Fields = ["wheel_type":code]
+            if let caps {fields["wheel_caps_on"]=caps}
+            let json = try JSONSerialization.data(withJSONObject:["vehicle_config":fields])
+            check(VehicleStyle.radio(json,model3:family=="Model 3",family:family)?.wheels==expected,
+                  "family-dependent wheel code \(family) \(code)")
+        }
+        check(VehicleStyle(["wheel_type":"Warp20"],model3:false,family:"Model X")==nil,
+              "unknown family combinations never borrow an unrelated wheel")
+
         let options: Fields = [
             "exterior_color": "PearlWhite", "wheel_type": "UberTurbine20Gunpowder",
             "exterior_trim_type": "SatinBlack", "interior_trim_type": "BlackAndWhite", "spoiler_type": "Passive",

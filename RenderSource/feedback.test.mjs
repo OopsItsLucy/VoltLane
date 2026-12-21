@@ -1,6 +1,15 @@
 import assert from 'node:assert/strict';
-import {lightEvents} from './feedback.js';
+import {lightEvents,lockPulse} from './feedback.js';
 const accept=lightEvents(),quiet={flash:false,lock:false};
+for(const unlock of [false,true]){
+ const windows=[];
+ for(let t=-1;t<=880;t++){
+   const lit=lockPulse(t,unlock);
+   if(lit&&!lockPulse(t-1,unlock))windows.push(t);
+ }
+ assert.deepEqual(windows,unlock?[0,387]:[0]);
+ assert(!lockPulse(235,unlock)&&!lockPulse(615,unlock));
+}
 const base={flash:5,lockEvent:8};
 for(const locked of [false,true,undefined,false,null,true])
  assert.deepEqual(accept({...base,locked,source:'cache',drawID:42}),quiet);

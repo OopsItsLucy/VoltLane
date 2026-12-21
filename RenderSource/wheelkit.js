@@ -7,9 +7,9 @@ const between=(n,a,b)=>Number.isInteger(n)&&n>=a&&n<=b;
 function decode(input){
  if(!input||typeof input!=='string'||input.length>9600)return null;
  try{
-  const {size,depth,bands,studs,covered,shell,straight=false,silverBrake=false}=JSON.parse(input);
-  if(typeof straight!=='boolean'||typeof silverBrake!=='boolean')return null;
-  if(!between(size,18,20)||!between(depth,0,100)||!Array.isArray(bands)||bands.length<1||bands.length>5)return null;
+  const {size,depth,bands,studs,covered,shell,straight=false,silverBrake,pattern}=JSON.parse(input);
+  if(typeof straight!=='boolean'||(silverBrake!==undefined && typeof silverBrake!=='boolean'))return null;
+  if(!between(size,18,22)||!between(depth,0,100)||!Array.isArray(bands)||bands.length<1||bands.length>5)return null;
   let total=0;
   for(const band of bands){
    const {n,finish,lean,z,rows}=band;
@@ -24,7 +24,7 @@ function decode(input){
   }
   if(total>48)return null;
   if(straight&&(bands.length!==1||covered||shell))return null;
-  return {size,depth,bands,straight,silverBrake,studs:!!studs,covered:!!covered,shell:!!shell};
+  return {size,depth,bands,straight,silverBrake,pattern,studs:!!studs,covered:!!covered,shell:!!shell};
  }catch{return null}
 }
 
@@ -60,13 +60,18 @@ class Surface {
  }
 }
 
-function rimGeometry(spec,hex){
+function rimGeometry(spec,hex,scale){
  const surface=new Surface(),rubber=new Surface();
- const R=spec.size*.0127+.006;
- const main=rgb(hex),dark=rgb(0x30343c),bore=rgb(0x11151c),edge=rgb(hex,1.31);
- main.addScalar(.014);edge.addScalar(.045);
+ // Parent hubs follow the original tire radius of each scanned body.
+ // Compensate in the mesh so a 20" rim stays 20" even on a pickup.
+ const R=(spec.size*.0127+.006)/scale;
+ const photon=spec.pattern==='photonCover';
+ const forged=spec.pattern==='photon';
+ const utility=['cyber20','cyberCover','core20'].includes(spec.pattern);
+ const main=rgb(hex),dark=rgb(photon?0x121319:spec.covered?0x1e2026:0x30343c),bore=rgb(0x11151c),edge=rgb(hex,1.31);
+ main.addScalar(spec.covered?.005:.012);edge.addScalar(spec.covered?.019:.036);
  const dish=.008+spec.depth*.00034;
- const lip=spec.straight?.021:spec.shell?.013:.006;
+ const lip=spec.straight?.021:spec.shell?.013:spec.covered?.003:.006;
  // Outer shoulder continues the stock tread at the same rolling radius.
  // Moving from 18 to 20 inches changes sidewall height, not vehicle stance.
  const tyre=rgb(0x1f2025),rimGuard=rgb(0x2a2a2e),black=rgb(0x141519);
@@ -95,14 +100,16 @@ function rimGeometry(spec,hex){
         [-1,-1,-1+step*.25,-1+step,-.67,-.32,0,.32,.67,1-step,1-step*.25,1,1,-1][j];
     const y=spec.straight?[-.035,-.017,-.011,-.0002,.0013,.0009,.0008,.0009,.0008,.0009,.0013,-.0002,-.011,-.017,-.035,-.035][j]:
         [-.021,-.006,-.0025,0,.0007,.00155,.0017,.00125,.00065,0,-.0025,-.006,-.021,-.021][j];
-    const height=z*.001-dish*Math.pow(1-t,2.4)+.0032*Math.sin(Math.PI*t)+.001;
+    const uRad=spec.covered?Math.max(0,(rad-145)/855):t;
+    const camber=(utility?.0005:.0032)*Math.sin(Math.PI*uRad);
+    const height=z*.001-dish*Math.pow(1-uRad,2.4)+camber+.001;
     const twist=(1-u*lean*.08)*.002*Math.sin(Math.PI*t)-Math.abs(lean)*.0004*(1+u*Math.sign(lean))*.8;
     return [v(r,a+h*u,height+twist+y),tones[j]];
    });
   }
  }
  // Recessed hub and socket seats, plus an outer pocket row on the Warp.
- const hub=spec.straight?.076:spec.covered?.043:spec.shell?.082:.066,cap=spec.covered?.03:.024;
+ const hub=spec.straight?.076:spec.covered?.043:spec.shell?.082:.066,cap=photon?.033:spec.covered?.03:.024;
  const z=-dish+.003;
  surface.ring([[cap-.004,z,main],[cap+.001,z+.001,edge],[cap+.005,z-.001,main],
    [hub-.008,z,main],[hub-.002,z+.001,main],[hub,z-.002,main],
@@ -110,10 +117,11 @@ function rimGeometry(spec,hex){
  surface.ring([[0,z+.003,dark],[cap-.006,z+.003,dark],[cap-.003,z+.002,dark],
    [cap-.002,z+.001,edge],[cap-.001,z+.001,main],[cap,z-.002,bore]],48);
  if(!spec.covered){
-  for(let k=0;k<5;k++){
+  const count=utility?6:5;
+  for(let k=0;k<count;k++){
    const offset=spec.straight&&spec.bands[0].n===5?spec.bands[0].rows[0][1]*.001:0;
-   const a=TAU*(k+.5)/5+offset,spacing=spec.straight?.051:.046,x=Math.sin(a)*spacing,y=Math.cos(a)*spacing;
-   const nut=spec.straight?rgb(0xd6d2c9):main;
+   const a=TAU*(k+.5)/count+offset,spacing=spec.straight?.051:.046,x=Math.sin(a)*spacing,y=Math.cos(a)*spacing;
+   const nut=spec.straight||forged?rgb(0xd6d7da):main;
    surface.ring([[0,z+.0025,bore],[.008,z+.0025,bore],[.010,z+.0032,main],[.012,z+.003,edge],[.014,z-.001,main]],20,x,y);
    surface.ring([[0,z+.004,nut],[.005,z+.004,nut],[.007,z+.0034,nut],[.007,z+.002,bore]],6,x,y);
   }
@@ -130,8 +138,8 @@ function rimGeometry(spec,hex){
 // The swept front face attenuates temporally aliased spokes at high RPM.
 // It has no texture or dependency on the user's picture. Actual meshes
 // continue rotating at the measured speed underneath this exposure layer.
-function swept(size,hex,covered){
- const r=size*.0127-.001,metal=rgb(hex,.71),cavity=rgb(0x31343b);
+function swept(size,hex,covered,scale){
+ const r=(size*.0127-.001)/scale,metal=rgb(hex,.71),cavity=rgb(0x31343b);
  const mix=f=>cavity.clone().lerp(metal,covered?.81:f);
  const face=new Surface();
  face.ring([[.025,.011,mix(.37)],[.034,.011,mix(.62)],[.054,.011,mix(.76)],
@@ -142,7 +150,7 @@ function swept(size,hex,covered){
 }
 
 export function makeWheelKit(scene,model,axles) {
- const originals=[],brakes=[],silver=new Map();
+ const originals=[],brakes=[],finishes=new Map();
  const record=o=>{
   if(o.isMesh&&/^wheels(?:001)?_/.test(o.name)&&!/_wheels[34]_/.test(o.name))originals.push([o,o.visible]);
   if(o.isMesh&&/^hub_/.test(o.name))brakes.push([o,o.material]);
@@ -161,20 +169,29 @@ export function makeWheelKit(scene,model,axles) {
   mounts.push({seat,fixed,radius});
  }
  let key=null,shared=[],exposures=[],density=10;
- // Desaturate only the red paint in the existing caliper atlas. The
- // texture, brake disc, lettering and fixed (non-rotating) mounts survive.
- function silverFinish(source){
-  if(silver.has(source))return silver.get(source);
-  const m=source.clone();
-  m.onBeforeCompile=shader=>{
-   shader.fragmentShader=shader.fragmentShader.replace('#include <map_fragment>',[
-     '#include <map_fragment>',
-     'float redPaint=smoothstep(.02,.13,diffuseColor.r-max(diffuseColor.g,diffuseColor.b));',
-     'diffuseColor.rgb=mix(diffuseColor.rgb,vec3(1.,.98,.93)*(.16+.65*diffuseColor.r),redPaint);'
-   ].join('\n'));
-  };
-  m.customProgramCacheKey=()=> 'voltlane-silver-1';
-  silver.set(source,m);return m;
+ // Preserve fixed discs, lettering, relief and occlusion from the atlas.
+ // The finish is a uniform; dragging a colour control must not rebuild
+ // four rims or compile a different shader for every picker value.
+ const tint={value:new T.Color()};
+ function caliperMaterial(source){
+   if(finishes.has(source))return finishes.get(source);
+   const m=source.clone();
+   m.onBeforeCompile=shader=>{
+     shader.uniforms.vlCaliper=tint;
+     shader.fragmentShader='uniform vec3 vlCaliper;\n'+shader.fragmentShader.replace('#include <map_fragment>',[
+       '#include <map_fragment>',
+       'float redPaint=smoothstep(.02,.13,diffuseColor.r-max(diffuseColor.g,diffuseColor.b));',
+       'diffuseColor.rgb=mix(diffuseColor.rgb,vlCaliper*(.30+.68*diffuseColor.r),redPaint);'
+     ].join('\n'));
+   };
+   m.customProgramCacheKey=()=> 'voltlane-caliper-3';
+   finishes.set(source,m);return m;
+ }
+ function finishBrakes(o){
+   const auto=o.series?stockBrake(o):decode(o.wheel)?.silverBrake?'#DCE0E5':null;
+   const selected=/^#[0-9a-f]{6}$/i.test(o.calipers)?o.calipers:auto;
+   if(selected)tint.value.set(selected);
+   for(const [part,source] of brakes)part.material=selected?caliperMaterial(source):source;
  }
  function clear(){
   for(const {seat,fixed} of mounts){seat.clear();fixed.clear()}
@@ -186,13 +203,14 @@ export function makeWheelKit(scene,model,axles) {
  }
  function style(o){
   const hex=/^#[0-9a-f]{6}$/i.test(o.rims)?o.rims:'#a3abb3';
-  const next=hex+(typeof o.wheel==='string'?o.wheel:'');
-  if(next===key)return;
+  const scale=mounts[0]?.seat.parent.scale.y||1;
+  const next=[o.series,o.edition,scale,hex,typeof o.wheel==='string'?o.wheel:''].join('|');
+  if(next===key){finishBrakes(o);return}
   const design=decode(o.wheel);
   clear();key=next;
   if(design)for(const [part] of originals)part.visible=false;
-  if(design?.silverBrake)for(const [part,source] of brakes)part.material=silverFinish(source);
-  const meshes=design?rimGeometry(design,hex):[];
+  finishBrakes(o);
+  const meshes=design?rimGeometry(design,hex,scale):[];
   // The actual fixed callipers and brake rotors already belong to this
   // model. Preserve its paired raised centre emblems at the new cap depth.
   if(design)for(const {part} of caps) {
@@ -200,7 +218,7 @@ export function makeWheelKit(scene,model,axles) {
    part.scale.x=.956-.008-design.depth*.00034+.0076;
    part.material=emblem;
   }
-  const blur=swept(design?.size||20,hex,design?.covered);
+  const blur=swept(design?.size||20,hex,design?.covered,design?scale:1);
   shared=[...meshes,blur];
   density=design?Math.min(24,design.bands.reduce((a,b)=>a+(b.finish?0:b.n),0)||10):10;
   for(const {seat,fixed} of mounts){
@@ -216,6 +234,11 @@ export function makeWheelKit(scene,model,axles) {
   if(exposures.length)exposures[0].material.opacity=alpha;
   for(const item of exposures)item.visible=alpha>.001;
  }
- return {style,blur,clear,mounts,dispose(){clear();emblem.dispose();for(const m of silver.values())m.dispose();silver.clear()}};
+ return {style,blur,clear,mounts,dispose(){clear();emblem.dispose();for(const m of finishes.values())m.dispose();finishes.clear()}};
 }
 function clampFrame(dt){return Number.isFinite(dt)?Math.min(.075,Math.max(1/120,dt)):1/60}
+
+// Keep the original painted atlas on trims supplied with red calipers.
+export function stockBrake({series,edition}){
+ return series==='truck'||!['performance','plaid'].includes(edition)?'#DCE0E5':null;
+}

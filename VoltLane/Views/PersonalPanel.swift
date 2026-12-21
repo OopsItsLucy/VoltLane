@@ -33,6 +33,8 @@ struct Swatches: View {
     let list: [(String, String)]
     @ViewState private var custom = false
     var canCustomize = true
+    var followsFactory: Bool?
+    var reset: (() -> Void)?
     @Binding var choice: String
     @EnvironmentObject var g: Garage
     var body: some View {
@@ -40,7 +42,7 @@ struct Swatches: View {
             HStack(spacing: 8) {
                 Text(title).font(.sf(15, .semibold))
                 Spacer()
-                Text(list.first { $0.1 == choice }?.0 ?? "#" + choice).font(.sf(13)).foregroundStyle(Color.textSoft)
+                Text(followsFactory == true ? L("Serie") : (list.first { $0.1 == choice }?.0 ?? "#" + choice)).font(.sf(13)).foregroundStyle(Color.textSoft)
                 if canCustomize {
                     Button {
                         if g.shot == .plate { g.camera(.studio) }
@@ -55,13 +57,24 @@ struct Swatches: View {
                 }
             }
             HStack(spacing: 6) {
+                if let reset {
+                    Button { custom = false; reset() } label: {
+                        Image(systemName: "arrow.counterclockwise")
+                            .font(.sf(16, .semibold)).frame(maxWidth: 42, minHeight: 42)
+                            .background(Circle().fill(Color.primary.opacity(0.075)))
+                            .overlay(Circle().strokeBorder(followsFactory == true ? g.color : .clear, lineWidth: 2))
+                    }.buttonStyle(SpringPress()).help(L("Serie"))
+                        .accessibilityLabel(title + " · " + L("Serie"))
+                        .accessibilityIdentifier("calipers.factory")
+                        .accessibilityAddTraits(followsFactory == true ? .isSelected : [])
+                }
                 ForEach(list.indices, id: \.self) { i in
                     let name = list[i].0
                     let hex = list[i].1
-                    let picked = choice == hex
+                    let picked = choice == hex && followsFactory != true
                     Button {
                         if g.shot == .plate { g.camera(.studio) }
-                        if choice != hex { choice = hex }
+                        if choice != hex || followsFactory == true { choice = hex }
                     } label: {
                         ZStack {
                             Circle().fill(Color(hex: hex))
@@ -215,6 +228,19 @@ private struct ModelPlateEditor: View {
     }
 }
 
+struct BrakeSwatches: View {
+    @EnvironmentObject private var g: Garage
+    @Binding var calipers: String?
+
+    var body: some View {
+        Swatches(title: L("Bremssättel"), list: [
+            (L("Silber"), "DCE0E5"), (L("Rot"), "D72129"), (L("Gelb"), "FCCA16"),
+            (L("Blau"), "236BD1"), (L("Violett"), "9821E4"), (L("Schwarz"), "262930")
+        ], followsFactory: calipers == nil, reset: { calipers = nil },
+            choice: Binding(get: { calipers ?? g.shownBody.factoryBrake }, set: { calipers = $0 }))
+    }
+}
+
 struct DesignOptions: View {
     @EnvironmentObject var g: Garage
     @ViewState private var saving = false
@@ -226,7 +252,12 @@ struct DesignOptions: View {
         Hairline()
         Swatches(title: L("Lack"), list: Look.paints, choice: $g.look.paint)
         WheelPanel()
-        Swatches(title: L("Felgen"), list: Look.rims, choice: $g.look.wheels)
+        Swatches(title: L("Felgen"), list: Look.rims, choice: Binding(get: { g.shownRimTint }, set: {
+            var next = g.wheelPreview
+            next.wheels = $0
+            g.look = next
+        }))
+        BrakeSwatches(calipers: $g.look.calipers)
         Swatches(
             title: L("Innenraum"),
             list: [

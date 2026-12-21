@@ -27,17 +27,17 @@ object VehicleCodec {
         fun result(s:String,p:Boolean=false)=s to if(p)"performance" else "base"
         return when(v[3]){
             '3'->{
-                val modern="highland" in family || listOf("photon","warp","nova").any(wheels::startsWith) || motor=='T' || (year?:0)>=2024
+                val modern="highland" in family || listOf("photon","warp","nova","glider","helix","prismata","wishbone").any(wheels::startsWith) || motor=='T' || (year?:0)>=2024
                 result(if(modern)"highland" else "classic3",perf || motor in "CT")
             }
             'Y'->{
                 val premium="juniper" in family || family=="modelyrefresh" ||
-                    listOf("crossflow","helix","helix2","araxy","spider","m53","machina","supernova").any(wheels::startsWith)
-                val legacy=listOf("gemini","induction","uberturbine").any(wheels::startsWith)
+                    listOf("crossflow","helix","helix2","araxy","arachnid","spider","m53","machina","supernova").any(wheels::startsWith)
+                val legacy=listOf("gemini","induction","uberturbine","apollo").any(wheels::startsWith)
                 val modern=premium || !legacy && (year?:0)>=2025
                 val performance=perf || motor in "FL"
                 when{
-                    !performance && family in setOf("modelyl","modelylong","juniperl")->result("longY")
+                    !performance && (family in setOf("modelyl","modelylong","juniperl") || wheels.startsWith("machina"))->result("longY")
                     !performance && (family in setOf("modelystandard","juniperstandard") || wheels.startsWith("aperture") ||
                         modern && trim in setOf("standard","standardrangebase"))->result("standardY")
                     else->result(if(modern)"juniper" else "originalY",performance)
@@ -249,38 +249,21 @@ object VehicleCodec {
         return plans to max
     }
     fun appearance(c:JSONObject,body:String):AutoLook {
-        fun clean(k:String)=c.str(k).lowercase(Locale.ROOT).filter(Char::isLetterOrDigit)
-        val paint=colors[clean("exterior_color")].orEmpty()
+        fun clean(k:String)=c.str(k).takeIf{it.length<=64}.orEmpty().lowercase(Locale.ROOT).replace("ü","u").filter(Char::isLetterOrDigit)
+        val paint=c.str("paint_color_override").removePrefix("#").uppercase(Locale.ROOT).takeIf{it.matches(paintRE)}
+            ?:colors[clean("exterior_color")].orEmpty()
         val caps=c.flag("wheel_caps_on")
-        val wheel=when(clean("wheel_type")){
-            "pinwheel18","aero18","aero"->if(caps==false)"aero" else "aeroCover"
-            "pinwheel18capkit","aero18capkit"->"aero"
-            "pinwheelrefresh18","aerorefresh18","aerov218"->if(caps==false)"aero" else "aeroRefresh"
-            "stiletto19","sport19","aeroturbine19"->"stiletto19"
-            "stilettorefresh19","sportrefresh19","sportv219"->"sportRefresh"
-            "stiletto20","sport20"->"stiletto20"
-            "stiletto20dark","stiletto20darkstaggered","stiletto20darksquare"->"stilettoDark"
-            "gemini19","gemini19square","gemini19staggered","apollo19"->if(caps==false)"gemini" else "geminiCover"
-            "gemini19dark","apollo19metallicshadow"->"geminiDark"
-            "apollo19capkit"->"gemini"
-            "uberturbine20gunpowder","uberturbine20","uberturbine20black","uberturbine"->"uberturbine"
-            "zerog20","zerog20gunpowder"->"zeroG"
-            "glider18","photon18"->if(caps==false)"photon" else "photonCover"
-            "photon18capkit"->"photon"
-            "prismata18"->if(caps==false)"prismata" else "prismataCover"
-            "nova19","helix19"->"nova"
-            "nova19dark","nova19zerog"->"novaDark"
-            "warp19","wishbone19staggered"->"warp19"
-            "warp20","wishbone20staggered"->if(caps==true)"warpAero" else "warp20"
-            else->""
-        }
+        val family=models.firstOrNull{it.id==body}?.family
+        val wheel=factoryCodes[family+":"+clean("wheel_type")]?.let{
+            when(caps){true->it.third;false->it.second;null->it.first}
+        }.orEmpty()
         val seats=when(clean("seat_type").ifBlank{clean("interior_trim_type")}){
             "black","allblack","blackconsole2","carbonblack","ebonyblack"->"222428"
             "white","whiteconsole2","blackandwhite","carbonwhite","walnutwhite"->"F1F1E9"
             "cream","walnutcream","carboncream"->"A78A65"
             else->""
         }
-        val trim=when(clean("exterior_trim")){"chrome","standardchrome"->false;"black","satinblack"->true;else->null}
+        val trim=when(clean("exterior_trim_override").ifBlank{clean("exterior_trim_type")}.ifBlank{clean("exterior_trim")}){"chrome","standardchrome"->false;"black","satinblack"->true;else->null}
         val lip=when(clean("spoiler_type")){"none","nospoiler"->false;"carbon","carbonfiber","passive","performance"->true;else->null}
         return AutoLook(body,"",paint,wheel,lip,trim,seats)
     }

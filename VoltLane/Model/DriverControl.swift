@@ -156,7 +156,7 @@ enum RadioOutcome: Equatable {
             throw SnowError(status)
         case .accepted:
             if t.target == .flash { flash &+= 1 }
-            if t.target == .locked { lockFeedback &+= 1 }
+            if t.target == .locked { lockSignal(t) }
             record(t.title + " · Bluetooth" + L(" · Bestätigt"))
         }
         // The radio scheduler has just moved this group to the front.

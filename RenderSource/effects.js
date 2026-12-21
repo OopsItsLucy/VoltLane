@@ -1,4 +1,6 @@
 import * as T from 'three';
+import {illuminate,signalMaterials} from './signals.js';
+import {lockPulse} from './feedback.js';
 import {makePlate} from './plate.js';
 const V=(...values)=>new T.Vector3(...values);
 const clamp=T.MathUtils.clamp;
@@ -70,7 +72,8 @@ function opticalGlow(){
 export function attachDetails(model,scene,surface,redraw) {
   model.updateMatrixWorld(true);
   const plate=makePlate(model,redraw),windows=vents(model),air=circulation(scene);
-  const indicator=new T.MeshStandardMaterial({color:0x25231f,emissive:0xff9b13,roughness:.26,metalness:.28,emissiveIntensity:0});
+  signalMaterials(surface);
+  const indicator=new T.MeshStandardMaterial({color:0x25231f,roughness:.26,metalness:.28});
   const running=new T.MeshStandardMaterial({color:0x92a4b2,emissive:0xc2e8ff,metalness:.24,roughness:.13,emissiveIntensity:.9});
   const backLens=new T.MeshPhysicalMaterial({color:0x4e1017,metalness:.1,roughness:.19,transparent:true,opacity:.43,depthWrite:false,clearcoat:.77});
   model.traverse(o=>{
@@ -84,14 +87,14 @@ export function attachDetails(model,scene,surface,redraw) {
     const material=new T.SpriteMaterial({map:lampMap,transparent:true,blending:T.AdditiveBlending,opacity:.28,depthWrite:false});
     const halo=new T.Sprite(material);halo.position.set(.589*sign,.648,-2.116);scene.add(halo);glints.push(halo);
   }
-  return function effects(now,dt,data,reduce,approach,angle,lamp,signal=-10000){
+  return function effects(now,dt,data,reduce,approach,angle,lamp,signal=-10000,unlock=false){
     plate(data.plate,data.plateArt);
     windows(data,approach);
     const active=air(dt,data,reduce,approach);
-    const lock=typeof data.locked==='boolean'?data.locked:undefined;
     const pulse=now-signal;
     const animated=pulse>=0&&pulse<780&&!reduce;
-    indicator.emissiveIntensity=animated&&(pulse<235||(!lock&&pulse>387&&pulse<615))?4:0;
+    const lit=animated&&lockPulse(pulse,unlock);
+    illuminate(surface,lit,data.trunk===true);
     const night=data.studio==='midnight'||data.studio==='dusk';
     const lights=data.runningLights===true;
     running.emissiveIntensity=(lights?1.63:0.03)+lamp*3.1;

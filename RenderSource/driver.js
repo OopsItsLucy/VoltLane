@@ -49,13 +49,13 @@ function apply(designChanged=false){
 window.snowUpdate=data=>{
  const before=configuration;
  if(before&&Number.isSafeInteger(data.drawID)&&Number.isSafeInteger(before.drawID)&&data.drawID<=before.drawID)return;
- const edited=before&&['series','edition','paint','rims','wheel','seats','plate','plateArt','studio','trim','tinted','satin','spoiler'].some(k=>data[k]!==before[k]&&(k!=='plateArt'||JSON.stringify(data[k])!==JSON.stringify(before[k])));
+ const edited=before&&['series','edition','paint','rims','calipers','wheel','seats','plate','plateArt','studio','trim','tinted','satin','spoiler'].some(k=>data[k]!==before[k]&&(k!=='plateArt'||JSON.stringify(data[k])!==JSON.stringify(before[k])));
  configuration=data;
  apply(!!edited||!!before?.paused&&!data.paused);
 };
 window.studioPortrait=style=>{
  if(!scene||!configuration||!style||!readyShell(configuration.series))return null;
- if(!['series','edition','paint','rims','seats','studio','trim','tinted','satin','spoiler'].every(k=>style[k]===configuration[k]))return null;
+ if(!['series','edition','paint','rims','calipers','seats','studio','trim','tinted','satin','spoiler'].every(k=>style[k]===configuration[k]))return null;
  if(configuration.wheel!==style.wheel)return null;
  return scene.portrait();
 };

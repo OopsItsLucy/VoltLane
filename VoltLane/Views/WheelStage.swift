@@ -85,7 +85,7 @@ struct WheelStage: View {
 
     private var data: Fields {
         [
-            "paint": "#" + look.paint, "seats": "#" + look.seats, "rims": "#" + look.wheels,
+            "paint": "#" + look.paint, "seats": "#" + look.seats, "rims": "#" + look.wheels, "calipers": look.brakeFinish,
             "wheel": look.wheelModel.sceneValue, "studio": look.light.rawValue, "satin": look.satin,
             "series": g.shownBody.series.rawValue, "edition": g.shownBody.edition.rawValue,
             "trim": g.shownTrim, "tinted": look.tinted, "spoiler": g.shownLip, "runningLights": look.runningLights,

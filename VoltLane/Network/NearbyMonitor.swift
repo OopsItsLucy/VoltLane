@@ -296,7 +296,7 @@ import UIKit
         guard let app, app.readingRadioStyle else {return}
         app.readingRadioStyle = false
         guard eligible, app.sceneActive, app.foreground, let token = app.fleetToken else {return}
-        let style = current ? bytes.flatMap{ VehicleStyle.radio($0,model3:Fleet.model(token.vin) == "Model 3") } : nil
+        let style = current ? bytes.flatMap{ VehicleStyle.radio($0,model3:Fleet.model(token.vin) == "Model 3",family:Fleet.model(token.vin)) } : nil
         app.receivedStyle(style,from:.radio,for:token)
     }
 

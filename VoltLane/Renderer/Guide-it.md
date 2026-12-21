@@ -40,13 +40,13 @@ In **Design** puoi cambiare vernice, cerchi, sedili, illuminazione e spoiler. **
 
 Tieni premuta un’azione rapida per sostituirla. Tocca la batteria per passare dalla percentuale all’autonomia. Il file di personalizzazione esclude nomi, targa, dati di guida e accessi.
 
-Apri **Il mio studio → Design → Studio cerchi**. Scegli una replica per Model 3 in **Cerchi di serie** o tocca **Da foto**. Fotografa una ruota intera di fronte. In **Regola inquadratura**, allinea il contorno al bordo metallico e il punto al mozzo. Ogni coppia di razze conta come una ripetizione. Regola a occhio diametro, profondità e colore. Controlla l’auto intera e conferma con il segno di spunta. VoltLane salva e sincronizza la forma calcolata. Per cambiare il ritaglio seleziona di nuovo la foto. L’immagine resta esclusa dai design e dalla sincronizzazione Wi-Fi.
+Apri **Il mio studio → Design → Studio cerchi**. Scegli un cerchio da 18 a 22 pollici in **Cerchi di serie** o tocca **Da foto**. Fotografa una ruota intera di fronte. In **Regola inquadratura**, allinea il contorno al bordo metallico e il punto al mozzo. Ogni coppia di razze conta come una ripetizione. Regola a occhio diametro, profondità e colore. Controlla l’auto intera e conferma con il segno di spunta. VoltLane salva e sincronizza la forma calcolata. Per cambiare il ritaglio seleziona di nuovo la foto. L’immagine resta esclusa dai design e dalla sincronizzazione Wi-Fi.
 
-La modalità **Automatica** cerca i due bordi di ogni razza. Se le razze dritte sembrano ondulate, scegli **Dritte**, anche per un cerchio già salvato. Per le razze curve o doppie usa **Da foto**. Controlla il diametro sullo pneumatico. **Pinze argentate** cambia solo la grafica.
+La modalità **Automatica** cerca i due bordi di ogni razza. Se le razze dritte sembrano ondulate, scegli **Dritte**, anche per un cerchio già salvato. Per le razze curve o doppie usa **Da foto**. Controlla il diametro sullo pneumatico. Scegli o crea un colore per le pinze dei freni. La freccia circolare ripristina il colore di serie. Alla chiusura si ripiegano gli specchietti del modello sullo schermo.
 
 In **Importa da Tesla** scegli **Leggi via Bluetooth** sull’iPhone vicino all’auto attiva o **Leggi via Tesla Fleet** su entrambi i dispositivi. Fleet può avere un costo. Seleziona i dati corretti e conferma. L’auto potrebbe ignorare cerchi sostituiti e pellicole. Cambia solo il modello in VoltLane.
 
-Usa **Esporta cerchio** per salvare il cerchio ricavato dalla foto in un file JSON. Aprilo da **Da foto → File**. Il segno di spunta cambia solo i cerchi e mantiene vernice, interni e comandi.
+Usa **Esporta cerchio** per salvare il cerchio ricavato dalla foto in un file JSON. Aprilo da **Da foto → File**. Il segno di spunta applica i cerchi e il colore delle pinze e mantiene vernice, interni e comandi.
 
 ## I tuoi viaggi senza un’app Fleet
 
@@ -63,6 +63,8 @@ In **Viaggi** scegli 7, 14 o 30 giorni. L’ultimo periodo finisce oggi. Scorri 
 In **Piani** → **Partenza** scegli le 07:30 dal lunedì al venerdì. Inserisci l’ora in cui vuoi partire. Tesla decide quando preparare l’abitacolo e la batteria. Per caricare dalle 22:00 alle 06:00, scegli **Ora di ricarica** → **Fascia oraria** e i giorni di inizio.
 
 **Salva come modello** conserva fino a 14 modelli sul dispositivo. Il promemoria può arrivare all’ora scelta o 15, 30 o 45 minuti prima. L’avviso non avvia il riscaldamento o la ricarica. Le programmazioni della demo si azzerano al riavvio.
+
+Per provare la ricarica nella demo, scegli oggi e imposta l’inizio fra due minuti. Applica il piano all’auto demo. Lascia il cavo collegato e la batteria sotto il limite. Quando torni, la simulazione tiene conto del tempo trascorso.
 
 ### Salva la programmazione nell’auto
 

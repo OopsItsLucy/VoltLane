@@ -1,16 +1,26 @@
 # VoltLane auf Android testen
 
-**2.0.0 Alpha 25** · [APK herunterladen](https://github.com/OopsItsLucy/VoltLane/releases/download/v2.0.0-android-alpha.25/VoltLane-2.0-Android-Alpha-25.apk) · [Prüfsumme](https://github.com/OopsItsLucy/VoltLane/releases/download/v2.0.0-android-alpha.25/VoltLane-2.0-Android-Alpha-25.apk.sha256)
+**2.0.1 Alpha 28** · [APK herunterladen](https://github.com/OopsItsLucy/VoltLane/releases/download/v2.0.1-alpha.28/VoltLane-2.0.1-Android-Alpha-28.apk) · [Prüfsumme](https://github.com/OopsItsLucy/VoltLane/releases/download/v2.0.1-alpha.28/VoltLane-2.0.1-Android-Alpha-28.apk.sha256)
 
 ## Die erste Runde ohne Auto
 
-1. Lade die Datei **VoltLane-2.0-Android-Alpha-25.apk** aus dem [Android-Testrelease](https://github.com/OopsItsLucy/VoltLane/releases/tag/v2.0.0-android-alpha.25) auf dein Smartphone. Du brauchst Android 8 oder neuer auf einem 64-Bit-Gerät mit ARM- oder x86-Prozessor und eine aktuelle Android System WebView.
+1. Lade die Datei **VoltLane-2.0.1-Android-Alpha-28.apk** aus dem [Android-Testrelease](https://github.com/OopsItsLucy/VoltLane/releases/tag/v2.0.1-alpha.28) auf dein Smartphone. Du brauchst Android 8 oder neuer auf einem 64-Bit-Gerät mit ARM- oder x86-Prozessor und eine aktuelle Android System WebView.
 2. Öffne die APK in den Downloads. Prüfe, dass Android „VoltLane“ anzeigt. Falls das Gerät nach einer Installationsfreigabe fragt, erteile sie nur der verwendeten Quelle und widerrufe sie danach wieder. Lass bestehende Geräteschutz- oder Firmenrichtlinien aktiv. Wenn eine Sperre erscheint, reicht uns zunächst der Wortlaut.
 3. Wähle **Demo starten**. Dafür brauchst du weder Tesla-Konto noch Bluetooth oder Internet. Die Aktionen in der Demo wirken nur auf das Modell.
 4. Drehe das Auto, tippe unter **Türen** eine Tür an und wechsle zu **Klima**. Schalte die Sitzheizung ein. Probiere unter **Laden** die Animation und unter **Planen** eine Abfahrt aus.
 5. Ändere unter **Mehr → Studio** Lack und Felgen. Wische unter **Mehr → Fahrten** durch die Wochen und die Zeiträume 7, 14 und 30 Tage. Prüfe Hochformat, Querformat und die Android-Zurück-Geste.
 6. Schließe die App, öffne sie wieder und prüfe deine Gestaltung. Probiere das VoltLane-Widget auf dem Startbildschirm aus. Die eigene Darstellung wird beim Besuch der Garage vorbereitet.
 7. Halte das App-Symbol gedrückt. Unterstützte Startbildschirme bieten **Klima**, **Abfahrt**, **Ladezeit** und **Fahrten** an. Die Planungsaktionen öffnen nur einen Entwurf.
+
+## Ladeplan und Fahrzeugdarstellung prüfen
+
+1. Starte die Demo. Unter **Laden** muss das Kabel verbunden sein. Wähle ein Ladelimit über dem aktuellen Akkustand.
+2. Tippe auf **Planen → + Ladezeit**. Lege den Start zwei Minuten in die Zukunft und wähle den passenden Wochentag. Tippe auf **In Demo übernehmen**. Eine Vorlage allein startet keine Ladung.
+3. Auf der Startseite siehst du die Startzeit und dann den Ladestrom. Wechselst du kurz in eine andere App, holt die Demo die verstrichene Zeit nach. Beim kompletten Neustart der App beginnen die Beispieldaten von vorn.
+4. Vergleiche im Studio Model 3 Highland und Performance. Prüfe Lufteinlässe, Spoiler, Felgen und Bremssättel. Der Rundpfeil bei den Bremssätteln stellt die Serienfarbe wieder her.
+5. Drehe das Modell zur Heckansicht und verriegle oder entriegle das Demoauto. Prüfe die Spiegel und beide Blinker. Beim Highland und beim Juniper blinken mit geöffneter Heckklappe die unteren Leuchten. Beim Cybertruck bleiben beide Blinker am Fahrzeug.
+
+Spiegel und Blinker sind Animationen der Vorschau. Die Spiegel folgen im Stand dem angezeigten Schlosszustand. Die App sendet dafür keinen Spiegelbefehl.
 
 ## So bekommst du ein hilfreiches Fehlerprotokoll
 

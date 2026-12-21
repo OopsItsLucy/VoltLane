@@ -40,13 +40,13 @@ En **Diseño** puedes cambiar el color, las llantas, los asientos, la iluminaci�
 
 Mantén pulsado un acceso rápido para sustituirlo. Toca la batería para alternar entre porcentaje y autonomía. Al compartir un diseño se excluyen nombres, matrículas, datos de conducción y sesiones.
 
-Abre **Mi estudio → Diseño → Estudio de llantas**. Elige una réplica del Model 3 en **Llantas de serie** o toca **Desde foto**. Haz una foto frontal de una rueda completa. En **Ajustar encuadre**, coloca el contorno sobre el borde metálico y el punto en el centro del buje. Cada pareja de radios cuenta como una repetición. Ajusta el diámetro, la profundidad y el color a ojo. Revisa el coche y confirma con la marca de verificación. VoltLane guarda y sincroniza la forma calculada. Para cambiar el recorte, vuelve a elegir la foto. La imagen se excluye de los diseños y de la sincronización por wifi.
+Abre **Mi estudio → Diseño → Estudio de llantas**. Elige una llanta de 18 a 22 pulgadas en **Llantas de serie** o toca **Desde foto**. Haz una foto frontal de una rueda completa. En **Ajustar encuadre**, coloca el contorno sobre el borde metálico y el punto en el centro del buje. Cada pareja de radios cuenta como una repetición. Ajusta el diámetro, la profundidad y el color a ojo. Revisa el coche y confirma con la marca de verificación. VoltLane guarda y sincroniza la forma calculada. Para cambiar el recorte, vuelve a elegir la foto. La imagen se excluye de los diseños y de la sincronización por wifi.
 
-El modo **Automático** busca ambos bordes de cada radio. Si los radios rectos se ven ondulados, elige **Rectos**, incluso en una llanta guardada. Usa **Contorno** para radios curvos o dobles. Comprueba el diámetro en el neumático. **Pinzas plateadas** solo cambia el aspecto en la app.
+El modo **Automático** busca ambos bordes de cada radio. Si los radios rectos se ven ondulados, elige **Rectos**, incluso en una llanta guardada. Usa **Contorno** para radios curvos o dobles. Comprueba el diámetro en el neumático. Elige o mezcla un color para las pinzas de freno. La flecha circular recupera el color de serie. Al cerrar el vehículo se pliegan los retrovisores de la vista previa.
 
 Con **Importar de Tesla**, usa **Leer por Bluetooth** en el iPhone cerca del coche activo o **Leer con Tesla Fleet** en ambos dispositivos. Fleet puede tener coste. Elige los datos correctos y confirma. Es posible que el coche desconozca los vinilos o las llantas que has instalado. Solo cambia el modelo en VoltLane.
 
-Usa **Exportar llanta** para guardar la llanta de la foto en un archivo JSON. Ábrelo en **Desde foto → Archivos**. La marca de verificación cambia solo las llantas y conserva la pintura, el interior y los controles.
+Usa **Exportar llanta** para guardar la llanta de la foto en un archivo JSON. Ábrelo en **Desde foto → Archivos**. La marca de verificación aplica las llantas y el color de las pinzas y conserva la pintura, el interior y los controles.
 
 ## Tus viajes sin una aplicación Fleet
 
@@ -63,6 +63,8 @@ En **Viajes**, elige 7, 14 o 30 días. El último periodo termina hoy. Desliza e
 En **Planes** → **Salida** selecciona las 07:30 de lunes a viernes. Indica la hora de salida. Tesla decide cuándo preparar el habitáculo y la batería. Para cargar de 22:00 a 06:00, usa **Hora de carga** → **Franja horaria** y marca los días en que empieza la carga.
 
 **Guardar como plantilla** guarda hasta 14 plantillas en este dispositivo. El recordatorio puede llegar a la hora indicada o 15, 30 o 45 minutos antes. El aviso no inicia la calefacción ni la carga. Los horarios de la demo se restablecen al abrir la aplicación.
+
+Para probar la carga en la demo, elige hoy y un inicio dentro de dos minutos. Aplica el horario al coche de demostración. Deja el cable conectado y la batería por debajo del límite. Al volver, la simulación tiene en cuenta el tiempo transcurrido.
 
 ### Guarda el horario en el coche
 

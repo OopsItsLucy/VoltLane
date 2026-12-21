@@ -213,26 +213,32 @@ extension Check {
                   fields[kCGImagePropertyExifDictionary]==nil, "plate crop has no source metadata")
             var new=Look()
             let chosen=CoachworkChoice(selection:BodyFit(series:.highland,edition:.performance),winter:.preview)
+            new.calipers="FCCA16"
             new.setShell(chosen,for:car)
             let art=PlateArt(theme:.picture,compact:compact,image:bytes)
             new.setPlateArt(art,for:car)
             check(new.plateStyle(for:"B").image==nil && new.shell("B").selection==nil,"per vehicle")
             let pref=PairedPreferences(look:new,profile:car)
             let exported=try JSONEncoder().encode(DesignFile(new))
+            let design=try JSONDecoder().decode(DesignFile.self,from:exported)
+            check(design.valid && design.applying(to: Look()).calipers=="FCCA16","portable brake finish")
             check(!String(decoding:exported,as:UTF8.self).contains("plateArtwork"),"portable style strips plate")
             let dictionary=try pref.fields()
-            check(dictionary.count==31 && (dictionary["plateStyle"]?.count ?? 0)<12288,"bounded style frame")
+            check(dictionary.count==32 && (dictionary["plateStyle"]?.count ?? 0)<12288,"bounded style frame")
             var store=PreferenceVersions()
             try store.record(pref,at:now,source:.phone)
             let payload=try store.encoded()
             let copy=try PreferenceVersions.decode(payload,now:now).values(at:now).applying(to:Look(),profile:car)
-            check(payload.count<32768 && copy.plateStyle(for:car)==art && copy.shell(car)==chosen,"plate and body cross-device round trip")
+            check(copy.calipers=="FCCA16" && payload.count<32768 && copy.plateStyle(for:car)==art && copy.shell(car)==chosen,"plate and body cross-device round trip")
             let old=try JSONSerialization.jsonObject(with:payload) as! [String:Any]
-            let legacy=try JSONSerialization.data(withJSONObject:old.filter{!["bodyStyle","plateStyle"].contains($0.key)})
+            let legacy=try JSONSerialization.data(withJSONObject:old.filter{!["bodyStyle","plateStyle","calipers"].contains($0.key)})
             let peer=try PreferenceVersions.decode(legacy,now:now)
             let merged=try peer.merging(store,now:now).values(at:now)
-            check(merged.bodyStyle==chosen && merged.plateStyle==art,"pre 2.0 peer retains new settings")
+            check(merged.calipers=="FCCA16" && merged.bodyStyle==chosen && merged.plateStyle==art,"pre 2.0 peer retains new settings")
             var invalid=pref
+            invalid.calipers="#00FF00"
+            check((try? invalid.fields())==nil,"reject malformed brake tint")
+            invalid=pref
             invalid.plateStyle.image=Data([0,1,2])
             check((try? invalid.fields())==nil,"reject non-jpeg payload")
             invalid=pref

@@ -11,7 +11,7 @@ import WidgetKit
     private var saved: Key?
     struct Key: Equatable {
         let session: UUID
-        let paint, rims, seats, studio: String
+        let paint, rims, seats, studio, calipers: String
         let fit: BodyFit
         let wheel: WheelDesign
         let satin, trim, tinted, spoiler: Bool
@@ -22,7 +22,8 @@ import WidgetKit
             let l = g.look
             session = g.statusOptions.session
             paint = "#" + l.paint
-            rims = "#" + l.wheels
+            rims = "#" + g.shownRimTint
+            calipers = l.brakeFinish
             seats = "#" + l.seats
             studio = l.light.rawValue
             fit = g.shownBody
@@ -33,7 +34,7 @@ import WidgetKit
             spoiler = g.shownLip
         }
         var style: Fields {
-            ["series":fit.series.rawValue, "edition":fit.edition.rawValue, "paint": paint, "rims": rims, "seats": seats, "studio": studio,
+            ["series":fit.series.rawValue, "edition":fit.edition.rawValue, "paint": paint, "rims": rims, "calipers": calipers, "seats": seats, "studio": studio,
              "wheel": wheel.sceneValue, "satin": satin, "trim": trim, "tinted": tinted, "spoiler": spoiler]
         }
     }

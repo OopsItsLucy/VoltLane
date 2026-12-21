@@ -33,11 +33,20 @@ import android.net.Uri
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
-@Composable fun GarageColor(g:Garage,title:String,selected:String,colors:List<String> = palette,onSet:(String)->Unit){
+@Composable fun BrakeSwatches(g:Garage){
+    val l=g.look
+    val brakeColors=listOf("DCE0E5","D72129","FCCA16","236BD1","9821E4","262930")
+    GarageColor(g,t("Bremssättel","Brake calipers"),l.calipers.ifEmpty{l.factoryBrake},brakeColors,l.calipers.isEmpty()){
+        g.style(l.copy(calipers=it))
+    }
+}
+
+@Composable fun GarageColor(g:Garage,title:String,selected:String,colors:List<String> = palette,factory:Boolean?=null,onSet:(String)->Unit){
     var custom by remember{mutableStateOf(false)}
     var customHex by remember{mutableStateOf(selected)}
     Row(M.fillMaxWidth().padding(top=15.dp),verticalAlignment=Alignment.CenterVertically){
         Ink(title,18,weight=FontWeight.SemiBold,mod=M.weight(1f))
+        if(factory!=null)Chip(g,t("Serie","Standard"),I.Refresh,compact=true,on=factory){custom=false;onSet("")}
         Chip(g,"#$selected",I.Colorize,compact=true,on=custom){customHex=selected;custom=!custom}
     }
     Swatches(g,selected,colors){onSet(it);customHex=it}
@@ -80,7 +89,9 @@ import kotlinx.coroutines.withContext
     GarageColor(g,t("Lack","Paint"),l.paint){g.style(l.copy(paint=it,follow=false))}
     Toggle(g,t("Satiniert","Satin"),l.satin){g.style(l.copy(satin=it))}
     Line()
-    Item(I.DonutLarge,Page.WHEEL.label(),g.wheels.firstOrNull{it.id==l.wheel}?.title?:t("Eigene Felge","Custom wheel")){g.go(Page.WHEEL)}
+    Item(I.DonutLarge,Page.WHEEL.label(),g.wheels.firstOrNull{it.id==l.displayedWheel}?.label?:t("Eigene Felge","Custom wheel")){g.go(Page.WHEEL)}
+    Line()
+    BrakeSwatches(g)
     Line()
     Item(I.Badge,Page.PLATE.label(),if(l.hiddenPlate)"•••" else l.plate){g.go(Page.PLATE)}
     Line()

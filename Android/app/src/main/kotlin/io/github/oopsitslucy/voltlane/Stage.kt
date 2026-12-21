@@ -37,13 +37,13 @@ private fun Garage.renderParams():JSONObject{
     val run=(c.demo || (c.active && c.status=="online" && now-c.chargeAt in -5000..95000)) && c.charging==true && !c.moving
     val winter=(l.winter=="on" || (l.winter=="auto" && c.santa)) && page !in listOf(Page.WHEEL,Page.PLATE,Page.DOORS)
     val d=mapJson(
-        "series" to l.series,"edition" to l.edition,"paint" to "#${l.paint}","rims" to "#${l.rims}","seats" to "#${l.seats}",
+        "series" to l.series,"edition" to l.edition,"paint" to "#${l.paint}","rims" to "#${l.displayedRims}","calipers" to l.calipers.let{if(it.isEmpty())"" else "#$it"},"seats" to "#${l.seats}",
         "wheel" to wheelForm(),"studio" to (if(l.night && java.time.LocalTime.now().hour !in 7..18)"midnight" else l.studio),"satin" to l.satin,"trim" to l.trim,"tinted" to l.tinted,
         "spoiler" to l.lip,"plateArt" to l.plateData(l.hiddenPlate),"plate" to if(l.hiddenPlate)"VOLTLANE" else l.plate,
         "shot" to rev,"angle" to shot,"tour" to (cinema && tour && !l.reduce),"inDrawer" to (!cinema && !welcome),
-        "paused" to (!foreground || !isStage || reportSite),"flash" to flash,"lockEvent" to lockEvent,
+        "paused" to (!foreground || !isStage || reportSite),"flash" to flash,"lockEvent" to lockEvent,"unlocking" to unlocking,
         "reduce" to l.reduce,"replay" to replay,"markers" to (show && (l.markers || pinOverride) && page!=Page.DOORS && !winter),
-        "locked" to c.locked,"frunk" to (c.frunk==true),"trunk" to (c.trunk==true),"chargePort" to (show && c.port==true),
+        "locked" to c.locked,"inGear" to (fresh || c.moving),"frunk" to (c.frunk==true),"trunk" to (c.trunk==true),"chargePort" to (show && c.port==true),
         "charging" to (show && run),"plugged" to (show && (c.plugged==true||run) && !c.moving),
         "winter" to winter,"runningLights" to l.lights,"effects" to l.fx,"language" to language,"decimal" to if(language=="en")"." else ",",
         "wheelNames" to JSONArray(listOf(t("VL","FL"),t("VR","FR"),t("HL","RL"),t("HR","RR"))),
@@ -139,7 +139,7 @@ class StageBrowser(context:Context,val g:Garage,val state:(String)->Unit):WebVie
     }
     // Prepare one plate-free thumbnail while the renderer is already running,
     // so the very first widget can use it without launching a WebView in the background.
-    private val portraitFields=listOf("series","edition","paint","rims","wheel","seats","studio","trim","satin","tinted","spoiler")
+    private val portraitFields=listOf("series","edition","paint","rims","calipers","wheel","seats","studio","trim","satin","tinted","spoiler")
     private fun portraitStyle(d:JSONObject)=
         (BuildConfig.VERSION_CODE.toString()+"|"+portraitFields.joinToString("|"){d.optString(it)}).slotID()
     private val portrait=Runnable{capturePortrait()}

@@ -40,13 +40,13 @@ Em **Estilo** podes mudar a pintura, as jantes, os bancos, a iluminação e o sp
 
 Mantém premida uma ação rápida para a substituir. Toca na bateria para alternar entre percentagem e autonomia. O ficheiro de personalização exclui nomes, matrícula, dados de condução e sessões.
 
-Abre **O meu estúdio → Estilo → Estúdio de jantes**. Escolhe uma réplica do Model 3 em **Jantes de série** ou toca em **De uma foto**. Fotografa uma roda inteira de frente. Em **Ajustar enquadramento**, alinha o contorno com o aro metálico e o ponto com o cubo. Cada par de raios conta como uma repetição. Ajusta o diâmetro, a profundidade e a cor a olho. Vê o carro completo e confirma com o visto. A VoltLane guarda e sincroniza a forma calculada. Para mudar o recorte, seleciona a foto de novo. A imagem fica fora dos estilos guardados e da sincronização por Wi-Fi.
+Abre **O meu estúdio → Estilo → Estúdio de jantes**. Escolhe uma jante de 18 a 22 polegadas em **Jantes de série** ou toca em **De uma foto**. Fotografa uma roda inteira de frente. Em **Ajustar enquadramento**, alinha o contorno com o aro metálico e o ponto com o cubo. Cada par de raios conta como uma repetição. Ajusta o diâmetro, a profundidade e a cor a olho. Vê o carro completo e confirma com o visto. A VoltLane guarda e sincroniza a forma calculada. Para mudar o recorte, seleciona a foto de novo. A imagem fica fora dos estilos guardados e da sincronização por Wi-Fi.
 
-O modo **Automático** procura ambos os contornos de cada raio. Se os raios retos parecerem ondulados, escolhe **Retos**, mesmo numa jante guardada. Para raios curvos ou duplos, usa **Contorno**. Confirma o diâmetro no pneu. **Pinças prateadas** altera apenas a imagem.
+O modo **Automático** procura ambos os contornos de cada raio. Se os raios retos parecerem ondulados, escolhe **Retos**, mesmo numa jante guardada. Para raios curvos ou duplos, usa **Contorno**. Confirma o diâmetro no pneu. Escolhe ou cria uma cor para as pinças dos travões. A seta circular repõe a cor de fábrica. Ao trancar, os retrovisores recolhem apenas na pré-visualização.
 
 Em **Importar da Tesla**, escolhe **Ler por Bluetooth** no iPhone perto do carro ativo ou **Ler pela Tesla Fleet** em ambos os dispositivos. A Fleet pode ter custos. Seleciona os dados corretos e confirma. O carro pode desconhecer jantes instaladas mais tarde ou películas. Só o modelo na VoltLane muda.
 
-Usa **Exportar jante** para guardar a jante da foto num pequeno ficheiro JSON. Abre-o em **De uma foto → Ficheiros**. O visto aplica só as jantes e mantém a pintura, o interior e os comandos.
+Usa **Exportar jante** para guardar a jante da foto num pequeno ficheiro JSON. Abre-o em **De uma foto → Ficheiros**. O visto aplica as jantes e a cor das pinças e mantém a pintura, o interior e os comandos.
 
 ## As tuas viagens sem uma aplicação Fleet
 
@@ -63,6 +63,8 @@ Em **Viagens**, escolhe 7, 14 ou 30 dias. O último período termina hoje. Desli
 Em **Planos** → **Partida** escolhe as 07:30 de segunda a sexta. Indica a hora a que queres sair. A Tesla decide quando preparar o habitáculo e a bateria. Para carregar das 22:00 às 06:00, escolhe **Hora de carga** → **Intervalo** e os dias em que o carregamento começa.
 
 **Guardar como modelo** guarda até 14 modelos no dispositivo. O lembrete pode chegar à hora escolhida ou 15, 30 ou 45 minutos antes. A notificação não inicia o aquecimento nem o carregamento. Os horários da demonstração são repostos ao reiniciar.
+
+Para experimentar o carregamento na demonstração, escolhe o dia de hoje e o início daqui a dois minutos. Aplica o horário ao carro de demonstração. Deixa o cabo ligado e a bateria abaixo do limite. A simulação considera o tempo decorrido quando regressas.
 
 ### Guardar o horário no carro
 

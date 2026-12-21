@@ -30,7 +30,7 @@ class PeerSecret(val key:ByteArray,val service:String){
  * fields for permissions, notifications, Bluetooth, Tesla, reports or plans. */
 data class Preferences(val look:Look,val shelf:JSONObject=JSONObject())
 class PreferenceWire(val rims:List<Rim>){
-    private val extras=setOf("glass","wheelModel","plateStyle","bodyStyle")
+    private val extras=setOf("glass","wheelModel","plateStyle","bodyStyle","calipers")
     private val base=Base64.getEncoder()
     private val decoder=Base64.getDecoder()
     private fun quote(s:String):String {
@@ -58,7 +58,7 @@ class PreferenceWire(val rims:List<Rim>){
             "lip" to l.spoiler,"blackTrim" to l.trim,"winter" to when(l.winter){"on"->"preview";"off"->"off";else->"vehicle"})
         val values=linkedMapOf<String,Any>("language" to l.language.ifEmpty{"system"},"glass" to l.glass,"wheelModel" to DesignCodec.wheel(l,rims),
             "plateStyle" to plate,"bodyStyle" to shell,"accent" to l.accent.takeIf{it in studioAccents}.orEmpty().ifBlank{studioAccents.first()},
-            "paint" to l.paint,"wheels" to l.rims,"seats" to l.seats,"studio" to l.studio,
+            "paint" to l.paint,"wheels" to l.rims,"calipers" to l.calipers,"seats" to l.seats,"studio" to l.studio,
             "satin" to l.satin,"spoiler" to l.spoiler,"trim" to l.trim,"tinted" to l.tinted,
             "lamps" to l.lights,"air" to l.fx,"night" to l.night,"markers" to l.markers,"reduce" to l.reduce,
             "feedback" to l.feedback,"distanceFirst" to !l.batteryFirst,"camera" to l.preferred,
@@ -107,9 +107,10 @@ class PreferenceWire(val rims:List<Rim>){
         require(data.size in 1..32768)
         val msg=JSONObject(String(data,Charsets.UTF_8))
         val items=msg.getJSONObject("items")
-        require(msg.getInt("version")==1 && msg.keys().asSequence().toSet()==extras+setOf("version","items"))
+        require(msg.getInt("version")==1 && msg.keys().asSequence().toSet()+"calipers"==extras+setOf("version","items"))
         require(items.keys().asSequence().toSet()==defaults.keys-extras)
         return defaults.mapValues{(k,_)->
+            if(k=="calipers" && !msg.has(k))return@mapValues Value(defaults.getValue(k),0,false)
             val v=(if(k in extras)msg else items).getJSONObject(k)
             val origin=v.getString("origin")
             val tick=v.getLong("tick")
@@ -150,7 +151,8 @@ class PreferenceWire(val rims:List<Rim>){
             fun color(k:String)=getString(k).also{require(it.matches(paintRE))}
             val l=DesignCodec.applyWheel(getJSONObject("wheelModel"),old,rims).copy(language=lang.takeUnless{it=="system"}.orEmpty(),
                 glass=getInt("glass").also{require(it in 0..100)},series=m.id,edition=edition,
-                accent=getString("accent").also{require(it in studioAccents)},paint=color("paint"),rims=color("wheels"),seats=color("seats"),
+                accent=getString("accent").also{require(it in studioAccents)},paint=color("paint"),rims=color("wheels"),
+                calipers=getString("calipers").also{require(it.isEmpty()||it.matches(paintRE))},seats=color("seats"),
                 studio=getString("studio").also{require(it in mapNames)},satin=getBoolean("satin"),spoiler=getBoolean("spoiler"),
                 trim=getBoolean("trim"),tinted=getBoolean("tinted"),lights=getBoolean("lamps"),fx=getBoolean("air"),night=getBoolean("night"),
                 markers=getBoolean("markers"),reduce=getBoolean("reduce"),feedback=getBoolean("feedback"),batteryFirst=!getBoolean("distanceFirst"),

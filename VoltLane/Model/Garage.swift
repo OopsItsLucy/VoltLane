@@ -82,6 +82,11 @@ struct Notice: Identifiable {
     private(set) var returningHome = false
     @Published var flash = 0
     @Published var lockFeedback = 0
+    private(set) var unlocking = false
+    func lockSignal(_ ticket: Ticket) {
+        unlocking = ticket.service == "unlock"
+        lockFeedback &+= 1
+    }
     @Published var replay = false
     @Published var energyPulse = EnergyPulse()
     @Published var firmwarePulse = FirmwarePulse()
@@ -607,7 +612,7 @@ struct Notice: Identifiable {
                     }
                     self.record(L("Demo · ") + ticket.title)
                     if ticket.target == .flash { self.flash &+= 1 }
-                    if ticket.target == .locked { self.lockFeedback &+= 1 }
+                    if ticket.target == .locked { self.lockSignal(ticket) }
                     if ticket.target == .trunk { self.camera(.rear) }
                     if ticket.target == .frunk { self.camera(.studio) }
                     self.announce(L("Demo · ") + ticket.title, "checkmark.circle")

@@ -43,40 +43,15 @@ struct VehicleStyle: Equatable {
         "redmulticoat": "B11424", "red": "B11424", "ultrared": "990D27", "garnetred": "8F2029",
         "midnightcherryred": "660D22",
     ]
-    private static func resolve(_ key: String, caps: Bool?) -> WheelStyle? {
-        switch key {
-        case "pinwheel18", "aero18", "aero": return caps == false ? .aero : .aeroCover
-        case "pinwheel18capkit", "aero18capkit": return .aero
-        case "pinwheelrefresh18", "aerorefresh18", "aerov218": return caps == false ? .aero : .aeroRefresh
-        case "stiletto19", "sport19", "aeroturbine19": return .stiletto19
-        case "stilettorefresh19", "sportrefresh19", "sportv219": return .sportRefresh
-        case "stiletto20", "sport20": return .stiletto20
-        case "stiletto20dark", "stiletto20darkstaggered", "stiletto20darksquare": return .stilettoDark
-        case "gemini19", "gemini19square", "gemini19staggered", "apollo19":
-            return caps == false ? .gemini : .geminiCover
-        case "gemini19dark", "apollo19metallicshadow": return .geminiDark
-        case "apollo19capkit": return .gemini
-        case "uberturbine20gunpowder", "uberturbine20", "uberturbine20black", "uberturbine": return .uberturbine
-        case "zerog20", "zerog20gunpowder": return .zeroG
-        case "glider18", "photon18": return caps == false ? .photon : .photonCover
-        case "photon18capkit": return .photon
-        case "prismata18": return caps == false ? .prismata : .prismataCover
-        case "nova19", "helix19": return .nova
-        case "nova19dark", "nova19zerog": return .novaDark
-        case "warp19", "wishbone19staggered": return .warp19
-        case "warp20", "wishbone20staggered": return caps == true ? .warpAero : .warp20
-        default: return nil
-        }
-    }
-    static func radio(_ data: Data, model3: Bool) -> Self? {
+    static func radio(_ data: Data, model3: Bool, family: String? = nil) -> Self? {
         guard !data.isEmpty, data.count <= 2048,
             let reply = try? JSONSerialization.jsonObject(with: data) as? Fields, reply.count == 1,
             let options = reply["vehicle_config"] as? Fields
         else { return nil }
-        return Self(options, model3: model3)
+        return Self(options, model3: model3, family: family)
     }
 
-    init?(_ config: Fields, model3: Bool) {
+    init?(_ config: Fields, model3: Bool, family: String? = nil) {
         func value(_ key: String) -> String {
             guard let text = config[key] as? String, text.utf8.count <= 64 else { return "" }
             return text.lowercased().replacingOccurrences(of: "ü", with: "u")
@@ -85,7 +60,8 @@ struct VehicleStyle: Equatable {
         let custom = (config["paint_color_override"] as? String ?? "").uppercased()
         let color = custom.hasPrefix("#") ? String(custom.dropFirst()) : custom
         paint = DesignFile.hex(color) ? color : Self.paints[value("exterior_color")]
-        wheels = model3 ? Self.resolve(value("wheel_type"), caps: config["wheel_caps_on"] as? Bool) : nil
+        let name = family ?? (model3 ? "Model 3" : "")
+        wheels = WheelStyle.factoryCodes[name + ":" + value("wheel_type")]?.value(caps: config["wheel_caps_on"] as? Bool)
         switch value("interior_trim_type") {
         case "black", "allblack", "blackconsole2", "carbonblack", "ebonyblack": seats = "222428"
         case "white", "whiteconsole2", "blackandwhite", "carbonwhite", "walnutwhite": seats = "F1F1E9"
@@ -100,7 +76,7 @@ struct VehicleStyle: Equatable {
         }
         switch value("spoiler_type") {
         case "none", "nospoiler": spoiler = false
-        case "passive", "carbon", "carbonfiber", "performance": spoiler = model3 ? true : nil
+        case "passive", "carbon", "carbonfiber", "performance": spoiler = ["Model 3","Model Y","Model S"].contains(name) ? true : nil
         default: spoiler = nil
         }
         guard !fields.isEmpty else { return nil }
@@ -145,7 +121,7 @@ extension Fleet {
         guard let row = reply["response"] as? Fields, (row["vin"] as? String ?? session.vin) == session.vin,
             let data = row["vehicle_config"] as? Fields
         else { return nil }
-        return VehicleStyle(data, model3: model(session.vin) == "Model 3")
+        return VehicleStyle(data, model3: model(session.vin) == "Model 3", family: model(session.vin))
     }
 }
 

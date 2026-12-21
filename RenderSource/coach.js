@@ -1,5 +1,8 @@
 import * as T from 'three';
 import {assetId,loadParts} from './shell.js';
+import {mirrors} from './mirrors.js';
+import {fitFascia} from './fascia.js';
+import {attachSignals} from './signals.js';
 import {fitAccents} from './signature.js';
 const V=(...p)=>new T.Vector3(...p);
 export const seriesNames=['classic3','highland','originalY','juniper','standardY','longY','noseS','classicS','refreshS','classicX','refreshX','truck'];
@@ -57,7 +60,9 @@ function fit(part,c,compact,wheels){
  if(o.geometry!==source)o.geometry.dispose();
  o.geometry=source;
  if(!axle)o.visible=visible;
- if(!c.asset&&(!plate||!compact))return;
+ if(o.name.startsWith('suspensi')){o.visible=!c.asset&&visible;return}
+ const caliper=o.name.startsWith('hub_');
+ if(!c.asset&&!caliper&&(!plate||!compact))return;
  if(c.asset&&!axle&&(!inner||c.nativeCabin)&&!plate){o.visible=false;return}
  const geo=source.clone(),old=source.attributes.position;
  const pos=new T.Float32BufferAttribute(new Float32Array(old.count*3),3),p=V();
@@ -70,8 +75,14 @@ function fit(part,c,compact,wheels){
        p.y-=.727;p.add(c.registration);
      }
    } else if(axle){
-     const [x,y,z,edge,r]=wheels[+(p.z>0)];
-     p.x*=edge/.956;p.y=y+(p.y-.34)*r/.334;p.z=z*c.stretch+(p.z-(p.z>0?1.301:-1.559))*r/.334;
+     const back=p.z>0,original=back?1.301:-1.559;
+     const [,y,z,edge,r]=wheels?.[+back]??[0,.34,original,.956,.334];
+     // Calipers stay centred on the disc regardless of the tire diameter.
+     const radius=caliper?Math.min(r,.342):r;
+     const sy=caliper&&!back?(c.sport?.765:.665):1;
+     const dz=caliper?(back?-.019:c.sport?.009:.004):0;
+     p.x*=edge/.956;p.y=y+(p.y-.34)*sy*radius/.334;
+     p.z=z*c.stretch+(p.z-original+dz)*radius/.334;
    } else {p.y+=.604*c.roof;p.z*=c.stretch}
    p.applyMatrix4(inv);pos.setXYZ(i,p.x,p.y,p.z);
  }
@@ -90,7 +101,7 @@ export function coachworks(model,scene,surface,lip,drive,charger,hinges) {
  const dimensions=drive.axles.map(a=>a.radius);
  const originalPlate=rest.get('trunk').world.clone().invert();
  const plateLocal=V(),portDelta=V(),modelInverse=model.matrixWorld.clone().invert();
- let prior,extras=[],shape=profile('classic3');
+ let mirrorsRig,prior,extras=[],shape=profile('classic3');
  const wings=new Map();
  function attach(owner,mesh){
     const target=hinges.find(h=>h.key===owner)?.node??model;
@@ -105,7 +116,7 @@ export function coachworks(model,scene,surface,lip,drive,charger,hinges) {
     return mesh;
  }
  function clear(){
-    const preserve=new Set(Object.values(surface));
+    const preserve=new Set([...Object.values(surface),...parts.map(p=>p.o.material)]);
     for(const n of extras){
       n.removeFromParent();
       n.traverse(o=>{
@@ -120,7 +131,10 @@ export function coachworks(model,scene,surface,lip,drive,charger,hinges) {
     if(prior===key)return;
     clear();shape=profile(data.series,data.edition);
     const c=shape;
-    const wheels=c.asset?loadParts(c,surface,attach):null;
+    mirrorsRig=mirrors(c);
+    const wheels=c.asset?loadParts(c,surface,(owner,mesh)=>{
+      mirrorsRig.split(mesh);return attach(owner,mesh);
+    }):null;
     c.wheels=wheels;
     for(const entry of parts){
       if(entry.plate){
@@ -133,6 +147,7 @@ export function coachworks(model,scene,surface,lip,drive,charger,hinges) {
         o.matrixWorldNeedsUpdate=true;
       }
       fit(entry,c,!!data.plateArt?.compact,wheels);
+      if(!c.asset)mirrorsRig.split(entry.o,entry.matrix);
     }
     for(const {node,original} of holders){
        node.position.copy(original);node.scale.setScalar(1);
@@ -147,7 +162,10 @@ export function coachworks(model,scene,surface,lip,drive,charger,hinges) {
     portDelta.copy(c.port).sub(V(-.8117,.8733,1.93));
     charger.relocate(c.port);
     if(lip)lip.reshape(p=>p,c.id,c.edition,c.deck);
+    mirrorsRig.attachTo(attach);
     fitAccents(c,surface,attach);
+    attachSignals(c,surface,attach);
+    fitFascia(c,attach);
     for(const h of hinges){
       if(!h.node)continue;
       const base=rest.get(h.key);
@@ -158,7 +176,8 @@ export function coachworks(model,scene,surface,lip,drive,charger,hinges) {
     }
     prior=key;
  }
- function animate(){
+ function animate(fold=0){
+   mirrorsRig?.pose(fold);
    if(!shape.asset)return;
    for(const h of hinges){
      if(!h.node)continue;

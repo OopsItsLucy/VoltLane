@@ -1,3 +1,4 @@
+import {bedCorners} from './truckLights.js';
 import * as T from 'three';
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
 const v=(...p)=>new T.Vector3(...p);
@@ -51,9 +52,7 @@ export function fitAccents(c,s,attach){
      if(inside)stroke(p.map(([x,y,z,h,k])=>[x,y+h*.16,z+Math.sign(z)*.006,h*.236,k]),inside,g,false);
    }
  };
- const arc=(rows,m,g=face,r=.006)=>{for(const a of [-1,1])line(g,rows.map(([x,y,z])=>[x*a,y,z]),r,m,15)};
  if(c.asset==='Y'){
-   arc([[.483,.69,-2.237],[.56,.705,-2.184],[.65,.713,-2.121],[.713,.72,-2.065],[.779,.755,-1.983],[.811,.782,-1.892]],s.led,face,.004);
    for(const z of [-1.467,1.4178])for(const a of [-1,1]){
      const points=Array.from({length:28},(_,i)=>{
        const angle=-.333+(Math.PI+.666)*i/27;
@@ -76,8 +75,6 @@ export function fitAccents(c,s,attach){
      const l=makeBox(face,.203,.014,.022,silver,a*.671,.364,-2.392,.006);l.rotation.y=-a*.355;
      makeBox(body,.067,.068,2.042,carbon,.909*a,.207,-.05,.019);
    }
-   arc([[.46,.666,-2.409],[.524,.67,-2.369],[.649,.689,-2.341],[.733,.714,-2.292],[.822,.735,-2.189],[.875,.743,-2.055]],s.led);
-   arc([[.495,.91,2.296],[.622,.923,2.221],[.758,.921,2.091],[.826,.916,1.97]],s.brake,body,.012);
    for(const a of [-1,1])makeBox(body,.059,.342,.04,night,a*.748,1.19,.25,.014).rotation.z=a*.55;
  }
  if(c.asset==='X2'||c.asset==='XF'){
@@ -87,16 +84,11 @@ export function fitAccents(c,s,attach){
     for(const a of [-1,1])makeBox(body,.174,.307,1.012,felt,.62*a,.891,1.774,.056);
  }
  if(c.truck){
-    // Integral tonneau, bumper lamps and separate triangular mirrors.
+    bedCorners(body,night,panel);
+    // Integral tonneau.
     const deck=makeBox(body,1.491,.028,1.811,night,0,1.577,1.822,.006);
     deck.rotation.x=.151;
     for(let i=0;i<28;i++)makeBox(body,1.489,.004,.009,carbon,0,1.725-i*.00957,.953+i*.063,.001);
-    for(const a of [-1,1]){
-      const mirror=makeBox(body,.215,.086,.092,night,1.012*a,1.304,-1.119,.021);
-      mirror.rotation.y=-a*.302;
-      line(body,[[.877*a,1.249,-1.104],[.969*a,1.298,-1.117],[1.021*a,1.304,-1.119]],.023,night);
-      makeBox(body,.206,.036,.013,s.led,.708*a,.646,-2.76,.006).rotation.y=-a*.114;
-    }
  }
  if(c.sport&&(c.asset==="Y"||c.asset==="SA")){
     const y=c.S?.777:c.X?.921:c.Y?.871:.746;

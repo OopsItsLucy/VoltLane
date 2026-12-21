@@ -1,5 +1,8 @@
 // An animation belongs to a completed foreground action. Telemetry can
 // change when switching between Bluetooth, cached and live readings.
+export function lockPulse(elapsed,unlock){
+ return elapsed>=0 && (elapsed<235 || (unlock && elapsed>=387 && elapsed<615));
+}
 export function lightEvents(){
  let flash,lock;
  return function consume(data){
