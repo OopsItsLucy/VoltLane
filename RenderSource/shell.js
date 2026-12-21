@@ -65,7 +65,12 @@ export function finishContact(m) {
  if(m.userData.vlContact)return m;
  m.userData.vlContact=true;
  m.defaultAttributeValues={...(m.defaultAttributeValues||{}),contactShade:[0]};
- m.onBeforeCompile=shader=>{
+ // Shared lamps may already carry the charge-port cutout when a later
+ // body is the first to supply baked shading. Preserve both shader hooks.
+ const prior=m.onBeforeCompile,key=m.customProgramCacheKey();
+ m.customProgramCacheKey=()=>key+'-vl-ao';
+ m.onBeforeCompile=function(shader,renderer){
+   prior.call(this,shader,renderer);
    shader.vertexShader='attribute float contactShade; varying float vlAO;\n'+shader.vertexShader
       .replace('#include <begin_vertex>', '#include <begin_vertex>\n vlAO = contactShade;');
    shader.fragmentShader='varying float vlAO;\n'+shader.fragmentShader
@@ -127,8 +132,11 @@ export function loadParts(shape,surface,attach){
        }
      }
    }
-   if(shape.truck&&owner==='trunk'){
-     const [gate,corners]=splitGate(geometry);
+   // The Highland lamp backing was welded to the boot in the source
+   // asset. The port and the matching outer lamp stay on the quarter panels.
+   const fixedSides=shape.asset==='HL'&&key==='trunk:k';
+   if((shape.truck&&owner==='trunk')||fixedSides){
+     const [gate,corners]=fixedSides?splitGate(geometry,.700,.700):splitGate(geometry);
      geometry=gate;
      const rim=new T.Mesh(corners,finish);
      rim.name='VLModel-corners:'+m;attach('shell',rim);

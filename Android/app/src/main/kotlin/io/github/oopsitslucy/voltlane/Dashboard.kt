@@ -28,29 +28,130 @@ import kotlin.math.*
 import java.time.*
 import androidx.compose.ui.graphics.drawscope.Stroke
 
+internal data class ShortcutState(val value:Boolean?, val caption:String?, val hint:String, val savedAt:Long?=null)
+
+/** Session-only hints. No full response, identity or writable command
+ * state is retained. Reset by DriveHub on each account or car change. */
+internal class ShortcutMemory {
+    private val saved=mutableMapOf<String,Reading>()
+    fun clear()=saved.clear()
+    fun record(c:Reading,now:Long=timeMs()){
+        if(c.source !in setOf(Source.CACHE,Source.CLOUD))return
+        fun save(k:String,at:Long,reading:Reading) {
+            if(at <= 0 || at > now+5000 || (saved[k]?.timestamp ?: 0L) > at)return
+            saved[k]=reading.copy(source=Source.CACHE,timestamp=at)
+        }
+        if(c.locked!=null)save("lock",c.bodyAt,Reading(bodyAt=c.bodyAt,locked=c.locked))
+        if(c.trunk!=null)save("trunk",c.bodyAt,Reading(bodyAt=c.bodyAt,trunk=c.trunk))
+        if(c.frunk!=null)save("frunk",c.bodyAt,Reading(bodyAt=c.bodyAt,frunk=c.frunk))
+        if(c.anyWindow!=null)save("windows",c.bodyAt,Reading(bodyAt=c.bodyAt,windows=c.windows))
+        if(c.sentry!=null)save("sentry",c.bodyAt,Reading(bodyAt=c.bodyAt,sentry=c.sentry))
+        if(c.defrost!=null)save("defrost",c.climateAt,Reading(climateAt=c.climateAt,defrost=c.defrost))
+        if(c.climate!=null || c.keeper in 1..3)
+            save("climate",c.climateAt,Reading(climateAt=c.climateAt,climate=c.climate,keeper=c.keeper))
+        if(c.charging!=null || c.plugged==false)
+            save("charge",c.chargeAt,Reading(chargeAt=c.chargeAt,charging=c.charging,plugged=c.plugged,
+                limit=c.limit,battery=c.battery))
+    }
+    fun status(c:Reading,k:String,now:Long):ShortcutState{
+        val state=c.shortcutState(k,now)
+        val old=saved[k] ?: return state
+        if(c.source !in setOf(Source.CACHE,Source.CLOUD,Source.BLUETOOTH) ||
+            k=="charge" && c.charging==true && c.plugged==false)return state
+        if(state.value==null || state.savedAt!=null && state.savedAt < old.timestamp){
+            val prior=old.shortcutState(k,now)
+            if(prior.value!=null)return prior
+        }
+        return state
+    }
+}
+
+internal fun Reading.shortcutState(k:String,now:Long):ShortcutState {
+    val section=when(k) {
+        "climate","defrost" -> RadioField.CABIN
+        "charge" -> RadioField.ENERGY
+        "lock","trunk","frunk","windows","sentry" -> RadioField.DOORS
+        else -> return ShortcutState(null,null,shortcutName(k))
+    }
+    val observed=when(section){
+        RadioField.ENERGY -> chargeAt
+        RadioField.CABIN -> climateAt
+        else -> bodyAt
+    }
+    val unknown=ShortcutState(null,t("Unbekannt","Unknown"),t("Status prüfen","Check status"))
+    if(!demo && (source==Source.EMPTY || source==Source.REPORT || observed>now+5000))return unknown
+    val current=demo || (active && status=="online" && observed>0 && now-observed in -5000L..89999L &&
+        (source!=Source.BLUETOOTH || section in localFields))
+    val savedAt=if(current)null else observed
+
+    if(k=="charge" && plugged==false){
+        if(charging==true)return unknown
+        return ShortcutState(false,t("Getrennt","Unplugged"),t("Ladeansicht öffnen","Open charging controls"),savedAt)
+    }
+    if(k=="climate"){
+        val mode=when(keeper){1->t("Halten","Keep");2->t("Hund","Dog");3->t("Camp","Camp");else->null}
+        if(mode!=null)return ShortcutState(true,mode,t("Klima im Stand","Parked climate"),savedAt)
+    }
+    val on=when(k){
+        "lock"->locked; "charge"->charging; "climate"->climate; "defrost"->defrost
+        "sentry"->sentry; "windows"->anyWindow; "trunk"->trunk; "frunk"->frunk
+        else->null
+    } ?: return unknown
+    val text=when {
+        k=="lock"->lockText(on)
+        k in listOf("windows","trunk","frunk")->opening(on)
+        k=="charge" && !on && plugged==true && battery!=null && limit!=null && battery>=limit -> t("Ziel erreicht","At limit")
+        on -> t("Aktiv","Active")
+        else -> t("Inaktiv","Inactive")
+    }
+    val action=when(k){
+        "lock"->actionName(if(on)"unlock" else "lock")
+        "charge"->actionName(if(on)"stop" else "start")
+        "climate"->actionName(if(on)"off" else "heat")
+        "sentry","defrost"->(if(on)t("{0} ausschalten","Turn off {0}") else t("{0} einschalten","Turn on {0}")).replace("{0}",shortcutName(k))
+        "windows"->if(on)t("{0} schließen","Close {0}").replace("{0}",shortcutName(k)) else t("Fenster lüften","Vent windows")
+        "trunk"->if(on)actionName("closeTrunk") else t("{0} öffnen","Open {0}").replace("{0}",t("Kofferraum","Trunk"))
+        "frunk"->if(on)t("Türen & Zugang","Doors & access") else t("{0} öffnen","Open {0}").replace("{0}",shortcutName(k))
+        else->shortcutName(k)
+    }
+    return ShortcutState(on,text,action,savedAt)
+}
+
 @Composable fun Dashboard(g:Garage) {
     val c=g.car
     val color=accent(g)
     Row(M.fillMaxWidth().padding(top=7.dp,bottom=15.dp),horizontalArrangement=Arrangement.SpaceBetween){
         g.look.quick.forEach{k->
-            val on=when(k){"climate"->c.climate;"charge"->c.charging;"sentry"->c.sentry;"trunk"->c.trunk;"frunk"->c.frunk;"defrost"->c.defrost;"windows"->c.anyWindow;else->false}==true
-            val icon=if(k=="lock" && c.locked==false)"unlock" else k
-            val name=when{
-                k=="lock" && c.locked!=null->actionName(if(c.locked==true)"unlock" else "lock")
-                k=="lock"->t("Schloss","Lock")
-                k=="climate" && c.climate!=null->actionName(if(c.climate==true)"off" else "heat")
-                k=="charge" && c.charging==true->t("Stoppen","Stop")
-                k=="charge" && c.plugged==true && c.charging==false->t("Start","Start")
-                else->actionName(k)
+            val status=g.shortcutMemory.status(c,k,g.now)
+            val on=status.savedAt==null && status.value==true && k!="lock"
+            val alert=k=="lock" && status.value==false
+            val icon=when{
+                k=="lock" && status.value==null->I.Help
+                alert->actionIcon("unlock")
+                else->actionIcon(k)
             }
+            val name=shortcutName(k)
+            val tint=when{alert->Fire;on->color;else->Dim}
             Column(M.weight(1f).clip(RoundedCornerShape(18.dp))
-                .combinedClickable(enabled=!g.busy,onClick={g.quick(k)},onLongClick={g.go(Page.DISPLAY)})
-                .padding(vertical=4.dp),horizontalAlignment=Alignment.CenterHorizontally){
-                Box(M.size(54.dp).glass(g,if(on)color else Color.White),contentAlignment=Alignment.Center){
-                    Sym(actionIcon(icon),name,27,if(on)color else Chalk)
+                .combinedClickable(enabled=!g.busy,role=Role.Button,onClickLabel=status.hint,
+                    onClick={g.quick(k)},onLongClick={g.go(Page.DISPLAY)})
+                .padding(vertical=4.dp,horizontal=2.dp),horizontalAlignment=Alignment.CenterHorizontally){
+                Box(M.size(50.dp).glass(g,if(on)color else Color.White),contentAlignment=Alignment.Center){
+                    Sym(icon,null,26,if(on || alert)tint else Chalk)
                 }
-                H(6)
-                Ink(name,12,if(on)color else Chalk,FontWeight.Medium,lines=2,center=true)
+                H(4)
+                Ink(name,12,Chalk,FontWeight.SemiBold,center=true)
+                status.caption?.let {
+                    Row(verticalAlignment=Alignment.CenterVertically){
+                        if(status.savedAt!=null){
+                            Sym(I.Schedule,t("Letzter Stand","Last known")+
+                                (if(status.savedAt>0)" · "+dateText(status.savedAt) else ""),10,tint)
+                            W(3)
+                        }
+                        Text(it,color=tint,fontSize=11.sp,fontWeight=FontWeight.Medium,lineHeight=14.sp,maxLines=1,
+                            autoSize=androidx.compose.foundation.text.TextAutoSize.StepBased(8.sp,11.sp,.5.sp))
+                    }
+                }
             }
         }
     }
@@ -222,7 +323,7 @@ import androidx.compose.ui.graphics.drawscope.Stroke
         Chip(g,t("Ladeklappe","Port"),I.EvStation,on=c.port==true,mod=M.weight(1f),enabled=c.plugged!=true){g.act(if(c.port==true)"chargeClose" else "chargeOpen")}
     }
     if(g.demo)Toggle(g,t("Kabel verbunden","Cable connected"),c.plugged==true,I.Cable,"Demo"){g.act("plug",if(it)1 else 0)}
-    if(c.charging==true)Item(I.Replay,t("Animation wiederholen","Replay animation")){g.replay++;g.view("port")}
+    if(g.canReplayDemoCable)Item(I.Replay,t("Anschlussanimation wiederholen","Replay plug-in animation")){g.replayDemoCable()}
     Section(t("Ladelimit","Charge limit"),"${c.limit?:"–"} %")
     c.limit?.let{limit->
         Meter(g,limit.toFloat(),50f..100f,1f){g.act("limit",it)}

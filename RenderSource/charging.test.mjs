@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import * as T from 'three';
 import {model,distanceAt} from './lens-fixture.mjs';
 import {makeCharging} from './body.js';
-import {surfaceZ} from './lens.js';
+import {surfaceZ} from './portFit.js';
 const scene=new T.Scene();scene.add(model);
 const c=makeCharging(scene,model);
 let t=0;
@@ -18,13 +18,15 @@ let worst=-Infinity,best=Infinity,count=0;
 const fixedAxis=c.axle.getWorldPosition(new T.Vector3());
 for(let i=0;i<pos.count/2-104;i+=11) {
   p.fromBufferAttribute(pos,i);
-  const height=p.z-distanceAt(p.x,p.y);
+  const x=p.x+.012,y=p.y+.008,measured=distanceAt(x,y);
+  const height=p.z-measured;
   worst=Math.max(worst,height);best=Math.min(best,height);
-  assert(Math.abs(surfaceZ(p.x,p.y)-distanceAt(p.x,p.y))<.0010);
+  assert(Math.abs(surfaceZ(x,y)-measured)<.0010);
   count++;
 }
-console.log('Closed lens ·',count,'points, min / max (mm)',(best*1000).toFixed(2),(worst*1000).toFixed(2));
-assert(best>.0017&&worst<.0044);
+console.log('Moving lens at rest ·',count,'points, min / max (mm)',(best*1000).toFixed(2),(worst*1000).toFixed(2));
+// The leaf is now flush within a millimetre of the sampled glass.
+assert(best>.0003&&worst<.0016);
 function hinge() {
  const axis=new T.Vector3(1,0,0).applyQuaternion(c.port.quaternion);
  assert(c.flap.getWorldPosition(p).distanceTo(fixedAxis)<1e-7);

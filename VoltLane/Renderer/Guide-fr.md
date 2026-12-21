@@ -76,7 +76,7 @@ Pour partir à 07:30, règle **Choisir les degrés** sur 20 °C ou garde **Comme
 
 La vue de dessus montre la voiture de ton studio. Les lignes relient les commandes aux sièges, au volant et au pare-brise. Utilise les flèches en bas à droite pour agrandir la vue ou voir toute la voiture. Les zones de chauffage correspondent aux commandes disponibles. La disposition peut varier pour les modèles à six ou sept places.
 
-Le grand chiffre dans **Clim** indique la consigne. Les températures mesurées figurent au-dessus. Fais glisser le curseur ou utilise − et +, puis vérifie avec **Appliquer les températures**. L’icône de chaîne synchronise les deux côtés si la voiture le permet. Les options des sièges et du volant dépendent de l’équipement.
+Le grand chiffre dans **Clim** indique la consigne. Les températures mesurées figurent au-dessus. Fais glisser le curseur ou utilise − et +. La consigne apparaît immédiatement. Après une courte pause, seul le dernier réglage de chaque commande, y compris de chaque siège, est envoyé. Reste sur cet écran jusqu’à ce que la mention **En attente** disparaisse. Sur l’accueil, une horloge indique le dernier état connu de Tesla. L’icône de chaîne synchronise les deux côtés si la voiture le permet. Les options des sièges et du volant dépendent de l’équipement.
 
 ## Raccourcis Apple
 

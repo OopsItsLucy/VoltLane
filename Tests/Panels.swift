@@ -16,6 +16,58 @@ extension Check {
         data["drive_state"] = ["timestamp":stamp,"shift_state":"P","speed":0,"latitude":47.3,"longitude":10.2]
         var car = try Fleet.decode(data, expected:sampleVIN,cached:false,location:true)
         car.owner = token.identity!
+        check(Quick.climate.status(car).caption == L("Halten"), "keep mode while the compressor cycles")
+        check(Quick.charge.status(car).caption == L("Aktiv"), "confirmed charging status")
+        check(Quick.lock.status(car).caption == L("Verriegelt"), "lock names the current state")
+        var copy = car
+        copy[.keeper] = nil
+        check(Quick.climate.status(copy).caption == L("Inaktiv"), "inactive climate")
+        copy[.climate] = Reading(state:"heat_cool")
+        check(Quick.climate.status(copy).caption == L("Aktiv") && Quick.climate.status(copy).hint == L("Klima ausschalten"),
+              "running climate and stop action are distinct")
+        copy[.climate]?.updated = now.addingTimeInterval(-120)
+        check(Quick.climate.status(copy).caption == L("Aktiv") && Quick.climate.status(copy).savedAt == copy[.climate]?.updated,
+              "last known climate is labelled as stored")
+        check(!copy.hasControlInputs(.climate), "displaying old readings grants no control")
+        copy[.charging] = nil
+        check(Quick.charge.status(copy).caption == L("Unbekannt"), "cable alone does not mean charging")
+        copy[.plugged] = Reading(state:"off")
+        check(Quick.charge.status(copy).caption == L("Getrennt"), "explicit unplug")
+        copy[.charging] = Reading(state:"charging")
+        check(Quick.charge.status(copy).caption == L("Unbekannt"), "inconsistent charging state")
+        copy.snapshotOnly = true
+        for shortcut in [Quick.lock, .climate, .sentry, .trunk] {
+            check(shortcut.status(copy).value == true && shortcut.status(copy).savedAt != nil, "saved state visible with clock")
+        }
+        check(Quick.charge.status(copy,backup:car).value == nil, "conflict remains unknown")
+        copy[.locked] = nil
+        check(Quick.lock.status(copy,backup:car).value == true && Quick.lock.status(copy,backup:car).savedAt != nil, "same vehicle backup")
+        copy.owner = "other"
+        check(Quick.lock.status(copy,backup:car).value == nil, "never cross accounts")
+        copy = car
+        copy.deviceIDs[.locked] = "other"
+        check(Quick.lock.status(copy).value == nil, "never use another car's reading")
+        copy = car
+        copy[.locked]?.updated = now.addingTimeInterval(60)
+        check(Quick.lock.status(copy).value == nil, "reject measurements in the future")
+        var memory = ShortcutMemory()
+        memory.record(car)
+        var partial = car
+        partial[.locked] = nil
+        partial[.climate] = Reading(state:"off")
+        partial[.keeper] = nil
+        memory.record(partial)
+        check(Quick.lock.status(partial,backup:memory.snapshot).value == true &&
+              Quick.lock.status(partial,backup:memory.snapshot).savedAt != nil,
+              "partial Tesla response preserves only the display value")
+        check(Quick.climate.status(memory.snapshot!).caption == L("Inaktiv"), "old keeper mode cannot leak into new climate")
+        check(!partial.hasControlInputs(.locked) && !memory.snapshot!.hasControlInputs(.locked), "no control from history")
+        partial.owner = "other"
+        memory.record(partial)
+        check(Quick.lock.status(partial,backup:memory.snapshot).value == nil, "owner switch clears history")
+        memory.record(.sample())
+        check(memory.snapshot == nil, "demo has no Tesla history")
+        check(Quick.media.status(copy).caption == nil && Quick.flash.status(copy).caption == nil, "plain non-toggle actions")
         var b = LaneBoard(language:"de",accent:"78E7CD")
         b.absorb(car, session:token, now:now)
         check(b.battery?.level == 71 && b.battery?.kilowatts == 11 && b.battery?.range == 290, "widget energy units")

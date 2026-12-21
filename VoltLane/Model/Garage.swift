@@ -65,14 +65,24 @@ struct Notice: Identifiable {
     }
     @Published var look = Look.restore() { didSet { look.store(); changedPreferences() } }
     var winterReceipt: (vehicle: String, reading: WinterReading)?
+    private(set) var shortcutMemory = ShortcutMemory()
     @Published var vehicle = Telemetry.sample() {
         didSet {
+            if oldValue.lastContact != vehicle.lastContact || oldValue.carID != vehicle.carID ||
+                oldValue.source != vehicle.source || oldValue.owner != vehicle.owner {
+                shortcutMemory.record(vehicle)
+            }
             if vehicle.bodyEvidence != nil { learnBody(vehicle) }
             if vehicle.winterReading != nil { rememberWinter(vehicle) }
         }
     }
     var backPath = [GarageDestination]()
-    @Published var page: Module = .overview
+    @Published var cabinInput = CabinInput()
+    var cabinWork: Task<Void, Never>?
+    var cabinRun: UUID?
+    @Published var page: Module = .overview {
+        didSet { if oldValue == .climate && page != .climate { cancelCabinInput() } }
+    }
     @Published var studioTab = 0
     @Published var localPlans: [LocalRoutine] = []
     @Published var planSaving = false
@@ -353,6 +363,7 @@ struct Notice: Identifiable {
         if !sceneActive { nearby.leaveForeground() }
         #endif
         if !sceneActive {
+            cancelCabinInput()
             stopAutomaticRead()
             if readingRadioStyle || readingFleetStyle != nil { cancelStyleRead() }
         }
@@ -450,12 +461,12 @@ struct Notice: Identifiable {
         if module != .media { showMap = false }
         camera(currentCamera(for: module))
     }
-    func camera(_ target: Shot, replay: Bool = false, returning: Bool = false) {
+    func camera(_ target: Shot, returning: Bool = false) {
         chargeReturn?.cancel()
         chargeReturn = nil
         returningHome = returning
         tour = false
-        self.replay = replay
+        replay = false
         shot = target
         serial &+= 1
     }
@@ -606,6 +617,7 @@ struct Notice: Identifiable {
                 self.approvalMessage = ""
                 if self.isDemo {
                     self.vehicle.simulate(ticket)
+                    if self.cabinInput.issued == t.id { self.cabinInput.accepted = t.id }
                     if let target = ticket.departureTarget, ticket.target == .plans {
                         self.vehicle[.climate]?.attributes["temperature"] = target.value
                         self.vehicle[.climate]?.attributes["passenger_temperature"] = target.value
@@ -625,6 +637,7 @@ struct Notice: Identifiable {
                 }
                 if ticket.radioLink != nil { try await self.submitLocal(ticket, word: word) }
                 else { try await self.submitToFleet(ticket, word: word) }
+                if self.cabinInput.issued == t.id { self.cabinInput.accepted = t.id }
                 accepted = true
             } catch {
                 if self.epoch == t.nonce {
@@ -643,9 +656,18 @@ struct Notice: Identifiable {
         approvalMessage = ""
         overlay = nil
     }
+    var canReplayDemoCable: Bool {
+        isDemo && !look.reduce && (vehicle.plugged || vehicle.flag(.chargePort) == true)
+    }
+    func replayDemoCable() {
+        guard canReplayDemoCable else { return }
+        camera(.port)
+        replay = true
+    }
     func tryCable() {
         guard isDemo else { return }
         vehicle.simulatePlug()
-        camera(vehicle.plugged ? .port : .rear, replay: vehicle.plugged)
+        camera(vehicle.plugged ? .port : .rear)
+        replay = vehicle.plugged && !look.reduce
     }
 }

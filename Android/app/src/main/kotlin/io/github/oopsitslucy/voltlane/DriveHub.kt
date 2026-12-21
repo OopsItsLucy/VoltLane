@@ -45,6 +45,7 @@ class DriveHub(val g:Garage){
         modeChanged()
     }
     fun modeChanged(){
+        g.shortcutMemory.clear()
         if(g.route==Route.FLEET && account==null){g.select(Route.LOCAL);return}
         vin=when(g.route){
             Route.FLEET->g.read("selected").orEmpty().takeIf{v->vehicles.any{it.vin==v}}.orEmpty()
@@ -60,6 +61,7 @@ class DriveHub(val g:Garage){
             g.car=runCatching{
                 if(snapshot.length()==0)fallback else VehicleCodec.read(snapshot,Source.CACHE,vin,fallback)
             }.getOrDefault(fallback)
+            g.shortcutMemory.record(g.car)
         }
         if(!g.demo)g.report=Reports.restore(g)
         if(g.route==Route.REPORT)g.car=Reading(source=Source.REPORT,timestamp=g.report.observed,odometer=g.report.odometer,version=g.report.firmware)
@@ -82,7 +84,7 @@ class DriveHub(val g:Garage){
     fun accept(c:Reading){
         val old=g.car
         g.car=c
-        if(c.charging==true && old.charging!=true && c.chargeAt>0)g.replay++
+        g.chargingStarted(old)
         if(c.appearance!=null && g.look.follow && c.appearance!=old.appearance)useAppearance(c.appearance)
         if(c.active && c.timestamp>uncertainSince && c.bodyAt>uncertainSince && c.movementAt>uncertainSince)uncertainSince=0
         if(c.active && c.timestamp>0 && timeMs()-c.timestamp<35000L)g.info=""
@@ -117,6 +119,8 @@ class DriveHub(val g:Garage){
     // invalidates the last widget and notification state.
     fun release(){cancelPending(clearPublished=false);DriveService.stopAction=null}
     fun cancelPending(clearPublished:Boolean=true){
+        g.shortcutMemory.clear()
+        g.cabinInput.cancel()
         generation++;work?.cancel();work=null
         pair.stop()
         radio.stop()
@@ -289,6 +293,7 @@ class DriveHub(val g:Garage){
         val subset=VehicleCodec.snapshot(row)
         withContext(Dispatchers.IO){g.vault.put("snapshot."+v.slotID(),subset.toString())}
         if(!cache){lastPoll=timeMs();lastCache=timeMs()}
+        g.shortcutMemory.record(snap)
         if(!radio.usable){
             val next=VehicleCodec.read(row,source,v,g.car,location=a.location&&!cache)
             if(!cache && timeMs()-snap.timestamp>40000)throw Failure(Problem.STALE)

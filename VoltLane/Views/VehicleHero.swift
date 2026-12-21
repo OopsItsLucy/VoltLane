@@ -152,7 +152,7 @@ struct CameraStrip: View {
         let all = outside + closeups
         let index = all.firstIndex(of:g.shot) ?? 0
         let shot = all[(index + step + all.count) % all.count]
-        g.camera(shot,replay:shot == .port)
+        g.camera(shot)
     }
     var body: some View {
         HStack(spacing: compact ? 4 : 7) {
@@ -258,7 +258,7 @@ struct CameraStrip: View {
                     let active = !g.tour && g.shot == view
                     Button {
                         choosing = false
-                        g.camera(view,replay:view == .port)
+                        g.camera(view)
                     } label: {
                         VStack(spacing:7) {
                             Image(systemName:icon(view)).font(.sf(21,.medium)).frame(height:30)
@@ -316,17 +316,6 @@ struct CameraStrip: View {
     }
 }
 struct ShortcutBar: View {
-    private func shortcutTitle(_ action: Quick) -> String {
-        guard g.isFleet else { return action.label }
-        switch action {
-        case .lock:
-            guard let locked = g.visibleCar.flag(.locked) else { return L("Schloss prüfen") }
-            return locked ? L("Entriegeln") : L("Verriegeln")
-        case .climate:
-            return g.visibleCar.flag(.climate) == true ? L("Klima aus") : L("Klima an")
-        default: return action.label
-        }
-    }
     var compact = false
     @EnvironmentObject var g: Garage
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -343,40 +332,57 @@ struct ShortcutBar: View {
                 CircleTool("link", L("Verbindungen"), size: 49) { g.go(.connections) }
             }.frame(maxWidth: 510)
         } else {
-            HStack(spacing: 0) {
+            let car = g.visibleCar
+            HStack(alignment: .top, spacing: 0) {
                 ForEach(g.look.shortcuts.indices, id: \.self) { i in
                     let choice = g.look.shortcuts[i]
-                    let flag = g.visibleCar.available ? choice.key.flatMap { g.visibleCar.flag($0) } : nil
-                    let caption = shortcutTitle(choice)
-                    let active = choice == .charge ? g.visibleCar.charging : flag == true && choice != .lock
+                    let status = choice.status(car, backup: g.shortcutMemory.snapshot ?? g.vehicle)
+                    let saved = status.savedAt != nil
+                    let active = !saved && status.value == true && choice != .lock
+                    let alert = choice == .lock && status.value == false
+                    let tint = alert ? Color.orange : active ? g.highlight : Color.textSoft
                     Button {
                         g.performShortcut(choice)
                     } label: {
-                        VStack(spacing: 7) {
-                            Image(systemName: choice.icon(flag))
+                        VStack(spacing: 0) {
+                            Image(systemName: choice == .lock && status.value == nil ? "questionmark.circle" : choice.icon(status.value))
                                 .font(.sf(compact ? 21 : 23, .medium))
                                 .symbolRenderingMode(.hierarchical)
-                                .foregroundStyle(active ? g.highlight : Color.white.opacity(0.94))
-                                .frame(width:compact ? 53:59, height:compact ? 53:59)
+                                .foregroundStyle(active || alert ? tint : Color.white.opacity(0.94))
+                                .frame(width:compact ? 50:56, height:compact ? 50:56)
                                 .background {
                                     if active {
                                         SelectionLight(shape:Circle())
                                     }
                                 }
                                 .laneGlass(.tool,in:Circle(),interactive:true)
-                                .symbolEffect(.bounce,options:.nonRepeating,value:reduceMotion || g.look.reduce ? nil : flag)
-                            Text(caption).font(.sf(compact ? 12 : 13, active ? .semibold : .medium))
-                                .lineLimit(1).minimumScaleFactor(0.72)
-                                .foregroundStyle(active ? g.highlight : Color.textSoft)
+                                .symbolEffect(.bounce,options:.nonRepeating,value:reduceMotion || g.look.reduce ? nil : status.value)
+                            Text(choice.label)
+                                .font(.sf(compact ? 12 : 13, .semibold))
+                                .foregroundStyle(Color.white.opacity(0.94))
+                                .padding(.top, compact ? 4 : 6)
+                            if let text = status.caption {
+                                HStack(spacing: 3) {
+                                    if saved {
+                                        Image(systemName: "clock").font(.sf(compact ? 9 : 10, .medium))
+                                    }
+                                    Text(text).font(.sf(compact ? 11 : 12, .medium))
+                                }
+                                .foregroundStyle(tint)
+                                .padding(.top, 1)
+                            }
                         }
-                        .frame(maxWidth:.infinity, minHeight:compact ? 76:86)
+                        .lineLimit(1).minimumScaleFactor(0.74)
+                        .padding(.horizontal, 2)
+                        .frame(maxWidth: .infinity, minHeight: compact ? 83 : 94, alignment: .top)
                         .contentShape(Rectangle())
                     }
                     .buttonStyle(SpringPress())
-                    .accessibilityLabel(caption)
+                    .accessibilityLabel(choice.label)
+                    .accessibilityValue(status.spokenValue)
                     .accessibilityIdentifier("quick." + choice.rawValue)
-                    .help(caption + L(" · zum Ändern Rechtsklick oder lange drücken"))
-                    .accessibilityHint(L("Lange drücken, um den Schnellzugriff zu ändern."))
+                    .help((saved ? status.spokenValue + "\n" : "") + status.hint + L(" · zum Ändern Rechtsklick oder lange drücken"))
+                    .accessibilityHint(status.hint + ". " + L("Lange drücken, um den Schnellzugriff zu ändern."))
                     .contextMenu {
                         ForEach(Quick.allCases) { q in
                             Button {

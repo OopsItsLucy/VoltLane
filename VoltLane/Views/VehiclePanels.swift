@@ -294,7 +294,8 @@ struct Adjust: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
             if key == .climate {
-                Thermostat(knob: knob, value: value, onChange: move, enabled: canEdit)
+                Thermostat(knob: knob, value: g.cabinInput.temperature(knob.value),
+                           onChange: { g.setCabin(.adjust(.climate, $0)) }, enabled: g.allowCabinChanges)
             } else {
                 HStack {
                     Text(name).font(.sf(15, .semibold))
@@ -360,7 +361,8 @@ struct Thermostat: View {
                     onChange(min(knob.bounds.upperBound, value + knob.step))
                 }.disabled(!enabled || value >= knob.bounds.upperBound)
             }
-            SnowSlider(value: Binding(get: { value }, set: onChange), in: knob.bounds, step: knob.step)
+            SnowSlider(value: Binding(get: { value }, set: onChange), in: knob.bounds, step: knob.step,
+                       editing: { g.cabinInput.holdingSlider = $0 })
                 .tint(value <= 19 ? Color(hex: "64C7F8") : value >= 23 ? Color(hex: "FFAC78") : g.color)
                 .controlSize(.small).padding(.horizontal, 4).disabled(!enabled)
                 .accessibilityLabel(L("Zieltemperatur") + " · " + zone)
@@ -377,18 +379,19 @@ struct HeatLevel: View {
     var body: some View {
         if let item = g.visibleCar[key], item.valid {
             let options = item.attributes["options"] as? [String] ?? [item.state]
+            let shown = g.cabinInput.level(key, fallback: item.state)
             HStack(spacing: 6) {
                 Image(systemName: icon).font(.sf(19)).frame(width: 24).foregroundStyle(
-                    item.state == "off" ? Color.textSoft : .orange)
+                    shown == "off" ? Color.textSoft : .orange)
                 Text(title).font(.sf(14, .medium)).lineLimit(1).minimumScaleFactor(0.74)
                 Spacer(minLength: 3)
                 HStack(spacing: 1) {
                     ForEach(levels.indices, id: \.self) { i in
                         let level = levels[i]
-                        let selected = item.state == level.0
+                        let selected = shown == level.0
                         if options.contains(level.0) {
                             Button {
-                                g.request(.setLevel(key, level.0))
+                                g.setCabin(.setLevel(key, level.0))
                             } label: {
                                 Text(level.1).font(.sf(13, .medium)).foregroundStyle(
                                     selected ? .white : Color.textSoft
@@ -397,7 +400,7 @@ struct HeatLevel: View {
                                     selected
                                         ? (i == 0 ? Color.white.opacity(0.15) : Color.orange.opacity(0.38))
                                         : Color.clear, in: Capsule())
-                            }.disabled(!selected && !g.can(.setLevel(key, level.0))).allowsHitTesting(!selected)
+                            }.disabled(!selected && !g.canChooseHeat(.setLevel(key, level.0))).allowsHitTesting(!selected)
                                 .accessibilityLabel(title + " · " + level.1)
                         }
                     }
@@ -414,11 +417,17 @@ struct ClimatePanel: View {
             Image(systemName: "thermometer.medium").foregroundStyle(g.color)
             Text(L("Innen")).foregroundStyle(Color.textSoft)
             Text(amount(v.degrees(.inside), "°C", 1)).font(.numerals(18, .semibold))
+            Spacer(minLength: 3)
+            if g.cabinInput.pending {
+                Label(L("Ausstehend"), systemImage: "clock")
+                    .font(.sf(11, .medium)).foregroundStyle(.orange).lineLimit(1).minimumScaleFactor(0.7)
+                    .accessibilityIdentifier("cabin.pending")
+            }
             Spacer(minLength: 5)
             Text(L("Außen")).foregroundStyle(Color.textSoft)
             Text(amount(v.degrees(.outside), "°C", 1)).font(.numerals(18, .semibold))
         }.font(.sf(14, .medium)).lineLimit(1).minimumScaleFactor(0.75)
-        if g.isFleet && !g.hasLocalInput(.climate) && (!g.canUsePanel || !g.controlEnabled) && !g.checkingResult {
+        if g.isFleet && !g.hasLocalInput(.climate) && (!g.canUsePanel || !g.controlEnabled) && !g.checkingResult && !g.cabinInput.pending {
             ClimateStandby()
         } else if let knob = v.adjuster(.climate) {
             if let targets = CabinSetpoints(v) {
@@ -480,28 +489,24 @@ struct EnergyPanel: View {
         if v.chargeConflict {
             Hint(L("Widersprüchliche Ladedaten. Prüfe den Anschluss am Auto."), "exclamationmark.triangle", .orange)
         }
-        if v.plugged || v.flag(.chargePort) == true || g.isDemo {
+        if g.isDemo {
             HStack(spacing: 8) {
-                if v.plugged || v.flag(.chargePort) == true {
+                if g.canReplayDemoCable {
                     Button {
-                        g.camera(.port, replay: true)
+                        g.replayDemoCable()
                     } label: {
-                        Label(
-                            g.look.reduce ? L("Anschluss") : L("Animation"),
-                            systemImage: g.look.reduce ? "magnifyingglass" : "play.circle"
-                        )
-                        .frame(maxWidth: .infinity, minHeight: 44)
-                        .background(g.color.opacity(0.083), in: Capsule())
-                    }.accessibilityLabel(L("Anschlussanimation wiederholen"))
-                }
-                if g.isDemo {
-                    Button {
-                        g.tryCable()
-                    } label: {
-                        Label(v.plugged ? L("Kabel abziehen") : L("Kabel einstecken"), systemImage: "ev.plug.dc.ccs2")
+                        Label(L("Animation"), systemImage: "play.circle")
                             .frame(maxWidth: .infinity, minHeight: 44)
                             .background(g.color.opacity(0.083), in: Capsule())
-                    }
+                    }.accessibilityLabel(L("Anschlussanimation wiederholen"))
+                        .accessibilityIdentifier("demo.replayCable")
+                }
+                Button {
+                    g.tryCable()
+                } label: {
+                    Label(v.plugged ? L("Kabel abziehen") : L("Kabel einstecken"), systemImage: "ev.plug.dc.ccs2")
+                        .frame(maxWidth: .infinity, minHeight: 44)
+                        .background(g.color.opacity(0.083), in: Capsule())
                 }
             }.font(.sf(14, .medium)).foregroundStyle(g.color).lineLimit(1).minimumScaleFactor(0.78)
                 .buttonStyle(SpringPress())

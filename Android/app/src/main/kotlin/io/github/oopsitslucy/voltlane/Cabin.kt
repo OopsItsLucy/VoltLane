@@ -62,7 +62,7 @@ internal class CabinProjection(val width:Float,val height:Float,val zoom:Boolean
 }
 
 @Composable fun Cabin(g:Garage,zoom:Boolean,toggleZoom:()->Unit){
-    val car=g.car
+    val car=g.cabinInput.preview
     val style=g.look
     val run=car.climate==true && (car.active||g.demo)
     val targets=listOf(t("Vorne links","Front left"),t("Vorne rechts","Front right"),
@@ -78,7 +78,7 @@ internal class CabinProjection(val width:Float,val height:Float,val zoom:Boolean
             val from=plan.anchor(n)
             val to=plan.target(n)
             val active=count>0
-            val ok=enabled&&!g.busy
+            val ok=enabled && (if (n < 6) g.cabinInput.editable else !g.busy)
             val level=if(n<5)count.coerceIn(0,3) else if(active)1 else 0
             val size=if(zoom && plan.unit<600)32 else 38
             if(!zoom && plan.height>=162){
@@ -117,10 +117,10 @@ internal class CabinProjection(val width:Float,val height:Float,val zoom:Boolean
         }
         for(n in targets.indices){
             val level=car.heat.getOrNull(n)
-            touch(n,I.Waves,targets[n],level?:0,level!=null){g.act(seatOps[n],((level?:0)+3)%4)}
+            touch(n,I.Waves,targets[n],level?:0,level!=null){g.cabinInput.edit(seatOps[n], ((g.cabinInput.preview.heat.getOrNull(n) ?: 0)+3)%4)}
         }
         touch(5,I.SportsMotorsports,t("Lenkrad","Steering wheel"),if(car.wheel==true)1 else 0,car.wheel!=null){
-            g.act("wheel",if(car.wheel==true)0 else 1)
+            g.cabinInput.edit("wheel",if(g.cabinInput.preview.wheel==true)0 else 1)
         }
         touch(6,I.AcUnit,t("Enteisen","Defrost"),if(car.defrost==true)1 else 0,car.defrost!=null){g.quick("defrost")}
         Box(M.align(Alignment.BottomEnd).padding(end=7.dp,bottom=6.dp).size(48.dp)

@@ -60,22 +60,24 @@ class DemoTests {
         val due=wall.plusMinutes(if(wall.second>45)2 else 1).withSecond(0).withNano(0)
         val minute=due.hour*60+due.minute
         val p=Plan(charge=true,mask=127,start=minute,end=(minute+2)%1440,local=false)
-        var replay=0
+        var firstShot=0
         ui{g->
             g.go(Page.PLANS)
             g.openPlan(p)
             g.savePlan(p)
             assertFalse("plugged and waiting",g.car.charging!=false)
             assertEquals(due.toInstant().toEpochMilli(),g.car.demoClock?.nextStart)
-            replay=g.replay
             g.go(Page.ENERGY)
+            firstShot=g.rev
+            assertFalse(g.replay)
         }
         await("wall clock did not start demo charging",90000){
             var ready=false
             ui{g->
                 if(g.car.charging==true){
                     assertTrue(timeMs()>=due.toInstant().toEpochMilli())
-                    assertEquals(replay+1,g.replay)
+                    assertTrue(g.replay)
+                    assertEquals(firstShot+1,g.rev)
                     assertTrue(g.car.power!!>0)
                     assertTrue(g.car.eta!!>timeMs())
                     ready=true
@@ -140,6 +142,110 @@ class DemoTests {
             assertFalse(g.busy)
         }
     }
+    @Test fun cabinTargetsAreImmediateAndTemporary(){
+        ui{g->
+            g.go(Page.CLIMATE)
+            assertTrue(g.foreground && g.demo)
+            val old=g.car
+            val draft=g.cabinInput
+            draft.edit("temp",22.5)
+            draft.edit("dualTemp",23.5,22)
+            draft.edit("dualTemp",24,22.5)
+            draft.edit("seatLeft",3)
+            draft.edit("seatRight",2)
+            draft.edit("seatLeft",1)
+            draft.edit("wheel",1)
+            draft.edit("unlock",1)
+            draft.edit("temp",90)
+            assertEquals(old,g.car)
+            assertTrue(draft.pending)
+            assertEquals(24.0,draft.preview.left)
+            assertEquals(22.5,draft.preview.right)
+            assertEquals(listOf(1,2),draft.preview.heat.take(2))
+            assertEquals(true,draft.preview.wheel)
+            assertEquals(old.locked,draft.preview.locked)
+            assertEquals(1,g.renderParams().getJSONArray("heatLevels").getInt(0))
+        }
+        await("coalesced cabin results",5000) {
+            var done=false
+            ui{g->done = !g.cabinInput.pending}
+            done
+        }
+        ui{g->
+            assertEquals(24.0,g.car.left)
+            assertEquals(22.5,g.car.right)
+            assertEquals(listOf(1,2),g.car.heat.take(2))
+            assertEquals(true,g.car.wheel)
+            g.cabinInput.edit("temp",20)
+            g.go(Page.CAR)
+            assertFalse(g.cabinInput.pending)
+        }
+        Thread.sleep(525)
+        ui{g->assertEquals(24.0,g.car.left)}
+    }
+
+    @Test fun labelsReflectMeasurementsAndReplayDoesNotLeak(){
+        ui{g->
+            val now=timeMs()
+            val live=Reading(source=Source.CLOUD,status="online",climateAt=now,bodyAt=now,chargeAt=now,
+                locked=true,plugged=true,charging=true,climate=true,trunk=false)
+            assertEquals(t("Aktiv","Active"),live.shortcutState("climate",now).caption)
+            assertEquals(actionName("off"),live.shortcutState("climate",now).hint)
+            assertEquals(t("Inaktiv","Inactive"),live.copy(climate=false).shortcutState("climate",now).caption)
+            assertEquals(t("Hund","Dog"),live.copy(climate=false,keeper=2).shortcutState("climate",now).caption)
+            assertEquals(lockText(true),live.shortcutState("lock",now).caption)
+            assertEquals(opening(false),live.shortcutState("trunk",now).caption)
+            assertEquals(t("Aktiv","Active"),live.shortcutState("charge",now).caption)
+            assertEquals(actionName("stop"),live.shortcutState("charge",now).hint)
+            assertNull(live.copy(plugged=false).shortcutState("charge",now).value)
+            assertEquals(now,live.copy(source=Source.BLUETOOTH).shortcutState("lock",now).savedAt)
+            for(k in listOf("climate","lock","charge","trunk")){
+                val stored=live.copy(source=Source.CACHE).shortcutState(k,now)
+                assertEquals(live.shortcutState(k,now).value,stored.value)
+                assertNotNull(stored.value)
+                assertEquals(now,stored.savedAt)
+                assertNull(live.shortcutState(k,now).savedAt)
+                assertEquals(now,live.shortcutState(k,now+91000).savedAt)
+                assertNull(live.copy(source=Source.REPORT).shortcutState(k,now).value)
+                assertNull(Reading(source=Source.CACHE).shortcutState(k,now).value)
+            }
+            assertNull(live.copy(bodyAt=now+12000).shortcutState("lock",now).value)
+            val memory=ShortcutMemory()
+            memory.record(live,now)
+            val partial=live.copy(locked=null,climate=false,climateAt=now+10)
+            memory.record(partial,now+10)
+            assertEquals(now,memory.status(partial,"lock",now+10).savedAt)
+            assertNull(partial.locked)
+            assertEquals(false,memory.status(partial,"climate",now+10).value)
+            assertNull(memory.status(partial,"climate",now+10).savedAt)
+            assertNull(memory.status(Reading(source=Source.REPORT),"lock",now+10).value)
+            memory.clear()
+            assertNull(memory.status(partial,"lock",now+10).value)
+            g.go(Page.ENERGY)
+            assertTrue(g.canReplayDemoCable)
+            g.replayDemoCable()
+            assertTrue(g.renderParams().getBoolean("replay"))
+            g.camera("studio");g.camera("port")
+            assertFalse(g.renderParams().getBoolean("replay"))
+            g.select(Route.LOCAL)
+            try{
+                g.go(Page.ENERGY)
+                g.car=live
+                assertFalse(g.canReplayDemoCable)
+                val before=g.rev
+                g.replayDemoCable()
+                assertEquals(before,g.rev)
+                assertFalse(g.renderParams().getBoolean("replay"))
+                g.chargingStarted(live.copy(charging=false))
+                assertTrue(g.renderParams().getBoolean("replay"))
+                g.camera("port")
+                assertFalse(g.renderParams().getBoolean("replay"))
+                g.chargingStarted(live)
+                assertFalse(g.renderParams().getBoolean("replay"))
+            }finally{g.select(Route.DEMO)}
+        }
+    }
+
     @Test fun demoDoesNotUseVehicleOrFleet(){
         ui{g->
             assertTrue(g.demo)

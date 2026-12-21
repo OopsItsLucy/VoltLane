@@ -384,7 +384,9 @@ struct SnowSlider: View {
     @EnvironmentObject var g: Garage
     @Environment(\.isEnabled) var enabled
     @GestureState private var active = false
-    init(value: Binding<Double>, in range: ClosedRange<Double>, step: Double) {
+    private let editing: (Bool) -> Void
+    init(value: Binding<Double>, in range: ClosedRange<Double>, step: Double, editing: @escaping (Bool) -> Void = { _ in }) {
+        self.editing = editing
         self._value = value
         self.range = range
         self.step = step
@@ -415,6 +417,8 @@ struct SnowSlider: View {
                             assign(range.lowerBound + (range.upperBound - range.lowerBound) * x / length)
                         })
         }.frame(height: 42).opacity(enabled ? 1 : 0.52)
+        .onChange(of: active) { _, dragging in editing(dragging) }
+        .onDisappear { if active { editing(false) } }
             .accessibilityElement(children: .ignore).accessibilityValue(digits(value, 2))
             .accessibilityAdjustableAction { d in assign(value + (d == .increment ? step : -step)) }
     }

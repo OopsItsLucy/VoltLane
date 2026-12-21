@@ -8,6 +8,7 @@ import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
 import {loadShell,readyShell,loadParts} from './shell.js';
 import {profile,seriesNames} from './coach.js';
 import {model} from './lens-fixture.mjs';
+import {checkPorts} from './portCheck.mjs';
 import {legacyMirror} from './legacyMirror.mjs';
 import {mirrorClearance} from './mirrorClearance.mjs';
 import {mirrors,mirrorTarget,neutralMirrors} from './mirrors.js';
@@ -81,6 +82,7 @@ for(const name of seriesNames) {
  }
 }
 assert.equal(keys.size,8);
+await checkPorts(model,surface);
 signalMaterials(surface);
 assert.equal(mirrorTarget({locked:true},0),1);
 assert.equal(mirrorTarget({locked:false},1),0);

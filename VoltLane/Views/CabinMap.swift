@@ -115,11 +115,11 @@ struct CabinMap: View {
 
     @ViewBuilder private func heat(_ key:Entity,_ label:String,_ n:Int,_ map:CabinProjection)->some View {
         if let item=car[key],item.valid,let levels=item.attributes["options"] as? [String],
-           let next=CabinHeater.next(after:item.state,allowed:levels) {
+           let next=CabinHeater.next(after:g.cabinInput.level(key, fallback:item.state),allowed:levels) {
             let action=Request.setLevel(key,next)
             zone(n,map,n == 5 ? "steeringwheel" : "heat.waves",label,"cabin.heat." + key.rawValue,
-                 level:CabinHeater.bars(item.state),enabled:g.can(action)) {
-                g.request(action)
+                 level:CabinHeater.bars(g.cabinInput.level(key, fallback:item.state)),enabled:g.canChooseHeat(action)) {
+                g.setCabin(action)
             }
         }
     }

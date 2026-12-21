@@ -165,9 +165,10 @@ fun Page.icon():ImageVector=when(this){
     Page.SYNC->I.Devices;Page.CREDITS->I.Description;Page.LOCATION->I.LocationOn;Page.WHEEL->I.DonutLarge;Page.PLATE->I.Badge;Page.ABOUT->I.Info
 }
 fun Page.navTitle()=when(this){Page.CAR->t("Auto","Car");Page.DOORS->t("Türen","Doors");Page.PLANS->t("Planen","Plan");else->label()}
+fun shortcutName(k:String)=if(k=="lock")t("Schloss","Lock") else actionName(k)
 fun actionName(k:String)=when(k){
     "lock"->t("Verriegeln","Lock");"unlock"->t("Entriegeln","Unlock");"climate"->t("Klima","Climate");"charge"->t("Laden","Charging")
-    "heat"->t("Klima an","Start climate");"off"->t("Klima aus","Stop climate");"trunk"->t("Heck","Rear");"frunk"->t("Frunk","Frunk")
+    "heat"->t("Klima einschalten","Turn climate on");"off"->t("Klima ausschalten","Turn climate off");"trunk"->t("Heck","Rear");"frunk"->t("Frunk","Frunk")
     "sentry"->t("Wächter","Sentry");"flash"->t("Lichthupe","Flash");"horn"->t("Hupe","Honk");"defrost"->t("Enteisen","Defrost")
     "windows","vent"->t("Fenster","Windows");"media"->t("Musik","Music");"planner"->t("Planen","Schedules")
     "tires"->t("Reifen","Tires");"journeys"->t("Fahrten","Trips");"start"->t("Laden starten","Start charging")

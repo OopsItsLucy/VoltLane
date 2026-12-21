@@ -160,6 +160,53 @@ extension Check {
             offline.driverLink=nil
             check(!offline.can(.change(.locked)) && !offline.can(.change(.climate)), "local loss never revives cloud controls")
         }
+        // Exercise the real validation, transport and readback path with
+        // synthetic acknowledgements, including an edit during a slow ACK.
+        for response in [RadioOutcome.accepted, .unknown, .rejected] {
+            let app = preparationGarage(.climate)
+            populate(app)
+            var sent: [Request] = []
+            app.simulatedRadio = { [weak app] ticket, _ in
+                sent.append(ticket.request)
+                if sent.count == 1, let app {
+                    app.setCabin(.temperatures(22.5, 21))
+                    app.setCabin(.temperatures(23, 21))
+                    check(app.cabinInput.temperature(0) == 23, "immediate changes during pending ACK")
+                    try? await Task.sleep(for:.milliseconds(130))
+                }
+                if let app, response == .accepted, case .temperatures(let l,let r) = ticket.request {
+                    inject(app,.climate,["is_climate_on":true,"driver_temp_setting":l,"passenger_temp_setting":r])
+                }
+                return response
+            }
+            app.setCabin(.temperatures(21, 20))
+            app.setCabin(.temperatures(21.5, 20))
+            app.setCabin(.temperatures(22, 21))
+            check(sent.isEmpty && app.cabinInput.temperature(0) == 22 &&
+                  app.visibleCar.adjuster(.climate)?.value == 20.5, "no early send or pretend observation")
+            await app.cabinWork?.value
+            let expected: [Request] = response == .accepted ? [.temperatures(22,21),.temperatures(23,21)] : [.temperatures(22,21)]
+            check(sent == expected && !app.cabinInput.pending, "latest target after ACK only, no repeats on uncertainty")
+        }
+        do {
+            let app = preparationGarage(.climate)
+            populate(app)
+            app.cabinInput.holdingSlider = true
+            app.setCabin(.adjust(.climate,23))
+            try await Task.sleep(for:.milliseconds(525))
+            check(app.cabinInput.pending && app.cabinInput.issued == nil, "slider held still does not send")
+            app.page = .overview
+            check(!app.cabinInput.pending && app.cabinWork == nil, "leaving climate discards unsent edits")
+            var q = CabinInput()
+            q.add(.setLevel(.leftSeat,"high"))
+            q.add(.setLevel(.leftSeat,"medium"))
+            q.add(.setLevel(.rightSeat,"low"))
+            q.add(.setLevel(.leftSeat,"low"))
+            q.add(.change(.locked))
+            q.add(.setLevel(.keeper,"dog"))
+            q.add(.temperatures(.nan,21))
+            check(q.order == [.leftSeat,.rightSeat] && q.level(.leftSeat,fallback:"off") == "low", "separate seats, absolute cabin targets only")
+        }
         for outcome in [RadioOutcome.accepted,.unknown,.rejected,.cancelled,.unavailable,.unavailable,.unavailable] {
             let app = preparationGarage(.climate)
             populate(app)
@@ -204,6 +251,7 @@ extension Check {
         var charging = false
         var moving = false
         var staleOnce = false
+        var cabinFixture: (Double,Double,Int,Int)?
         var staleAlways = false
         var code: Int?
         var reject = false
@@ -215,6 +263,12 @@ extension Check {
             var climateData = data["climate_state"] as! Fields
             climateData["is_climate_on"] = staleOnce || staleAlways ? !climate : climate
             climateData["passenger_temp_setting"] = 20.5
+            if let (left,right,l,r) = cabinFixture {
+                climateData["driver_temp_setting"] = left
+                climateData["passenger_temp_setting"] = right
+                climateData["seat_heater_left"] = l
+                climateData["seat_heater_right"] = r
+            }
             data["climate_state"] = climateData
             var body = data["vehicle_state"] as! Fields
             body["locked"] = locked
@@ -282,6 +336,41 @@ extension Check {
                   "park check does not enable controls or extend live polling")
             check(fixture.parkedForMonitor(at: Date()) == (state == "online"),"requires actual fresh park data")
             requests = []
+        }
+        do {
+            let fixture = create()
+            var dispatched:[Request] = []
+            cabinFixture = (20.5,20.5,0,0)
+            fixture.selectLive(.half)
+            await settle(fixture)
+            fixture.simulatedAction = { [weak fixture] t in
+                dispatched.append(t.request)
+                if dispatched.count == 1 {
+                    fixture?.setCabin(.temperatures(22,21))
+                    fixture?.setCabin(.temperatures(22.5,21))
+                }
+                switch t.request {
+                case .temperatures(let a,let b): cabinFixture?.0=a; cabinFixture?.1=b
+                case .setLevel(.leftSeat,"low"): cabinFixture?.2=1
+                case .setLevel(.rightSeat,"medium"): cabinFixture?.3=2
+                default: check(false,"unexpected control while batching")
+                }
+            }
+            fixture.setCabin(.temperatures(21,21))
+            fixture.setCabin(.temperatures(21.5,21))
+            fixture.setCabin(.setLevel(.leftSeat,"high"))
+            fixture.setCabin(.setLevel(.leftSeat,"low"))
+            fixture.setCabin(.setLevel(.rightSeat,"medium"))
+            await fixture.cabinWork?.value
+            check(dispatched == [.temperatures(21.5,21),.setLevel(.leftSeat,"low"),
+                                  .setLevel(.rightSeat,"medium"),.temperatures(22.5,21)],
+                  "fleet: preserve distinct targets and only send the latest intent per seat after readback")
+            check(!fixture.cabinInput.pending && fixture.vehicle.adjuster(.climate)?.value == 22.5 &&
+                  fixture.vehicle.text(.leftSeat) == "low" && fixture.vehicle.text(.rightSeat) == "medium",
+                  "fleet: optimistic draft replaced with actual measured temperatures and levels")
+            check(auths == 0 && posts == 0 && !paths.contains("wake_up"), "no authentication or wake for normal heating")
+            requests.removeAll()
+            cabinFixture = nil
         }
         let g = create()
         g.refreshIfDue()
@@ -766,6 +855,11 @@ extension Check {
         check(g.shot == .port && g.replay && !g.cableWelcome,"only one opening")
         g.pin("manual")
         check(g.chargeReturn == nil && !g.replay,"gesture cancels cable auto-return")
+        let cameraID = g.serial
+        g.replayDemoCable()
+        check(!g.canReplayDemoCable && !g.replay && g.serial == cameraID,"manual replay blocked on linked cars")
+        g.camera(.port)
+        check(!g.replay,"plain port camera never replays a connected cable")
         let sample = try snapshot(4,status:"downloading",release:"2026.44.3")
         g.observeVehicle(sample,token:token)
         check(g.releaseBanner?.percent == 22 && g.firmwarePulse.pending == nil,"no repeat on download")

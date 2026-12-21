@@ -116,7 +116,8 @@ struct EnergyPulse: Equatable {
         energyPulse.marker = .init(binding:energyPulse.binding, played:Date())
         saveCableMarker()
         let previous = shot
-        camera(.port, replay:true)
+        camera(.port)
+        replay = true
         let handle = serial
         chargeReturn = Task { @MainActor [weak self] in
             try? await Task.sleep(nanoseconds: 4_150_000_000)

@@ -57,6 +57,8 @@ Unter **Design → Schild am Modell** passen bis zu zehn Zeichen auf die gewölb
 
 Unter **Kennzeichenstil** wählst du eine breite oder kompakte Form, ein Design sowie Schrift und Hintergrund. Über **Foto** kannst du ein Bild auswählen. Verschiebe und vergrößere es bis zum gewünschten Ausschnitt. Bei Bedarf dunkle das Bild für die Lesbarkeit ab. VoltLane speichert nur den zugeschnittenen Bildstreifen ohne Aufnahmedaten. Dieser Ausschnitt wird bei aktiviertem WLAN-Abgleich verschlüsselt an das gepaarte Gerät gesendet. Wähle den Ausschnitt so, dass er keine ungewollten privaten Details zeigt. Widgets blenden das Kennzeichen aus.
 
+Eine kleine Uhr markiert den letzten bekannten Stand von Tesla. „Unbekannt“ erscheint nur, wenn für diese Taste kein verlässlicher Wert vorliegt. Ein gespeicherter Wert allein gibt keinen Befehl frei.
+
 Halte einen Schnellzugriff länger gedrückt oder klicke ihn am Mac rechts an, um ihn zu tauschen. Du kannst hier auch Zeitpläne, Reifen oder Fahrten ablegen. Ein Tipp auf den Akku wechselt zwischen Prozent und Kilometern. In der Übersicht lässt sich **Nächster Zeitplan** unter **Bedienung** einblenden und verschieben. Änderungen am Design betreffen die Anzeige in VoltLane.
 
 Unter **Design → Zwischen Mac und iPhone** kannst du eine JSON-Datei exportieren oder importieren. Vier Vorlagen liegen im Projekt unter **Designs**. Bestätige nach der Vorschau **Design anwenden**. Anzeigename, Kennzeichen, Konten und Fahrdaten sind von diesem Export ausgenommen. Es gibt keine automatische Cloud-Synchronisierung.
@@ -119,7 +121,7 @@ In der Draufsicht siehst du das Fahrzeug aus deinem Studio. Die Linien verbinden
 
 **Klima** öffnet die Innenraumansicht. Die große Temperatur in der Mitte ist der Sollwert. Die kleine Zeile darüber zeigt die gemessenen Temperaturen innen und außen.
 
-* Über den Schieberegler oder die Tasten − und + verstellst du die Temperatur. Prüfe die Änderung mit **Temperaturen übernehmen** und bestätige sie.
+* Über den Schieberegler oder die Tasten − und + verstellst du die Temperatur. Der Wunschwert ist sofort sichtbar. Nach einer kurzen Pause sendet VoltLane pro Regler die letzte Einstellung. Bei der Sitzheizung zählt jeder Sitz separat. Solange „Ausstehend“ erscheint, fehlt noch die Bestätigung. Warte vor dem Wechsel der Ansicht kurz, damit der Befehl gesendet wird.
 * Wenn dein Auto beide Sollwerte meldet, tippe auf **Links** oder **Rechts** für getrennte Temperaturen. Über das Kettensymbol gleichst du beide Seiten an die ausgewählte Seite an. Der Ein-/Ausschalter neben dem Sollwert steuert die Klimaanlage.
 * Tippe direkt auf einen Sitz oder das Lenkrad, um die nächste verfügbare Heizstufe zu wählen. Mit dem Symbol an der Frontscheibe schaltest du das Enteisen um. Wenn Werte oder Berechtigungen fehlen, bleiben die entsprechenden Tasten inaktiv. Weitere Einstellungen findest du unter **Sitze & Lenkrad**.
 

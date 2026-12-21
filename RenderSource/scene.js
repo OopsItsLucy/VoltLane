@@ -179,7 +179,6 @@ export async function makeScene(host,onError){
   userScale=home?T.MathUtils.lerp(home.scale,goalScale,travel):
             reduce?goalScale:T.MathUtils.lerp(userScale,goalScale,1-Math.exp(-dt*14));
   const electrical=charger.update(now,reduce);
-  charger.port.visible=!coach.shape.asset||electrical.station||data.chargePort||electrical.moving;
   const a=viewportWidth/viewportHeight,interpolate=reduce?1:1-Math.exp(-dt*8.75);
   let more=false;
   function approach(v,to){if(Math.abs(to-v)<.0006)return to;more=true;return v+(to-v)*interpolate}
@@ -206,23 +205,29 @@ export async function makeScene(host,onError){
   const close=portReplay?T.MathUtils.smoothstep(portTime,0,.52)*(1-T.MathUtils.smoothstep(portTime,2.26,3.54)):0;
   if(portTime>=3.55)portReplay=false;
   if(portReplay)more=true;
-  const targetHeight=T.MathUtils.lerp(Math.max(1.76,2.24/a),Math.max(.66,1.005/a),close);
+  // The unconnected inspection view is about the lamp, not empty space
+  // reserved for a station. Ease back out when the cable is presented.
+  postPresence=approach(postPresence,electrical.station?1:0);
+  const closeUp=1-postPresence*(1-close);
+  const targetHeight=T.MathUtils.lerp(Math.max(1.95,2.05/a),Math.max(.49,.715/a),closeUp);
   // The roof shot is a side-on view. The default orbit includes generous
   // floor clearance for front/rear views at this pitch and makes it tiny.
   const roof=cabinShot&&!up&&!tour?1:0;
   inside=home?T.MathUtils.lerp(home.inside,roof,travel):approach(inside,roof);
   const orbitHeight=T.MathUtils.lerp(fit.height*.978,Math.max(2.42,5.56/a),inside)*coach.shape.field;
   plateFocus=approach(plateFocus,inspectPlate&&plateOrigin&&!tour?1:0);
-  postPresence=approach(postPresence,data.plugged||data.charging?1:0);
   rimFocus=approach(rimFocus,inspectRim&&frontWheel&&!tour?1:0);
   const baseHeight=T.MathUtils.lerp(T.MathUtils.lerp(orbitHeight,targetHeight,near),
                               Math.max(.61,1.52/a),plateFocus);
   const winter=!!data.winter&&!preview&&!detail&&!inspectRim&&!inspectPlate&&!cabinShot;
   const height=(winter?Math.max(fit.height*1.093,2.573,4.804/a):T.MathUtils.lerp(baseHeight,Math.max(.98,1.16/a),rimFocus))/userScale;
-  portTarget.set(-1.022+.072*close,.841+.105*close,1.777+.218*close).add(coach.portDelta);
+  const center=coach.shape.port;
+  portTarget.set(center.x-.175,.684,center.z+.028).lerp(center,closeUp);
+  portTarget.y+=.038*closeUp;
+  portTarget.x-=.056*closeUp;
   camera.aspect=a;camera.fov=2*Math.atan(height/20)*180/Math.PI;camera.updateProjectionMatrix();
   look.set(0,T.MathUtils.lerp(fit.focus+coach.shape.roof*.42,.679+coach.shape.roof*.5,inside),.045*inside).lerp(portTarget,near);
-  const shift=postPresence>0?stationShift(angle,elevation,a,orbitHeight,look.y)*postPresence*(1-near)*(1-inside):0;
+  const shift=postPresence>0?stationShift(angle,elevation,a,orbitHeight,look.y,charger.post.position)*postPresence*(1-near)*(1-inside):0;
   // Feather the enlarged bodywork into the studio, especially by the
   // charging/lock row above and the camera selector below on small iPhones.
   canvas.classList.toggle('inspect-plate',plateFocus>.57||rimFocus>.57);
@@ -400,6 +405,7 @@ export async function makeScene(host,onError){
   target.texture.internalFormat="RGBA8"; // the display shader already converts to sRGB
   target.isXRRenderTarget=true; // same display tone mapping as the on-screen pass
   const previous=r.getRenderTarget();
+  const restorePort=charger.hideSocket();
   try{
    for(const hinge of hinges)if(hinge.node){
     coach.neutral(body,hinge);
@@ -421,12 +427,12 @@ export async function makeScene(host,onError){
    for(let y=0;y<h;y++)image.data.set(pixels.subarray((h-y-1)*w*4,(h-y)*w*4),y*w*4);
    if(image.data[(w*(h/2)+w/2)*4+3]<120)return null;
    ctx.putImageData(image,0,0);return canvas.toDataURL('image/png').split(',')[1];
-  }finally{r.setRenderTarget(previous);target.dispose()}
+  }finally{restorePort();r.setRenderTarget(previous);target.dispose()}
  }
  return {
  view,portrait,releaseInput,style:setStyle,points(show){markers.toggle(show);request()},step,easeHome,
  port(replay=false){
-   view(-1.30,.215,true);
+   view(-1.49,.233,true);
    portTime=0;portReplay=!!(replay&&!motion.matches&&!still&&charger.replay());request()
   },
  rear(){view(2.69,.294,false)},

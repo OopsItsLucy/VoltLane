@@ -11,8 +11,10 @@ class Temp {
 }
 const T={MeshStandardMaterial:Temp,DataTexture:Temp,DoubleSide:2};
 const source=read(new URL('startup.js',import.meta.url),'utf8')
- .replace("import * as T from 'three';",'').replace('export async function startup','async function startup');
-const {startup}=runInNewContext(source+'\n;({startup})',{T,setTimeout,clearTimeout});
+ .replace("import * as T from 'three';",'')
+ .replace("import {isPortLayer} from './portMask.js';",'')
+ .replace('export async function startup','async function startup');
+const {startup}=runInNewContext(source+'\n;({startup})',{T,setTimeout,clearTimeout,isPortLayer:m=>m.portLayer});
 
 function setup(mode){
  const camera={},floor={isMesh:true,getRenderTarget:()=>'floor'},canvas={};
@@ -21,11 +23,12 @@ function setup(mode){
  plate.map=canvas;plate.onBeforeCompile=()=>{};heated.onBeforeCompile=()=>{};
  const body={isMesh:true,material:paint};
  const labels=[plate,paint],panel={isMesh:true,material:labels},cable={isMesh:true,material:heated};
- const each=fn=>[body,panel,cable,floor,{isMesh:false}].forEach(fn);
+ const lamp=Object.assign(material(),{portLayer:true}),port={isMesh:true,material:lamp};
+ const each=fn=>[body,panel,cable,port,floor,{isMesh:false}].forEach(fn);
  const scene={traverse:each,traverseVisible:each};
  let target='original',queues=0,shown=0,finish=0;
  function restored(){
-  assert.equal(body.material,paint);assert.equal(panel.material,labels);assert.equal(cable.material,heated);
+  assert.equal(body.material,paint);assert.equal(panel.material,labels);assert.equal(cable.material,heated);assert.equal(port.material,lamp);
  }
  const renderer={
   extensions:{has:key=>mode!=='unsupported'&&key==='KHR_parallel_shader_compile'},
@@ -54,7 +57,7 @@ function setup(mode){
    assert.equal(body.material.roughness,paint.roughness);
    assert.notEqual(panel.material[0],plate);assert.equal(panel.material[0].map,canvas);
    assert.equal(panel.material[1],body.material);
-   assert.equal(cable.material,heated);
+   assert.equal(cable.material,heated);assert.equal(port.material,lamp);
   }
  };
  return {run:()=>startup(renderer,scene,camera,paint,floor,heated),paint,restored,

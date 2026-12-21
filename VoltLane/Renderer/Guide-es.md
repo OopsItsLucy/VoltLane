@@ -76,7 +76,7 @@ Para salir a las 07:30, pulsa **Elegir temperatura** y elige 20 °C o deja **Com
 
 La vista superior muestra el coche de tu estudio. Las líneas conectan los controles con los asientos, el volante y el parabrisas. Usa las flechas de la esquina inferior derecha para ampliar la vista o ver el coche entero. Las zonas de calefacción reflejan los controles disponibles. La distribución puede variar si hay seis o siete asientos.
 
-El número grande de **Clima** indica la temperatura deseada. Encima aparecen las mediciones. Mueve el control deslizante o usa − y + y revisa el cambio en **Aplicar temperaturas**. El icono de cadena sincroniza los dos lados cuando están disponibles. Los ajustes del volante y los asientos dependen del equipamiento.
+El número grande de **Clima** indica la temperatura deseada. Encima aparecen las mediciones. Mueve el control deslizante o usa − y +. El objetivo se muestra al instante. Tras una breve pausa se envía el último valor de cada control, incluido el de cada asiento. Permanece en esta pantalla hasta que desaparezca **Pendiente**. En la pantalla de inicio, un reloj indica el último estado conocido de Tesla. El icono de cadena sincroniza los dos lados cuando están disponibles. Los ajustes del volante y los asientos dependen del equipamiento.
 
 ## Atajos de Apple
 

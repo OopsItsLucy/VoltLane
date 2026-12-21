@@ -1,5 +1,6 @@
 import * as T from 'three';
 import {assetId,loadParts} from './shell.js';
+import {portFrame} from './portFit.js';
 import {mirrors} from './mirrors.js';
 import {fitFascia} from './fascia.js';
 import {attachSignals} from './signals.js';
@@ -8,15 +9,15 @@ const V=(...p)=>new T.Vector3(...p);
 export const seriesNames=['classic3','highland','originalY','juniper','standardY','longY','noseS','classicS','refreshS','classicX','refreshX','truck'];
 // The measurements are per mesh in metres. +Z points towards the rear.
 const specs={
- classic3:[1,0,[-.8117,.8733,1.93],[0,.727,2.281]],
- HL:[1,0,[-.771,.914,1.94],[0,.785,2.318]],
- SP:[1.084,.011,[-.834,.845,2.058],[0,.763,2.401]],
- X2:[1.122,.224,[-.926,1.041,2.059],[0,.925,2.484]],
- J:[1.047,.212,[-.794,1.036,1.96],[0,.512,2.369]],
- Y:[1.045,.178,[-.761,.971,1.929],[0,.793,2.318]],
- SA:[1.082,.04,[-.810,.925,1.948],[0,.789,2.41]],
- XF:[1.116,.212,[-.924,1.05,2.1],[0,.914,2.462]],
- CT:[1.229,.304,[-.945,1.064,2.169],[0,.656,2.667]]
+ classic3:[1,0,[0,.727,2.281]],
+ HL:[1,0,[0,.785,2.318]],
+ SP:[1.084,.011,[0,.763,2.401]],
+ X2:[1.122,.224,[0,.925,2.484]],
+ J:[1.047,.212,[0,.512,2.369]],
+ Y:[1.045,.178,[0,.793,2.318]],
+ SA:[1.082,.04,[0,.789,2.41]],
+ XF:[1.116,.212,[0,.914,2.462]],
+ CT:[1.229,.304,[0,.656,2.667]]
 };
 // Rear deck traced from each model. Do not bend the hatch or rear glass.
 const decks={
@@ -28,12 +29,13 @@ const decks={
 };
 export function profile(name,edition='base') {
  const id=seriesNames.includes(name)?name:'classic3';
- const asset=assetId(id),[field,roof,port,plate]=specs[asset||'classic3'];
+ const asset=assetId(id),[field,roof,plate]=specs[asset||'classic3'];
  const truck=id==='truck',S=id.endsWith('S'),X=id.endsWith('X'),Y=asset==='Y'||asset==='J';
  const fresh=asset==='J',sport=edition==='performance'||edition==='plaid'||edition==='beast';
  const stretch=id==='longY'?1.058:1;
+ const socketFit=portFrame(asset,stretch);
  const deck=decks[asset]?.map(([y,z],i)=>[[0,.115,.225,.32,.4,.48,.56,.61,.66][i]*(asset==='Y'?.878:asset==='SA'?.934:1),y/1000*(asset==='SA'?1.046:1)-.006,(z/1000-.009)*stretch]);
- return {id,edition,S,X,Y,fresh,truck,fixedPlate:fresh||truck,nativeCabin:truck||fresh||['HL','X2','XF'].includes(asset),sport,stretch,roof,port:V(...port).multiply(V(1,1,stretch)),registration:V(...plate).multiply(V(1,1,stretch)),field:field*stretch,asset,deck};
+ return {id,edition,S,X,Y,fresh,truck,fixedPlate:fresh||truck,nativeCabin:truck||fresh||['HL','X2','XF'].includes(asset),sport,stretch,roof,port:socketFit.center,socketFit,registration:V(...plate).multiply(V(1,1,stretch)),field:field*stretch,asset,deck};
 }
 export function platePoint(p,compact) {
  if(!compact||p.y>.807)return p;
@@ -100,7 +102,7 @@ export function coachworks(model,scene,surface,lip,drive,charger,hinges) {
     .map(node=>({node,original:node.position.clone()}));
  const dimensions=drive.axles.map(a=>a.radius);
  const originalPlate=rest.get('trunk').world.clone().invert();
- const plateLocal=V(),portDelta=V(),modelInverse=model.matrixWorld.clone().invert();
+ const plateLocal=V(),modelInverse=model.matrixWorld.clone().invert();
  let mirrorsRig,prior,extras=[],shape=profile('classic3');
  const wings=new Map();
  function attach(owner,mesh){
@@ -133,6 +135,7 @@ export function coachworks(model,scene,surface,lip,drive,charger,hinges) {
     const c=shape;
     mirrorsRig=mirrors(c);
     const wheels=c.asset?loadParts(c,surface,(owner,mesh)=>{
+      charger.bindSurface?.(owner,mesh,c.asset);
       mirrorsRig.split(mesh);return attach(owner,mesh);
     }):null;
     c.wheels=wheels;
@@ -159,8 +162,7 @@ export function coachworks(model,scene,surface,lip,drive,charger,hinges) {
     }
     drive.axles.forEach((a,i)=>a.radius=wheels?wheels[+(a.pivot.position.z>0)][4]:dimensions[i]);
     plateLocal.copy(c.registration).applyMatrix4(originalPlate);
-    portDelta.copy(c.port).sub(V(-.8117,.8733,1.93));
-    charger.relocate(c.port);
+    charger.relocate(c.socketFit);
     if(lip)lip.reshape(p=>p,c.id,c.edition,c.deck);
     mirrorsRig.attachTo(attach);
     fitAccents(c,surface,attach);
@@ -216,5 +218,5 @@ export function coachworks(model,scene,surface,lip,drive,charger,hinges) {
      if(closed){closed.matrix.copy(info.base);closed.matrixWorldNeedsUpdate=true}
    }
  }
- return {get shape(){return shape},set,plateLocal,portDelta,animate,neutral};
+ return {get shape(){return shape},set,plateLocal,animate,neutral};
 }

@@ -53,7 +53,7 @@ internal fun Garage.renderParams(zoom:Boolean=false):JSONObject{
             "pin-guard" to t("Türen","Doors"),"pin-climate" to t("Klima","Climate")),
         "climate" to (c.climate==true && (c.active||c.demo)),"heating" to ((c.left?:0.0)>(c.inside?:50.0)),
         "pressure" to if(shot=="tires") JSONArray(c.pressures.mapIndexed{i,p->mapJson("bar" to (p?:-1.0),"warn" to c.warn[i])}) else JSONArray(),
-        "defrost" to (c.defrost==true),"heatLevels" to JSONArray(c.heat.map{it?:0}))
+        "defrost" to (c.defrost==true),"heatLevels" to JSONArray((if (cabin) cabinInput.preview else c).heat.map{it?:0}))
     doorKeys.forEachIndexed{i,k->d.put(k,c.doors.getOrNull(i)==true);d.put(k.replace("door","win"),c.windows.getOrNull(i)==true)}
     if(fresh && (page==Page.CAR || cinema)){
         d.put("metres",abs(c.speed?:0.0)/3.6*(if(c.gear=="R")-1 else 1))

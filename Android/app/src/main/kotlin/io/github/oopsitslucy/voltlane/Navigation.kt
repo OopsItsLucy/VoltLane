@@ -181,7 +181,7 @@ fun Garage.camera(k:String){view(k);sheet=Panel.NONE}
                         }
                         Item(I.RotateRight,t("360° im Vollbild","360° fullscreen")){g.cinema=true;g.tour=!g.tour;g.sheet=Panel.NONE}
                         Toggle(g,t("Markierungen","Markers"),g.look.markers,I.PinDrop){g.style(g.look.copy(markers=it))}
-                        if(g.demo){Item(I.PlayCircleOutline,t("Ladeanimation abspielen","Replay charging animation")){g.replay++;g.camera("port")}}
+                        if(g.canReplayDemoCable){Item(I.PlayCircleOutline,t("Anschlussanimation wiederholen","Replay plug-in animation")){g.replayDemoCable()}}
                     }
                     Panel.LANGUAGE->{
                         Ink(t("Sprache","Language"),22,weight=FontWeight.Bold);H()

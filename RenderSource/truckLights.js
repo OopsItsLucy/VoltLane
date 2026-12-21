@@ -3,7 +3,7 @@ import * as T from 'three';
 // On the CT, the moving light bar stops short of the two fixed corner
 // modules. Split the shell, bezel and diffuser at the *same* seam. The
 // original mesh was exported as a single tailgate, including both lamps.
-const gateEdge=.790,bodyEdge=.793;
+const bedEdge=.793;
 function clip(poly,sign,edge,outer){
  const out=[];
  for(let i=0;i<poly.length;i++){
@@ -29,7 +29,7 @@ function build(rows){
  g.normalizeNormals();
  return g;
 }
-export function splitGate(g){
+export function splitGate(g,gateEdge=.790,bodyEdge=bedEdge){
  const {position,normal,contactShade}=g.attributes;
  const points=Array.from({length:position.count},(_,i)=>[
    position.getX(i),position.getY(i),position.getZ(i),
@@ -46,7 +46,7 @@ export function splitGate(g){
 }
 export function bedCorners(body,trim,panel){
  for(const side of [-1,1]){
-   const x=bodyEdge*side;
+   const x=bedEdge*side;
    // Inner return on the exposed edge of the bed with the gate down.
    panel(body,[[x,.783,2.717],[x,1.42,2.833],[x,1.443,2.64],[x,.783,2.64]],trim);
    panel(body,[[x,1.383,2.835],[.907*side,1.383,2.835],[.907*side,1.391,2.837],[x,1.391,2.837]],trim);

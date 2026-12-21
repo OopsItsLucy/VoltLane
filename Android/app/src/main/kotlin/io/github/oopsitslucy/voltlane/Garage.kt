@@ -44,7 +44,27 @@ class Garage(val app:Application):AndroidViewModel(app){
     var unlocking = false
         private set
     var lockEvent by mutableIntStateOf(0)
-    var replay by mutableIntStateOf(0)
+    // A replay belongs to a single view change. A camera visit must never
+    // inherit an old playback request from charging or from a demo session.
+    private var replayShot by mutableIntStateOf(0)
+    val replay get() = rev == replayShot && shot == "port" && !look.reduce
+    val canReplayDemoCable get() = demo && car.demo && !look.reduce &&
+        (car.plugged == true || car.port == true || car.charging == true)
+    fun replayDemoCable() {
+        if (!canReplayDemoCable) return
+        view("port")
+        replayShot = rev
+        sheet = Panel.NONE
+    }
+    fun chargingStarted(old: Reading) {
+        if (car.charging != true || car.plugged == false || old.charging == true ||
+            look.reduce || !foreground || car.moving || cinema || page != Page.ENERGY ||
+            shot != "port" || sheet != Panel.NONE) return
+        if (!demo && (!car.active || car.status != "online" || timeMs() - car.chargeAt !in -5000L..90000L)) return
+        if (demo != car.demo) return
+        view("port")
+        replayShot = rev
+    }
     var retry by mutableIntStateOf(0)
     var cinema by mutableStateOf(false)
     var tour by mutableStateOf(false)
@@ -77,6 +97,8 @@ class Garage(val app:Application):AndroidViewModel(app){
     var previewRide by mutableStateOf(false)
     var pinOverride by mutableStateOf(false)
     var pendingUri by mutableStateOf<Uri?>(null)
+    internal val shortcutMemory = ShortcutMemory()
+    val cabinInput = CabinInput(this)
     val hub=DriveHub(this)
     val demo get()=route==Route.DEMO
     val welcome get()=route==Route.PREVIEW
@@ -116,12 +138,13 @@ class Garage(val app:Application):AndroidViewModel(app){
         val next=old.advanceDemo(now)
         if(next!==old){
             car=next
-            if(next.charging==true && old.charging!=true)replay++
+            chargingStarted(old)
             if(old.charging!=next.charging)hub.publish()
         }
         if(previewRide)car=car.copy(movementAt=now)
     }
     fun visible(on:Boolean){
+        if (!on) cabinInput.cancel()
         foreground=on
         Trace.event(if(on)EventCode.RESUME else EventCode.PAUSE)
         if(on){now=timeMs();if(demo)tickDemo();hub.resume()} else { previewRide=false;hub.pause() }
@@ -133,6 +156,7 @@ class Garage(val app:Application):AndroidViewModel(app){
     private var saveTask:kotlinx.coroutines.Job?=null
     internal fun useSlot(vin:String){
         val next=when{vin.isNotBlank()->vin.slotID();demo||welcome->"demo";else->"other"}
+        if (styleSlot != next) cabinInput.cancel()
         if(styleSlot!=next || styleSlot !in savedStyles) {
             saveTask?.cancel()
             savedStyles[styleSlot]?.let{previous->
@@ -184,6 +208,7 @@ class Garage(val app:Application):AndroidViewModel(app){
         shot=camera;rev++
     }
     fun go(dest:Page,remember:Boolean=true){
+        if (dest != Page.CLIMATE) cabinInput.cancel()
         sheet=Panel.NONE;cinema=false;tour=false;menu="";full=false;pinOverride=false
         if(dest==Page.CAR)stack.clear() else if(remember && dest!=page){
             if(dest.ordinal<=Page.MORE.ordinal){stack.clear();stack.add(Page.CAR)}
@@ -247,13 +272,14 @@ class Garage(val app:Application):AndroidViewModel(app){
     }
     fun act(op:String,value:Number=0,other:Number=0)=act(Job(op,value.toDouble(),other.toDouble()))
     fun feedback(j:Job,old:Reading){
+        cabinInput.acknowledge(j)
         if(j.op=="flash")flash++
         if(j.op=="unlock"||j.op=="lock"){
             unlocking=j.op=="unlock"
             lockEvent++
         }
-        if((if(demo)car.charging==true else j.op=="start") && old.charging!=true)replay++
         if(j.op in listOf("chargeOpen","chargeClose","start","stop")&&page==Page.ENERGY)view("port")
+        if(demo)chargingStarted(old)
         if(j.op=="frunk" || j.op=="trunk" || j.op=="closeTrunk")view(if(j.op=="frunk")"front" else "rear")
     }
     fun quick(k:String){

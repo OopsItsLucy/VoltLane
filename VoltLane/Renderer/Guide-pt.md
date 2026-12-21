@@ -76,7 +76,7 @@ Para partir às 07:30, usa **Escolher graus** para definir 20 °C ou mantém **C
 
 A vista superior mostra o carro do estúdio. As linhas ligam os comandos aos bancos, ao volante e ao para-brisas. Usa as setas no canto inferior direito para ampliar ou ver o carro inteiro. As zonas de aquecimento indicam os comandos disponíveis. A disposição pode variar nos modelos de seis ou sete lugares.
 
-O número grande em **Clima** indica a temperatura pretendida. Os valores medidos aparecem acima. Move o cursor ou usa − e + e verifica a alteração em **Aplicar temperaturas**. O ícone da corrente sincroniza os dois lados, se disponíveis. As opções dos bancos e do volante dependem do equipamento.
+O número grande em **Clima** indica a temperatura pretendida. Os valores medidos aparecem acima. Move o cursor ou usa − e +. O valor escolhido aparece de imediato. Após uma breve pausa, a VoltLane envia apenas o último ajuste por controlo e por banco. Fica neste ecrã até desaparecer **Pendente**. No ecrã inicial, um relógio indica o último estado conhecido comunicado pela Tesla. O ícone da corrente sincroniza os dois lados, se disponíveis. As opções dos bancos e do volante dependem do equipamento.
 
 ## Atalhos da Apple
 

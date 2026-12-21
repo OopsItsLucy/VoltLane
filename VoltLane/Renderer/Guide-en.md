@@ -76,7 +76,7 @@ For a 07:30 departure, select **Set temperature** and 20 °C or keep **As in car
 
 The overhead view uses the car you chose in Studio. Lines connect the controls to the seats, steering wheel and windshield. Use the arrows at the lower right to zoom in or see the whole car. Heating zones represent available controls. Six- and seven-seat layouts can differ from the illustration.
 
-The large number in **Climate** is the target temperature. Readings above it are measured temperatures. Move the slider or use − and +, then choose **Apply temperatures** and review the change. When both sides are available, link them with the chain icon. Seat and steering wheel options depend on equipment.
+The large number in **Climate** is the target temperature. Readings above it are measured temperatures. Move the slider or use − and +. The new target appears immediately. After a short pause VoltLane sends only the last setting per control, including each seat. Stay on this screen until **Pending** clears. A small clock on the home screen marks the last known state from Tesla. When both sides are available, link them with the chain icon. Seat and steering wheel options depend on equipment.
 
 ## Apple Shortcuts
 

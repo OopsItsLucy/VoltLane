@@ -1,7 +1,7 @@
 import SwiftUI
 
 /// The two-zone control is only offered for pairs of credible, supported
-/// target temperatures. No command is sent by editing or linking the dials.
+/// target temperatures. A change to either setpoint submits the pair together.
 struct CabinSetpoints: Equatable {
     var left: Double
     var right: Double
@@ -44,20 +44,26 @@ struct ClimateZones: View {
     @EnvironmentObject var g: Garage
     @ViewState private var draft: CabinSetpoints?
     @Environment(\.accessibilityReduceMotion) var motion
-    private var current: CabinSetpoints { draft ?? baseline }
-    private var edited: Bool { current.left != baseline.left || current.right != baseline.right }
-    private var canEdit: Bool {
-        g.canAdjust(.climate)
+    private var current: CabinSetpoints {
+        var result = draft ?? baseline
+        result.left = g.cabinInput.temperature(baseline.left)
+        result.right = g.cabinInput.temperature(baseline.right, right: true)
+        if result.left != result.right { result.together = false }
+        return result
     }
-    private var change: Request { .temperatures(current.left, current.right) }
+    private var canEdit: Bool { g.allowCabinChanges }
     private var title: String {
         if current.together { return L("Beide Seiten") }
         return current.passenger ? L("Rechts") : L("Links")
     }
     private func modify(_ body: (inout CabinSetpoints) -> Void) {
-        var next = current
+        let before = current
+        var next = before
         body(&next)
         draft = next
+        if next.left != before.left || next.right != before.right {
+            g.setCabin(.temperatures(next.left, next.right))
+        }
     }
     var body: some View {
         VStack(spacing: 12) {
@@ -77,17 +83,10 @@ struct ClimateZones: View {
                 onChange: { raw in
                     modify { $0.move(raw, knob: knob) }
                 }, enabled: canEdit, zone: title)
-            if edited {
-                HStack(spacing: 10) {
-                    CircleTool("arrow.uturn.backward", L("Änderung zurücksetzen")) { draft = nil }
-                    Primary(L("Temperaturen übernehmen"), "checkmark") { g.request(change) }
-                        .disabled(!g.can(change))
-                }
-
-            }
         }
-        .onChange(of: baseline) { _, _ in draft = nil }
-        .onChange(of: canEdit) { _, _ in draft = nil }
+        .onChange(of: baseline) { _, _ in
+            if !g.cabinInput.pending { draft = nil }
+        }
         .onChange(of: g.vehicle.carID) { _, _ in draft = nil }
         .animation(motion || g.look.reduce ? nil : .snappy(duration: 0.23), value: current.together)
     }

@@ -76,7 +76,7 @@ Per partire alle 07:30, usa **Scegli temperatura** e imposta 20 °C oppure manti
 
 La vista dall’alto mostra l’auto del tuo studio. Le linee collegano i comandi ai sedili, al volante e al parabrezza. Usa le frecce in basso a destra per ingrandire o vedere l’intera auto. Le zone di riscaldamento indicano i comandi disponibili. La disposizione può variare con sei o sette sedili.
 
-Il numero grande in **Clima** è la temperatura desiderata. Le temperature misurate sono riportate sopra. Sposta il cursore o usa − e + e controlla la modifica con **Applica temperature**. L’icona della catena sincronizza i due lati quando disponibili. Le opzioni di volante e sedili dipendono dalla dotazione.
+Il numero grande in **Clima** è la temperatura desiderata. Le temperature misurate sono riportate sopra. Sposta il cursore o usa − e +. Il valore scelto appare subito. Dopo una breve pausa viene inviato solo l’ultimo valore per ciascun comando, inclusi i singoli sedili. Resta qui finché non scompare **In attesa**. Nella schermata iniziale un orologio indica l’ultimo stato noto di Tesla. L’icona della catena sincronizza i due lati quando disponibili. Le opzioni di volante e sedili dipendono dalla dotazione.
 
 ## Comandi Rapidi di Apple
 

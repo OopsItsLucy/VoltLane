@@ -1,4 +1,5 @@
 import * as T from 'three';
+import {isPortLayer} from './portMask.js';
 
 // Apple can spend many seconds warming the Metal shader cache once per
 // device. Probe just the car paint. Skip the temporary materials entirely
@@ -22,7 +23,8 @@ export async function startup(renderer,scene,camera,paint,floor,pulse){
  const cache=new Map(),swaps=[];
  function proxy(m){
   // Keep the charging pulse, including on an already connected car.
-  if(!m.isMeshStandardMaterial||m===pulse)return m;
+  // Preserve the opening in the lamp during a cold launch while charging.
+  if(!m.isMeshStandardMaterial||m===pulse||isPortLayer(m))return m;
   if(cache.has(m))return cache.get(m);
   const out=new T.MeshStandardMaterial({
     side:T.DoubleSide,forceSinglePass:true,map:m.map||white,transparent:m.transparent,

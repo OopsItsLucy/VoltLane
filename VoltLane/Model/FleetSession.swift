@@ -38,6 +38,7 @@ import Foundation
         vehicle.owner = token.identity ?? ""
     }
     func pauseFleet() {
+        cancelCabinInput()
         styleMessage = ""
         readingRadioStyle = false
         readingFleetStyle = nil
@@ -80,7 +81,7 @@ import Foundation
         // Keep only previously known display values. This does not turn a
         // sleeping vehicle into a live one or authorise it to receive commands.
         if previous.carID == token.vin && previous.owner == token.identity {
-            for field: Entity in [.battery,.range,.locked,.climate,.inside,.outside,.limit,.start,.plugged,.chargePort,.sentry,.trunk,.frunk,.windows,.defrost] {
+            for field: Entity in [.battery,.range,.locked,.climate,.keeper,.inside,.outside,.limit,.start,.charging,.plugged,.chargePort,.sentry,.trunk,.frunk,.windows,.defrost] {
                 if let value = previous[field], previous.deviceIDs[field] == token.vin {
                     vehicle[field] = value
                     vehicle.deviceIDs[field] = token.vin

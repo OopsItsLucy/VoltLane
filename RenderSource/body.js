@@ -76,7 +76,7 @@ export function addSpoiler(model){
 }
 export function makeCharging(scene,model){
  const graphite=mat(0x12161f,.17,.31),metal=mat(0x424957,.54,.26),plugMat=mat(0x191f2a,.22,.33),rubber=mat(0x0b0f16,.06,.65);
- const ruby=new T.MeshPhysicalMaterial({color:0x661620,roughness:.18,metalness:.26,clearcoat:1,clearcoatRoughness:.12});
+ const ruby=new T.MeshPhysicalMaterial({color:0x471920,roughness:.235,metalness:.18,clearcoat:.4,clearcoatRoughness:.16});
  const lamp=mat(0x4af2c2,.07,.29,{emissive:0x28ffbb,emissiveIntensity:1.55});
  const post=new T.Group();scene.add(post);
  round(post,.345,.068,.37,-1.47,.034,2.38,graphite,.034);
@@ -86,9 +86,10 @@ export function makeCharging(scene,model){
  round(post,.119,.013,.012,-1.47,1.355,2.208,lamp);
  cyl(post,.034,.035,.041,-1.47,1.162,2.206,rubber);
  const outlet=V(-1.47,1.162,2.189);
+ const dockOrigin=V(-1.47,1.24,2.206);
  const lampRing=lamp.clone();
  const fit=assembly(scene,model,{ruby,graphite,metal,rubber,light:lampRing,ring,cyl,round});
- const {n,port,socket,flap,plugTip}=fit;
+ const {n,port,plugTip}=fit;
  const plug=new T.Group();scene.add(plug);
  cyl(plug,.032,.034,.042,0,0,.015,rubber);
  cyl(plug,.039,.037,.006,0,0,.009,graphite);
@@ -101,7 +102,7 @@ export function makeCharging(scene,model){
  cyl(neck,.024,.038,.052,0,0,.022,rubber);
  for(let i=0;i<4;i++)cyl(neck,.025-.001*i,.025-.001*i,.006,0,0,.047+i*.008,plugMat);
  const cableAnchor=V(0,0,.074);
- const dock=V(-1.47,1.24,2.206),dockQ=new T.Quaternion().setFromEuler(new T.Euler(-.20,Math.PI,.025));
+ const dock=dockOrigin.clone(),dockQ=new T.Quaternion().setFromEuler(new T.Euler(-.20,Math.PI,.025));
  const chargeQ=port.quaternion.clone();
  const flow={value:0},active={value:0};
  const cableMat=mat(0x151d27,.16,.3);
@@ -114,7 +115,7 @@ export function makeCharging(scene,model){
     totalEmissiveRadiance+=vec3(.035,1.,.61)*sfActive*(.09+sfPulse*1.95);`);
  };
  const cord=new T.Mesh(new T.BufferGeometry(),cableMat);scene.add(cord);
- const start=outlet,control0=start.clone().add(V(0,-.016,-.14));
+ const start=outlet.clone(),lead=V(0,-.016,-.14),control0=start.clone().add(lead);
  const end=V(),endDir=V(),low=V(),bend=V(),line=new T.CatmullRomCurve3([start,control0,V(),low,bend,V(),end],false,'centripetal');
  let oldGrip=-1;
  function moveGrip(f){
@@ -127,9 +128,9 @@ export function makeCharging(scene,model){
   plug.updateMatrixWorld(true);
   end.copy(cableAnchor).applyMatrix4(neck.matrixWorld);endDir.set(0,0,1).transformDirection(neck.matrixWorld);
   const reach=clamp((end.x-start.x)/.49,0,1);
-  line.points[2].set(start.x+.043,.65,1.93);
-  low.set((start.x+end.x)/2,.28+reach*.056,1.81);
-  bend.set(end.x-.104,.43+clamp(end.y-.91,-.1,.4)*.50,1.855);
+  line.points[2].set(start.x+.012,.66,2.115+post.position.z);
+  low.set((start.x+end.x)/2,.28+reach*.056,1.91+post.position.z);
+  bend.set(end.x-.104,.43+clamp(end.y-.91,-.1,.4)*.50,1.785+post.position.z);
   line.points[5].copy(end).addScaledVector(endDir,.105);
   line.updateArcLengths();
   const next=new T.TubeGeometry(line,56,.0185,10,false);
@@ -147,8 +148,7 @@ export function makeCharging(scene,model){
   const dt=last?Math.min(.075,Math.max(0,(now-last)/1000)):0;last=now;
   const delta=target-t;
   t=reduce?target:t+Math.sign(delta)*Math.min(Math.abs(delta),dt/(delta>0?2.45:2));
-  flap.rotation.x=-1.953*ease(t,.005,.326);
-  socket.visible=t>.001;
+  fit.lift(ease(t,.005,.326));
   const f=clamp((t-.34)/.66,0,1);
   const connected=(target>.34||t>.34);
   cord.visible=plug.visible=post.visible=connected;
@@ -166,12 +166,18 @@ export function makeCharging(scene,model){
   return {moving:Math.abs(t-target)>1e-5,flow:live&&!reduce,station:connected};
  }
  function replay(){if(target===0)return false;last=0;t=0;oldGrip=-1;return true}
- function relocate(at){
-   port.position.copy(at);
-   port.updateMatrixWorld(true);
-   port.userData.inverse?.copy(port.matrixWorld).invert();
-   plugTip.copy(socket.localToWorld(V(0,0,-.0052)));
+ function relocate(frame){
+   fit.mount(frame);
+   // The station lives on the floor, aft of this car's inlet. Translate
+   // the cradle and every curve anchor together, including during replay.
+   // Provide at least 66 cm lateral clearance to the post centre.
+   post.position.set(Math.min(0,port.position.x-.66+1.47),0,port.position.z+.584-2.38);
+   start.copy(outlet).add(post.position);control0.copy(start).add(lead);
+   dock.copy(dockOrigin).add(post.position);
+   chargeQ.copy(port.quaternion);
+   plug.scale.copy(port.scale);
    oldGrip=-1;
  }
+ relocate();
  return {set,update,replay,relocate,...fit,plug,cord,post,plugTip};
 }

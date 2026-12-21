@@ -212,14 +212,16 @@ import XCTest
     func testChargingAndZones() {
         launch()
         press("Demo starten", match: "CONTAINS")
-        press("Laden")
+        app.buttons["tab.energy"].firstMatch.tap()
         press("Kabel abziehen", match: "CONTAINS")
         press("Kabel einstecken", match: "CONTAINS")
         press("Anschlussanimation wiederholen")
-        press("Klima")
+        app.buttons["tab.climate"].firstMatch.tap()
         press("Temperatur Rechts", match: "CONTAINS")
         press("Wärmer")
-        press("Temperaturen übernehmen", match: "CONTAINS")
+        let selected = button("Temperatur Rechts", match:"CONTAINS").value as? String
+        RunLoop.current.run(until: Date().addingTimeInterval(0.90))
+        XCTAssertEqual(button("Temperatur Rechts", match:"CONTAINS").value as? String, selected)
         XCTAssertFalse(button("In der Demo ausführen", match: "CONTAINS").exists)
         XCTAssertTrue(button("Temperatur Rechts", match: "CONTAINS").waitForExistence(timeout: 8))
     }
@@ -287,7 +289,7 @@ extension VoltLaneTaps {
         let menu = button("Perspektive wählen", match: "CONTAINS")
         XCTAssertTrue(drawer.waitForExistence(timeout: 10))
         XCTAssertTrue(menu.waitForExistence(timeout: 12))
-        let spinner = app.descendants(matching: .any).matching(NSPredicate(format: "label == '3D-Modell wird geladen'")).firstMatch
+        let spinner = app.descendants(matching: .any).matching(NSPredicate(format: "label == '3D-Modell wird geladen' OR label == 'Loading 3D model'")).firstMatch
         if spinner.exists { XCTAssertTrue(spinner.waitForNonExistence(timeout: 60)) }
         let resting = menu.value as? String
         XCTAssertEqual(resting, "Studio")
@@ -449,7 +451,7 @@ extension VoltLaneTaps {
         XCTAssertTrue(left.waitForExistence(timeout: 8))
         let drawer = app.scrollViews["cockpit.scroll"].firstMatch
         XCTAssertTrue(drawer.waitForExistence(timeout: 5))
-        let spinner = app.descendants(matching: .any).matching(NSPredicate(format: "label == '3D-Modell wird geladen'"))
+        let spinner = app.descendants(matching: .any).matching(NSPredicate(format: "label == '3D-Modell wird geladen' OR label == 'Loading 3D model'"))
             .firstMatch
         if spinner.exists {
             XCTAssertTrue(spinner.waitForNonExistence(timeout: 68))
@@ -849,7 +851,7 @@ extension VoltLaneTaps {
         let controls = app.buttons["tab.control"].firstMatch
         XCTAssertTrue(controls.waitForExistence(timeout: 12))
         defer { XCUIDevice.shared.orientation = .portrait }
-        let spinner = app.descendants(matching: .any).matching(NSPredicate(format: "label == '3D-Modell wird geladen'")).firstMatch
+        let spinner = app.descendants(matching: .any).matching(NSPredicate(format: "label == '3D-Modell wird geladen' OR label == 'Loading 3D model'")).firstMatch
         if spinner.exists { XCTAssertTrue(spinner.waitForNonExistence(timeout: 65)) }
         for left in [true, false] {
             XCUIDevice.shared.orientation = left ? .landscapeLeft : .landscapeRight
@@ -1347,7 +1349,7 @@ extension VoltLaneTaps {
         launchFixture("driver")
         let camera = button("Perspektive wählen",match:"CONTAINS")
         XCTAssertTrue(camera.waitForExistence(timeout:15))
-        let spinner = app.descendants(matching:.any).matching(NSPredicate(format:"label == '3D-Modell wird geladen'")).firstMatch
+        let spinner = app.descendants(matching:.any).matching(NSPredicate(format:"label == '3D-Modell wird geladen' OR label == 'Loading 3D model'")).firstMatch
         if spinner.exists { XCTAssertTrue(spinner.waitForNonExistence(timeout:60)) }
         RunLoop.current.run(until: Date().addingTimeInterval(1.0))
         snap14("clearOverview")
@@ -1380,6 +1382,71 @@ extension VoltLaneTaps {
         XCTAssertTrue(button("Software",match:"CONTAINS").waitForExistence(timeout:6))
         snap14("moreCompact")
     }
+    func testShortcutStates() {
+        launch()
+        press("Demo starten", match: "CONTAINS")
+        let climate = app.buttons["quick.climate"].firstMatch
+        let charge = app.buttons["quick.charge"].firstMatch
+        let lock = app.buttons["quick.lock"].firstMatch
+        XCTAssertTrue(climate.waitForExistence(timeout: 13))
+        XCTAssertEqual(climate.label, "Klima")
+        XCTAssertEqual(climate.value as? String, "Inaktiv")
+        XCTAssertEqual(charge.label, "Laden")
+        XCTAssertEqual(charge.value as? String, "Aktiv")
+        XCTAssertEqual(lock.value as? String, "Verriegelt")
+        climate.tap()
+        wait(for: [XCTNSPredicateExpectation(predicate: NSPredicate(format:"value == %@", "Aktiv"), object:climate)],timeout:7)
+        XCTAssertEqual(climate.label, "Klima")
+        settleStudio24("shortcutOn")
+        RunLoop.current.run(until: Date().addingTimeInterval(1.85))
+        snap14("shortcutActive")
+        climate.tap()
+        wait(for: [XCTNSPredicateExpectation(predicate: NSPredicate(format:"value == %@", "Inaktiv"), object:climate)],timeout:7)
+        snap14("shortcutOff")
+    }
+
+    func testQuickStatesInEnglish() {
+        continueAfterFailure = false
+        app.launchEnvironment.removeValue(forKey:"VOLTLANE_SIMULATED_CAR")
+        app.launchArguments = ["-AppleLanguages", "(en)", "-AppleLocale", "en_US", "-sf.didStart.v1", "NO", "-sf.language.v1", "en"]
+        app.launch()
+        press("Start demo", match: "CONTAINS")
+        let climate = app.buttons["quick.climate"].firstMatch
+        XCTAssertTrue(climate.waitForExistence(timeout: 13))
+        XCTAssertEqual(climate.label, "Climate")
+        XCTAssertEqual(climate.value as? String, "Inactive")
+        XCTAssertEqual(app.buttons["quick.lock"].firstMatch.value as? String, "Locked")
+        XCTAssertEqual(app.buttons["quick.charge"].firstMatch.value as? String, "Active")
+        settleStudio24("quickEnglish")
+    }
+
+    func testStoredShortcutStates() {
+        launchFixture("cachedUpdate")
+        settleStudio24("stored31")
+        for (id, value) in [("lock","Verriegelt"),("climate","Inaktiv"),("charge","Aktiv"),("trunk","Zu")] {
+            let item = app.buttons["quick." + id].firstMatch
+            XCTAssertTrue(item.waitForExistence(timeout: 6))
+            let status = item.value as? String ?? ""
+            XCTAssertTrue(status.contains(value) && status.contains("Letzter Stand"), id + " " + status)
+        }
+    }
+
+    func testRealChargeControls() {
+        launchFixture("chargeWelcome")
+        let charge = app.buttons["quick.charge"].firstMatch
+        XCTAssertTrue(charge.waitForExistence(timeout: 13))
+        XCTAssertEqual(charge.label, "Laden")
+        XCTAssertEqual(charge.value as? String, "Aktiv")
+        charge.tap()
+        XCTAssertTrue(button("Laden stoppen", match:"CONTAINS").waitForExistence(timeout: 8))
+        XCTAssertFalse(app.buttons["demo.replayCable"].exists)
+        XCTAssertFalse(button("Anschlussanimation wiederholen").exists)
+        XCTAssertFalse(button("Kabel abziehen", match:"CONTAINS").exists)
+        settleStudio24("chargeControls")
+        RunLoop.current.run(until: Date().addingTimeInterval(2.0))
+        snap14("chargeReady")
+    }
+
     func testWelcomeCharge() {
         launchFixture("chargeWelcome")
         let update = app.buttons["release.open"].firstMatch
@@ -1412,7 +1479,7 @@ extension VoltLaneTaps {
         XCTAssertTrue(update.label.contains("Update wird geladen"))
         XCTAssertTrue(update.label.contains("42%"))
         XCTAssertTrue(update.label.contains("Speicher"))
-        let loading = app.descendants(matching:.any).matching(NSPredicate(format:"label == '3D-Modell wird geladen'")).firstMatch
+        let loading = app.descendants(matching:.any).matching(NSPredicate(format:"label == '3D-Modell wird geladen' OR label == 'Loading 3D model'")).firstMatch
         if loading.exists { XCTAssertTrue(loading.waitForNonExistence(timeout:65)) }
         snap14("savedDownload")
         update.tap()
@@ -1546,9 +1613,9 @@ extension VoltLaneTaps {
     }
     func settleStudio24(_ caption:String) {
         RunLoop.current.run(until: Date().addingTimeInterval(0.76))
-        let load = app.descendants(matching:.any).matching(NSPredicate(format:"label == '3D-Modell wird geladen'")).firstMatch
+        let load = app.descendants(matching:.any).matching(NSPredicate(format:"label == '3D-Modell wird geladen' OR label == 'Loading 3D model'")).firstMatch
         if load.exists { XCTAssertTrue(load.waitForNonExistence(timeout:64)) }
-        RunLoop.current.run(until: Date().addingTimeInterval(1.48))
+        RunLoop.current.run(until: Date().addingTimeInterval(2.65))
         snap14(caption)
     }
 

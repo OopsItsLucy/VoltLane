@@ -126,7 +126,7 @@ import androidx.compose.foundation.text.selection.SelectionContainer
             H()
             val index=g.menu.toIntOrNull()?.coerceIn(0,3)?:0
             quicks.forEach{k->
-                Item(if(g.look.quick[index]==k)I.Check else actionIcon(k),actionName(k),arrow=false){
+                Item(if(g.look.quick[index]==k)I.Check else actionIcon(k),shortcutName(k),arrow=false){
                     val old=g.look.quick
                     val prev=old.indexOf(k)
                     val next=old.replacing(index,k)
@@ -187,7 +187,7 @@ import androidx.compose.foundation.text.selection.SelectionContainer
         l.quick.forEachIndexed{i,k->
             Column(M.weight(1f).glass(g,accent(g),RoundedCornerShape(18.dp)).tap{g.menu=i.toString();g.sheet=Panel.ACTIONS}
                 .padding(vertical=16.dp,horizontal=2.dp),horizontalAlignment=Alignment.CenterHorizontally){
-                Sym(actionIcon(k),size=24,color=accent(g));H(8);Ink(actionName(k),12,lines=2,center=true)
+                Sym(actionIcon(k),size=24,color=accent(g));H(8);Ink(shortcutName(k),12,lines=2,center=true)
             }
         }
     }

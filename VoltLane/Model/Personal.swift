@@ -73,6 +73,47 @@ enum Shot: String, CaseIterable, Identifiable, Codable {
     }
     static let views: [Shot] = [.studio, .front, .side, .rear, .top, .port]
 }
+/// Dashboard-only fallback when a later Tesla response omits a section.
+/// Keep just the display fields, in memory, scoped to this car and account.
+/// This object is never passed to SessionGuard, the renderer or the widgets.
+struct ShortcutMemory {
+    private(set) var snapshot: Telemetry?
+    mutating func record(_ car: Telemetry, now: Date = Date()) {
+        guard car.source == .tesla, !car.owner.isEmpty, !car.carID.isEmpty else {
+            snapshot = nil
+            return
+        }
+        if snapshot?.carID != car.carID || snapshot?.owner != car.owner {
+            snapshot = Telemetry(source: .tesla)
+            snapshot?.carID = car.carID
+            snapshot?.owner = car.owner
+            snapshot?.snapshotOnly = true
+        }
+        guard !car.afterSubmission else { return }
+        // Keep dependent fields in one observation. In particular a newer
+        // HVAC state cannot inherit an old Dog/Keep flag.
+        for group: [Entity] in [[.locked],[.sentry],[.trunk],[.frunk],[.windows],[.defrost],
+                               [.climate,.keeper],[.charging,.plugged,.battery,.limit]] {
+            let keys = group.prefix(group.first == .charging || group.first == .climate ? 2 : 1)
+            func usable(_ key: Entity) -> Bool {
+                car.deviceIDs[key] == car.carID && car[key]?.valid == true &&
+                    (car[key]?.updated ?? .distantFuture).timeIntervalSince(now) <= 20
+            }
+            guard let stamp = keys.filter(usable).compactMap({ car[$0]?.updated }).max(),
+                  stamp >= (keys.compactMap({ snapshot?[$0]?.updated }).max() ?? .distantPast) else { continue }
+            for key in group {
+                if usable(key), let item = car[key] {
+                    snapshot?[key] = Reading(state:item.state, changed:item.changed, updated:item.updated)
+                    snapshot?.deviceIDs[key] = car.carID
+                } else {
+                    snapshot?[key] = nil
+                    snapshot?.deviceIDs[key] = nil
+                }
+            }
+        }
+    }
+}
+
 enum Quick: String, Codable, Hashable, Identifiable, CaseIterable {
     case lock, climate, charge, trunk, frunk, sentry, flash, defrost, windows, media, planner, tires, journeys
     var id: String { rawValue }
@@ -107,6 +148,92 @@ enum Quick: String, Codable, Hashable, Identifiable, CaseIterable {
         case .media: return .media
         case .planner: return .plans
         case .tires, .journeys: return nil
+        }
+    }
+    // A quick control describes a measurement. Its action belongs in the hint.
+    struct Status {
+        let value: Bool?
+        let caption: String?
+        let hint: String
+        var savedAt: Date?
+        var spokenValue: String {
+            guard let caption else { return "" }
+            guard let savedAt else { return caption }
+            return caption + " · " + L("Letzter Stand") + (savedAt == .distantPast ? "" : " · " + timeLabel(savedAt))
+        }
+    }
+    func status(_ car: Telemetry, backup: Telemetry? = nil, now: Date = Date()) -> Status {
+        var result = display(car, now: now)
+        guard !car.isDemo, let key, result.caption != nil else { return result }
+        func measurement(_ c: Telemetry) -> Entity {
+            if self == .climate, let mode = c.text(.keeper), ["on","dog","camp"].contains(mode),
+               c.deviceIDs[.keeper] == c.carID, let stamp = c[.keeper]?.updated, stamp.timeIntervalSince(now) <= 20 {
+                return .keeper
+            }
+            if self == .charge, c.flag(.plugged) == false { return .plugged }
+            return key
+        }
+        let measured = measurement(car)
+        if let backup, car.source == .tesla, backup.source == .tesla,
+           backup.carID == car.carID, !car.owner.isEmpty, backup.owner == car.owner,
+           !(self == .charge && car.chargeConflict) {
+            let stamp = backup[measurement(backup)]?.updated ?? .distantPast
+            if result.value == nil || (car.snapshotOnly && stamp > (car[measured]?.updated ?? .distantPast)) {
+                var old = display(backup, now: now)
+                if old.value != nil {
+                    old.savedAt = stamp
+                    return old
+                }
+            }
+        }
+        if result.value != nil && (!car.available || !car.hasCurrentReading(measured, now: now) || car.storedAt != nil) {
+            result.savedAt = car[measured]?.updated ?? .distantPast
+        }
+        return result
+    }
+    private func display(_ car: Telemetry, now: Date) -> Status {
+        func known(_ key: Entity) -> Bool {
+            guard !car.isDemo else { return true }
+            guard car.source == .tesla, !car.carID.isEmpty, car.deviceIDs[key] == car.carID,
+                  let item = car[key], item.valid else { return false }
+            return item.updated.timeIntervalSince(now) <= 20
+        }
+        let unknown = Status(value: nil, caption: L("Unbekannt"), hint: L("Status prüfen"))
+        let value = key.flatMap { known($0) ? car.flag($0) : nil }
+        switch self {
+        case .flash, .planner, .media, .tires, .journeys:
+            return Status(value: nil, caption: nil, hint: self == .flash ? L("Lichthupe") : L("{0} öffnen", label))
+        case .charge:
+            let plugged = known(.plugged) ? car.flag(.plugged) : nil
+            let hint = L("Ladeansicht öffnen")
+            if car.chargeConflict { return Status(value: nil, caption: unknown.caption, hint: hint) }
+            if plugged == false { return Status(value: false, caption: L("Getrennt"), hint: hint) }
+            guard let value else { return Status(value: nil, caption: unknown.caption, hint: hint) }
+            let atLimit = !value && plugged == true && known(.battery) && known(.limit)
+                && (car.battery ?? -1) >= (car.val(.limit) ?? 101)
+            return Status(value: value, caption: value ? L("Aktiv") : atLimit ? L("Ziel erreicht") : L("Inaktiv"), hint: hint)
+        case .climate:
+            if known(.keeper), let mode = car.text(.keeper), mode != "off", let name = ClimateChoice.keeper.label(mode) {
+                return Status(value: true, caption: name, hint: L("Klima im Stand"))
+            }
+            guard let value else { return unknown }
+            return Status(value: value, caption: value ? L("Aktiv") : L("Inaktiv"),
+                          hint: value ? L("Klima ausschalten") : L("Klima einschalten"))
+        case .lock:
+            guard let value else { return Status(value: nil, caption: unknown.caption, hint: L("Schloss prüfen")) }
+            return Status(value: value, caption: value ? L("Verriegelt") : L("Entriegelt"),
+                          hint: value ? L("Türen entriegeln") : L("Fahrzeug verriegeln"))
+        case .sentry, .defrost:
+            guard let value else { return unknown }
+            return Status(value: value, caption: value ? L("Aktiv") : L("Inaktiv"),
+                          hint: value ? L("{0} ausschalten", label) : L("{0} einschalten", label))
+        case .trunk, .frunk, .windows:
+            guard let value else { return unknown }
+            let part = self == .trunk ? L("Kofferraum") : label
+            let canClose = self != .frunk && (self != .trunk || ((key.flatMap { car[$0] }?.attributes["supported_features"] as? Int ?? 0) & 2) != 0)
+            let hint = value ? (canClose ? L("{0} schließen", part) : L("Türen & Zugang"))
+                : self == .windows ? L("Fenster lüften") : L("{0} öffnen", part)
+            return Status(value: value, caption: value ? L("Offen") : L("Zu"), hint: hint)
         }
     }
     func icon(_ open: Bool? = nil) -> String {

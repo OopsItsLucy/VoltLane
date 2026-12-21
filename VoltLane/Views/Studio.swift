@@ -469,7 +469,7 @@ struct StudioSurface: View {
             } : []
         data["defrost"] = v.available && v.flag(.defrost) == true
         let seats = Entity.seatControls.map {
-            ["off", "low", "medium", "high"].firstIndex(of: v.text($0) ?? "off") ?? 0
+            ["off", "low", "medium", "high"].firstIndex(of: g.cabinInput.level($0, fallback: v.text($0) ?? "off")) ?? 0
         }
         data["heatLevels"] = v.available ? seats : [0, 0, 0, 0, 0]
         return data
@@ -486,7 +486,7 @@ struct StudioSurface: View {
                 .accessibilityLabel(L("3D-Modell von ") + g.vehicleTitle)
                 .accessibilityAction(named: L("Kennzeichen")) { g.camera(.plate) }
                 .accessibilityAction(named: L("Von hinten")) { g.camera(.rear) }
-                .accessibilityAction(named: L("Ladeanschluss")) { g.camera(.port, replay: true) }
+                .accessibilityAction(named: L("Ladeanschluss")) { g.camera(.port) }
                 .accessibilityAction(named: L("Standardansicht")) { g.camera(.studio) }
                 .allowsHitTesting(!cabinMap)
                 .accessibilityHidden(cabinMap)
