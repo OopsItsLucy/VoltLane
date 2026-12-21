@@ -1459,12 +1459,66 @@ extension VoltLaneTaps {
     }
 }
 extension VoltLaneTaps {
+    func testCabinInspection() {
+        showroomLaunch24()
+        press("Demo starten",match:"CONTAINS")
+        let climate=app.buttons["tab.climate"].firstMatch
+        XCTAssertTrue(climate.waitForExistence(timeout:12))
+        climate.tap()
+        let zoom=app.buttons["cabin.zoom"].firstMatch
+        XCTAssertTrue(zoom.waitForExistence(timeout:60))
+        let left=app.buttons["cabin.heat.leftSeat"].firstMatch
+        let right=app.buttons["cabin.heat.rightSeat"].firstMatch
+        let defrost=app.buttons["cabin.defrost"].firstMatch
+        settleStudio24("climate29")
+        XCTAssertTrue(left.isHittable && right.isHittable && defrost.isHittable)
+        let start=left.frame.midX
+        XCTAssertLessThan(start,app.frame.width*0.36)
+        zoom.tap()
+        XCTAssertTrue(left.waitForExistence(timeout:6))
+        XCTAssertGreaterThan(left.frame.midX,start)
+        XCTAssertLessThan(left.frame.midX,right.frame.midX)
+        let before=left.value as? String, other=right.value as? String
+        left.tap()
+        let until=XCTNSPredicateExpectation(predicate:NSPredicate(format:"value != %@",before ?? ""),object:left)
+        XCTAssertEqual(XCTWaiter.wait(for:[until],timeout:6),.completed)
+        XCTAssertEqual(other,right.value as? String)
+        settleStudio24("climateZoom29")
+        XCUIDevice.shared.orientation = .landscapeLeft
+        defer { XCUIDevice.shared.orientation = .portrait }
+        // Wait for the landscape layout itself. XCUIDevice.orientation may change
+        // while the preceding portrait accessibility tree is still visible.
+        let wide = XCTNSPredicateExpectation(predicate:NSPredicate { _,_ in
+            self.app.frame.width > self.app.frame.height && zoom.exists &&
+            zoom.frame.midY < self.app.frame.height - 55 && zoom.frame.midX < self.app.frame.width * 0.65
+        },object:app)
+        XCTAssertEqual(XCTWaiter.wait(for:[wide],timeout:24),.completed)
+        settleStudio24("wideClimate29")
+        XCTAssertTrue(zoom.isHittable && defrost.isHittable)
+        zoom.tap()
+        settleStudio24("wideZoom29")
+        XCTAssertTrue(left.isHittable && right.isHittable)
+        XCUIDevice.shared.orientation = .portrait
+        let upright = XCTNSPredicateExpectation(predicate:NSPredicate { _,_ in
+            self.app.frame.width < self.app.frame.height && zoom.exists &&
+            zoom.frame.midX > self.app.frame.width * 0.70
+        },object:app)
+        XCTAssertEqual(XCTWaiter.wait(for:[upright],timeout:24),.completed)
+        app.buttons["tab.overview"].firstMatch.tap()
+        XCTAssertTrue(zoom.waitForNonExistence(timeout:8))
+        settleStudio24("home29")
+        climate.tap()
+        XCTAssertTrue(zoom.waitForExistence(timeout:8))
+        settleStudio24("revisit29")
+        XCTAssertEqual(left.frame.midX,start,accuracy:2)
+    }
+
     func testCabin24() {
         launch()
         press("Demo starten", match: "CONTAINS")
         press("Klima")
         let front = app.buttons["cabin.heat.leftSeat"].firstMatch
-        XCTAssertTrue(front.waitForExistence(timeout: 12))
+        XCTAssertTrue(front.waitForExistence(timeout: 60))
         XCTAssertTrue(front.isHittable)
         let before = front.value as? String
         front.tap()

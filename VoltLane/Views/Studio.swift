@@ -387,11 +387,13 @@ private struct StudioIgnition: View {
 struct StudioSurface: View {
     var covered = false
     var inDrawer = false
+    var cabinMap = false
+    @State private var cabinZoom = false
     @EnvironmentObject var g: Garage
     @EnvironmentObject var engine: StudioEngine
     @Environment(\.accessibilityReduceMotion) var motion
     var welcomeCable: Bool {
-        !motion && !covered && engine.phase == .live && g.cableWelcome
+        !cabinMap && !motion && !covered && engine.phase == .live && g.cableWelcome
     }
     var params: Fields {
         let v = g.visibleCar
@@ -417,7 +419,9 @@ struct StudioSurface: View {
             "series": g.shownBody.series.rawValue, "edition": g.shownBody.edition.rawValue,
             "satin": l.satin, "trim": g.shownTrim, "spoiler": g.shownLip, "tinted": l.tinted,
             "reduce": l.reduce || motion,
-            "paused": !g.foreground || covered || g.studioWorkbench, "inDrawer": inDrawer,
+            "paused": !g.foreground || covered || g.studioWorkbench, "inDrawer": inDrawer && !cabinMap,
+            "cabinMap": cabinMap, "cabinZoom": cabinMap && cabinZoom, "rightHand": g.bodyEvidence?.rightHandDrive == true,
+            "accent": "#" + l.accent,
             "flash": g.flash, "lockEvent": g.lockFeedback, "unlocking": g.unlocking, "markers": l.showMarkers && !g.welcome && !covered && g.page != .control,
             "shot": g.serial, "angle": g.shot.rawValue, "replay": g.replay,
             "plugged": g.welcome ? false : (observed?.plugged ?? (v.plugged && !v.driving)),
@@ -484,6 +488,11 @@ struct StudioSurface: View {
                 .accessibilityAction(named: L("Von hinten")) { g.camera(.rear) }
                 .accessibilityAction(named: L("Ladeanschluss")) { g.camera(.port, replay: true) }
                 .accessibilityAction(named: L("Standardansicht")) { g.camera(.studio) }
+                .allowsHitTesting(!cabinMap)
+                .accessibilityHidden(cabinMap)
+            if cabinMap && engine.phase == .live {
+                CabinMap(covered: covered, zoomed: $cabinZoom)
+            }
             if engine.phase != .live {
                 StudioIgnition(tint: g.color, moving: engine.phase.waiting && !covered && g.foreground && !motion && !g.look.reduce)
                     .allowsHitTesting(false)
@@ -514,6 +523,7 @@ struct StudioSurface: View {
             }
         }
         .onAppear { engine.start { [weak model = g] name in model?.pin(name) } }
+        .onChange(of: cabinMap) { _, shown in if !shown { cabinZoom = false } }
         .task(id: welcomeCable) {
             guard welcomeCable else { return }
             let shot = g.serial

@@ -1,3 +1,4 @@
+import {makeCockpit} from './cockpit.js';
 import {studio,makeShadow} from './photometry.js';
 import {sleigh} from './winter.js';
 import {coachworks} from './coach.js';
@@ -53,6 +54,7 @@ export async function makeScene(host,onError){
  const r=new T.WebGLRenderer({alpha:true,antialias:true,preserveDrawingBuffer:false,powerPreference:'low-power'});
  r.setPixelRatio(Math.min(window.devicePixelRatio||1,2.1));r.toneMapping=T.ACESFilmicToneMapping;r.toneMappingExposure=.92;
  const scene=new T.Scene(),camera=new T.PerspectiveCamera(26,1,.1,65);
+ const cockpit=makeCockpit(scene);
  const loader=new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
  let model;
  try{model=(await loader.parseAsync(car.buffer.slice(car.byteOffset,car.byteOffset+car.byteLength),'')).scene}
@@ -146,7 +148,7 @@ export async function makeScene(host,onError){
  let presented=false,configured=false,painted=0;
  let frameWidth=0,frameHeight=0;
  function render(now=performance.now(),prime=false){
-  frame=0;if(dead||paused||(!prime&&(!visible||document.hidden)))return;
+  frame=0;if(dead||!configured||paused||(!prime&&(!visible||document.hidden)))return;
   const viewportWidth=host.clientWidth,viewportHeight=host.clientHeight;
   if(!viewportWidth||!viewportHeight)return;
   // Changing the canvas backing size clears WebGL immediately. Keep the
@@ -156,14 +158,15 @@ export async function makeScene(host,onError){
    r.setSize(viewportWidth,viewportHeight,false);
    frameWidth=viewportWidth;frameHeight=viewportHeight;
   }
-  const reduce=motion.matches||still;
+  const map=data.cabinMap===true;
+  const reduce=motion.matches||still||map;
   const elapsed=previous?(now-previous)/1000:0;previous=now;
   const dt=clamp(elapsed,.003,.055);
   const rolling=driving.step(data,Date.now(),elapsed,reduce);
   const time=now-flashAt;
   const flash=!reduce&&time>=0&&time<1030;
   const lamp=flash?(time<240||time>450&&time<720?1:0):0;
-  const sunX=angle;
+  const sunX=map?standard:angle;
   scene.environmentRotation.y=.105*Math.sin(sunX-.64);
   sun.position.set(-1.3+Math.sin(sunX)*1.12,7.36,-4.75+.35*Math.cos(sunX));
   const tour=!!data.tour&&!reduce;
@@ -236,7 +239,18 @@ export async function makeScene(host,onError){
   camera.position.set(Math.sin(angle)*10*Math.cos(pitchAtPlate),10*Math.sin(pitchAtPlate),-Math.cos(angle)*10*Math.cos(pitchAtPlate)).add(look);
   camera.lookAt(look);
   shieldSignals(surface,camera,look);
-  if(preview)preview.draw(fullQuality);
+  if(map){
+    const overhead=cockpit.prepare(coach.shape,data,viewportWidth,viewportHeight);
+    const saved=floor.visible;
+    floor.visible=false;
+    try{
+      if(preview)preview.draw(fullQuality,overhead);
+      else r.render(scene,overhead);
+    }finally{
+      floor.visible=saved;cockpit.hide();
+    }
+  }
+  else if(preview)preview.draw(fullQuality);
   else if(winter){
     const signature=[data.series,data.edition,data.spoiler,data.paint,data.seats].join('|');
     if(holiday?.key!==signature){
@@ -315,7 +329,7 @@ export async function makeScene(host,onError){
   idle.release();
  }
  canvas.onpointerdown=e=>{
-  if(e.button!==0)return;
+  if(data.cabinMap||e.button!==0)return;
   if(pan.has(e.pointerId)||e.isPrimary===true&&pan.size)releaseInput();
   idle.hold();
   if(returning){interrupt();idle.moved(data.shot)}
@@ -355,10 +369,12 @@ export async function makeScene(host,onError){
   drag=null;startPinch=null;request()
  };
  canvas.ondblclick=()=>{
+  if(data.cabinMap)return;
   view();
   window.webkit?.messageHandlers?.studio?.postMessage('reset-view');
  };
  canvas.onwheel=e=>{
+  if(data.cabinMap)return;
   portReplay=false;
   if(!e.deltaX&&!e.deltaY)return;
   interrupt();
@@ -416,9 +432,23 @@ export async function makeScene(host,onError){
  rear(){view(2.69,.294,false)},
  rim(){view(-1.35,.105);inspectRim=!!frontWheel},
  plate(){view(Math.PI-.146,.211);inspectPlate=!!plateOrigin},
- update(d){data=d;if(d.tour){idle.cancel();returning=null}canvas.style.touchAction='none';configured=true;charger.set(data);request()},
+ update(d){
+  // The cutaway is an independent, stable inspection view. Do not start a
+  // second charge animation or project a door above the controls here.
+  const cutaway = !!data.cabinMap || !!d.cabinMap;
+  if(d.cabinMap){
+   if(!data.cabinMap)releaseInput();
+   data={...d,markers:false,pressure:[],tour:false,winter:false,angle:'cabinMap',
+    plugged:false,charging:false,chargePort:false,frunk:false,trunk:false,
+    doorFL:false,doorFR:false,doorRL:false,doorRR:false,metres:0,until:0};
+  }else data=d;
+  if(d.tour||d.cabinMap){idle.cancel();returning=null}
+  canvas.style.touchAction=d.cabinMap?'pan-y':'none';
+  canvas.style.cursor=d.cabinMap?'default':'';
+  configured=true;charger.set(data,cutaway);request();
+ },
  prime(){if(!presented)redraw()},
  redraw,
- destroy(){dead=true;window.removeEventListener('blur',releaseInput);window.removeEventListener('pagehide',releaseInput);releaseInput();idle.cancel();preview?.dispose();clearTimeout(timer);cancelAnimationFrame(frame);observer.disconnect();resize.disconnect();document.removeEventListener('visibilitychange',resume);motion.removeEventListener('change',request);driving.kit.dispose();floor.dispose();env.dispose();canvas.removeEventListener('webglcontextlost',onError);scene.traverse(o=>{if(o.isMesh||o.isPoints){o.geometry.dispose();for(const material of [o.material].flat()){material.map?.dispose();material.dispose()}}});r.dispose();canvas.remove()}
+ destroy(){dead=true;window.removeEventListener('blur',releaseInput);window.removeEventListener('pagehide',releaseInput);releaseInput();idle.cancel();preview?.dispose();clearTimeout(timer);cancelAnimationFrame(frame);observer.disconnect();resize.disconnect();document.removeEventListener('visibilitychange',resume);motion.removeEventListener('change',request);cockpit.dispose();driving.kit.dispose();floor.dispose();env.dispose();canvas.removeEventListener('webglcontextlost',onError);scene.traverse(o=>{if(o.isMesh||o.isPoints){o.geometry.dispose();for(const material of [o.material].flat()){material.map?.dispose();material.dispose()}}});r.dispose();canvas.remove()}
  }
 }

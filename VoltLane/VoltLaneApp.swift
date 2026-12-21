@@ -440,10 +440,7 @@ struct WideCompact: View {
                         }
                     }
                     let showCabin = g.page == .climate && !g.welcome && !g.immersive && !g.reportMode
-                    Group {
-                        if showCabin { CabinMap() }
-                        else { StudioSurface() }
-                    }.frame(maxWidth: .infinity, maxHeight: .infinity).clipped()
+                    StudioSurface(cabinMap: showCabin).frame(maxWidth: .infinity, maxHeight: .infinity).clipped()
                     if !g.welcome && !low && !showCabin { CameraStrip(compact: true).padding(.horizontal, 8).padding(.bottom, 5) }
                 }
                 .padding(.bottom, g.welcome ? 0 : 69)

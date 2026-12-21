@@ -107,7 +107,7 @@ class MainActivity:FragmentActivity(){
     val a=accent(g)
     Box(M.fillMaxSize().background(Night).imePadding()){
         val sky=when(g.look.studio){"aurora"->Color(0xFF1E8278);"midnight"->Color(0xFF23314D);"graphite"->Color(0xFF353B47);"dusk"->Color(0xFF855363);else->Color(0xFF477582)}
-        val backdrop=if(g.isStage || g.page==Page.CLIMATE)sky else Color(0xFF14232D)
+        val backdrop=if(g.isStage)sky else Color(0xFF14232D)
         Canvas(M.fillMaxSize()){
             drawRect(Brush.radialGradient(listOf(backdrop.copy(.84f),backdrop.copy(.28f),Night),
                 center=Offset(size.width*.48f,size.height*.294f),radius=max(size.width*.83f,size.height*.35f)))
@@ -119,8 +119,8 @@ class MainActivity:FragmentActivity(){
             val drawStage=g.isStage && !g.reportSite
             val topPadding=if(g.cinema)0.dp else if(panel==Page.CAR)if(wide)80.dp else 107.dp else 74.dp
             val fraction=when(panel){Page.DOORS->.34f;Page.PLATE,Page.WHEEL->.42f;Page.STUDIO->.46f;Page.CLIMATE->.465f;Page.ENERGY->.43f;else->.505f}
-            val hero=if(!drawStage && panel!=Page.CLIMATE)0.dp else (maxHeight*fraction).coerceIn(192.dp,maxHeight.coerceAtLeast(192.dp))
-            val leftWidth=if(wide && !g.cinema && !g.welcome && (drawStage || panel==Page.CLIMATE))maxWidth*.515f else maxWidth
+            val hero=if(!drawStage)0.dp else (maxHeight*fraction).coerceIn(192.dp,maxHeight.coerceAtLeast(192.dp))
+            val leftWidth=if(wide && !g.cinema && !g.welcome && drawStage)maxWidth*.515f else maxWidth
             val split=wide && leftWidth<maxWidth
             val density=LocalDensity.current
             var lift by remember(panel,maxHeight,maxWidth,g.cinema){mutableFloatStateOf(0f)}
@@ -140,12 +140,11 @@ class MainActivity:FragmentActivity(){
             val h=if(g.cinema)maxHeight else if(g.welcome)if(wide)maxHeight else maxHeight*.48f else (heroEnd-start).coerceAtLeast(80.dp)
             val stageWidth=if(wide && g.welcome)maxWidth*.5f else leftWidth
             val fade=1f-(lift/maxLift.coerceAtLeast(1f)).coerceIn(0f,1f)
-            val stageMod=M.width(stageWidth).padding(top=start).height(h).graphicsLayer{alpha=if(drawStage || panel==Page.CLIMATE || g.welcome)fade else 0f}
+            val stageMod=M.width(stageWidth).padding(top=start).height(h).graphicsLayer{alpha=if(drawStage || g.welcome)fade else 0f}
             GarageStage(g,if(drawStage||g.welcome)stageMod else M.size(1.dp).alpha(0f))
-            if(panel==Page.CLIMATE && !g.welcome)Cabin(g,stageMod)
             if(g.welcome)Welcome(g,wide) else {
                 if(!g.cinema)Header(g,M.width(leftWidth).align(Alignment.TopStart),wide)
-                if(drawStage && panel !in listOf(Page.DOORS,Page.WHEEL,Page.PLATE)){
+                if(drawStage && panel !in listOf(Page.DOORS,Page.CLIMATE,Page.WHEEL,Page.PLATE)){
                     Box(M.width(leftWidth).padding(top=if(g.cinema)maxHeight-75.dp else (heroEnd-53.dp).coerceAtLeast(0.dp)).graphicsLayer{alpha=fade},contentAlignment=Alignment.Center){
                         StudioBar(g)
                     }

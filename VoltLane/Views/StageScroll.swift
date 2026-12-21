@@ -125,10 +125,7 @@ private struct StageLayer: View {
         let climate = g.page == .climate && !g.welcome && !g.reportMode
         let cameraSpace: CGFloat = access || climate ? 0 : 30
         ZStack(alignment: .bottom) {
-            Group {
-                if climate { CabinMap(covered: covered) }
-                else { StudioSurface(covered: covered, inDrawer: true) }
-            }
+            StudioSurface(covered: covered, inDrawer: true, cabinMap: climate)
                 .frame(maxWidth: .infinity)
                 .frame(height:max(80,height-cameraSpace))
                 .clipped().padding(.bottom, cameraSpace)

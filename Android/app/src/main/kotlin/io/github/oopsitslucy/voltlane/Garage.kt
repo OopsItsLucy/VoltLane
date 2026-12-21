@@ -81,7 +81,7 @@ class Garage(val app:Application):AndroidViewModel(app){
     val demo get()=route==Route.DEMO
     val welcome get()=route==Route.PREVIEW
     val title get()=look.nick.ifBlank{if(demo||welcome)look.model.family else car.name.ifBlank{car.model.ifBlank{look.model.family}}}
-    val isStage get()=page in setOf(Page.CAR,Page.DOORS,Page.ENERGY,Page.STUDIO,Page.PLATE,Page.WHEEL)
+    val isStage get()=page in setOf(Page.CAR,Page.DOORS,Page.ENERGY,Page.CLIMATE,Page.STUDIO,Page.PLATE,Page.WHEEL)
     val language get()=Lex.choice
     fun wheelForm()=if(look.wheel=="photo")look.photoWheel else wheels.find{it.id==look.displayedWheel}?.form.orEmpty()
     fun distance(km:Double?,digits:Int=0)=if(km==null)"–" else arc(if(look.miles)km/1.609344 else km,digits)+if(look.miles)" mi" else " km"

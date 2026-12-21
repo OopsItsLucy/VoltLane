@@ -1,10 +1,10 @@
 # VoltLane auf Android testen
 
-**2.0.1 Alpha 28** · [APK herunterladen](https://github.com/OopsItsLucy/VoltLane/releases/download/v2.0.1-alpha.28/VoltLane-2.0.1-Android-Alpha-28.apk) · [Prüfsumme](https://github.com/OopsItsLucy/VoltLane/releases/download/v2.0.1-alpha.28/VoltLane-2.0.1-Android-Alpha-28.apk.sha256)
+**2.0.2 Alpha 29** · [APK herunterladen](https://github.com/OopsItsLucy/VoltLane/releases/download/v2.0.2-alpha.29/VoltLane-2.0.2-Android-Alpha-29.apk) · [Prüfsumme](https://github.com/OopsItsLucy/VoltLane/releases/download/v2.0.2-alpha.29/VoltLane-2.0.2-Android-Alpha-29.apk.sha256)
 
 ## Die erste Runde ohne Auto
 
-1. Lade die Datei **VoltLane-2.0.1-Android-Alpha-28.apk** aus dem [Android-Testrelease](https://github.com/OopsItsLucy/VoltLane/releases/tag/v2.0.1-alpha.28) auf dein Smartphone. Du brauchst Android 8 oder neuer auf einem 64-Bit-Gerät mit ARM- oder x86-Prozessor und eine aktuelle Android System WebView.
+1. Lade die Datei **VoltLane-2.0.2-Android-Alpha-29.apk** aus dem [Android-Testrelease](https://github.com/OopsItsLucy/VoltLane/releases/tag/v2.0.2-alpha.29) auf dein Smartphone. Du brauchst Android 8 oder neuer auf einem 64-Bit-Gerät mit ARM- oder x86-Prozessor und eine aktuelle Android System WebView.
 2. Öffne die APK in den Downloads. Prüfe, dass Android „VoltLane“ anzeigt. Falls das Gerät nach einer Installationsfreigabe fragt, erteile sie nur der verwendeten Quelle und widerrufe sie danach wieder. Lass bestehende Geräteschutz- oder Firmenrichtlinien aktiv. Wenn eine Sperre erscheint, reicht uns zunächst der Wortlaut.
 3. Wähle **Demo starten**. Dafür brauchst du weder Tesla-Konto noch Bluetooth oder Internet. Die Aktionen in der Demo wirken nur auf das Modell.
 4. Drehe das Auto, tippe unter **Türen** eine Tür an und wechsle zu **Klima**. Schalte die Sitzheizung ein. Probiere unter **Laden** die Animation und unter **Planen** eine Abfahrt aus.

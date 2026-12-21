@@ -29,14 +29,16 @@ private const val ORIGIN="https://appassets.androidplatform.net"
 private val allowed=Regex("/studio/(Studio[.]html|android[.]js|Studio[.]js|Body-(CT|HL|J|SA|SP|X2|XF|Y)[.]js)")
 private fun blocked()=WebResourceResponse("text/plain","utf-8",403,"Denied",emptyMap(),ByteArrayInputStream(ByteArray(0)))
 
-private fun Garage.renderParams():JSONObject{
+internal fun Garage.renderParams(zoom:Boolean=false):JSONObject{
     val c=car
     val l=look
     val show=!welcome
+    val cabin=show && page==Page.CLIMATE && !cinema
     val fresh=if(c.gear in listOf("R","D","N") || (c.speed?:0.0)>0)c.motionFresh(now) else false
     val run=(c.demo || (c.active && c.status=="online" && now-c.chargeAt in -5000..95000)) && c.charging==true && !c.moving
     val winter=(l.winter=="on" || (l.winter=="auto" && c.santa)) && page !in listOf(Page.WHEEL,Page.PLATE,Page.DOORS)
     val d=mapJson(
+        "cabinMap" to cabin,"cabinZoom" to (cabin&&zoom),"rightHand" to l.right,"accent" to "#${l.accent}",
         "series" to l.series,"edition" to l.edition,"paint" to "#${l.paint}","rims" to "#${l.displayedRims}","calipers" to l.calipers.let{if(it.isEmpty())"" else "#$it"},"seats" to "#${l.seats}",
         "wheel" to wheelForm(),"studio" to (if(l.night && java.time.LocalTime.now().hour !in 7..18)"midnight" else l.studio),"satin" to l.satin,"trim" to l.trim,"tinted" to l.tinted,
         "spoiler" to l.lip,"plateArt" to l.plateData(l.hiddenPlate),"plate" to if(l.hiddenPlate)"VOLTLANE" else l.plate,
@@ -177,6 +179,7 @@ class StageBrowser(context:Context,val g:Garage,val state:(String)->Unit):WebVie
     }
     override fun performClick()=super.performClick()
     override fun onTouchEvent(event:MotionEvent):Boolean{
+        if(g.page==Page.CLIMATE && !g.cinema && !g.welcome)return false
         parent?.requestDisallowInterceptTouchEvent(event.actionMasked!=MotionEvent.ACTION_UP && event.actionMasked!=MotionEvent.ACTION_CANCEL)
         return super.onTouchEvent(event)
     }
@@ -191,7 +194,9 @@ class StageBrowser(context:Context,val g:Garage,val state:(String)->Unit):WebVie
     val retry=g.retry
     key(retry) {
         var phase by remember{mutableStateOf("loading")}
-        val param=g.renderParams().toString()
+        val map=g.page==Page.CLIMATE && !g.cinema && !g.welcome && !g.reportSite
+        var zoom by remember(map){mutableStateOf(false)}
+        val param=g.renderParams(zoom).toString()
         val on=g.foreground && g.isStage && !g.reportSite
         LaunchedEffect(phase,on){
             if(on && phase=="loading"){delay(22000);if(phase=="loading")phase="slow"}
@@ -201,6 +206,7 @@ class StageBrowser(context:Context,val g:Garage,val state:(String)->Unit):WebVie
                 AndroidView(factory={StageBrowser(it,g){s->phase=s}},modifier=Modifier.fillMaxSize(),
                     onRelease={it.finish()},update={it.params(param,on)})
             }
+            if(map && phase=="ok" && on)Cabin(g,zoom){zoom=!zoom}
             if(phase!="ok" && on){
                 Column(horizontalAlignment=Alignment.CenterHorizontally){
                     if(phase!="error"){

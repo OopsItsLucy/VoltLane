@@ -74,6 +74,8 @@ Voor vertrek om 07:30 kies je via **Graden kiezen** voor 20 °C of behoud je **Z
 
 ## Klimaat en stoelverwarming
 
+Van bovenaf zie je de auto uit je studio. De lijnen verbinden de knoppen met de stoelen, het stuur en de voorruit. Tik op de pijlen rechtsonder om in te zoomen of de hele auto te zien. De verwarmingszones tonen de beschikbare functies. Bij zes of zeven zitplaatsen kan de indeling afwijken.
+
 Het grote getal in **Klimaat** is de gewenste temperatuur. De meetwaarden staan erboven. Sleep de schuifregelaar of gebruik − en + en controleer de wijziging via **Temperaturen toepassen**. Met het kettingsymbool koppel je beide kanten als de auto dat ondersteunt. Stoel- en stuurverwarming hangen af van de uitvoering.
 
 ## Apple Opdrachten

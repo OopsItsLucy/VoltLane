@@ -49,7 +49,7 @@ function circulation(scene) {
   lamp.position.set(0,1.073,-.47);scene.add(lamp);
   let t=0,level=0;
   return (dt,data,reduce,approach)=>{
-    const air=data.effects!==false&&data.climate===true;
+    const air=!data.cabinMap&&data.effects!==false&&data.climate===true;
     level=approach(level,air?1:0);
     const active=level>0.001;
     if(active&&!reduce)t=(t+dt*.62)%1;
@@ -100,10 +100,10 @@ export function attachDetails(model,scene,surface,redraw) {
     running.emissiveIntensity=(lights?1.63:0.03)+lamp*3.1;
     surface.led.emissiveIntensity=(lights?1.25:.07)+lamp*8.9;
     surface.brake.emissiveIntensity=(lights?(night?.75:.35):.03)+lamp*1.25;
-    const clearCabin=data.effects!==false && data.climate===true;
+    const clearCabin=!data.cabinMap && data.effects!==false && data.climate===true;
     const inspect=data.angle==='climate' && data.effects!==false;
-    surface.roof.opacity=approach(surface.roof.opacity,inspect?.12:data.tinted?.858:clearCabin?.51:.762);
-    surface.glass.opacity=approach(surface.glass.opacity,inspect?.20:data.tinted?.684:clearCabin?.36:.445);
+    surface.roof.opacity=approach(surface.roof.opacity,data.cabinMap?(data.tinted?.997:.978):inspect?.12:data.tinted?.858:clearCabin?.51:.762);
+    surface.glass.opacity=approach(surface.glass.opacity,data.cabinMap?(data.tinted?.83:.644):inspect?.20:data.tinted?.684:clearCabin?.36:.445);
     const seen=clamp((Math.cos(angle)+.035)*1.25,0,1);
     for(const halo of glints) {
       halo.visible=lamp>0;

@@ -176,6 +176,38 @@ class DemoTests {
         Thread.sleep(280)
         ui{g->g.back();assertEquals(Panel.NONE,g.sheet)}
     }
+    @Test fun climateUsesTheCurrentBodyAndExitsWithoutCommands(){
+        assertEquals("true",js("""(function(){
+            const old=window.snowUpdate;
+            window.snowUpdate=d=>{window.testData=d;old(d)};
+            return true;
+        })()"""))
+        for(model in models){
+            ui{g->
+                g.style(g.look.choose(model,model.variants.last()).copy(paint="9B3541",seats="AF7B46",right=true,reduce=true))
+                g.go(Page.CLIMATE)
+                val normal=g.renderParams()
+                val zoom=g.renderParams(true)
+                assertFalse(normal.getBoolean("cabinZoom"))
+                assertTrue(zoom.getBoolean("cabinZoom"))
+                assertEquals(normal.getString("series"),zoom.getString("series"))
+            }
+            await("climate mesh "+model.id,30000){
+                js("""(()=>{const d=window.testData;if(!d?.cabinMap||d.paused||d.series!=='${model.id}'||
+                  d.paint!=='#9B3541'||d.seats!=='#AF7B46'||!d.rightHand)return false;
+                  const c=document.querySelector('canvas');if(c.clientHeight<60)return false;
+                  window.snowRedraw();return window.studioPortrait(d)!==null;})()""")=="true"
+            }
+        }
+        ui{g->
+            assertFalse(g.busy);assertNull(g.review);assertNull(g.verification)
+            assertFalse(g.hub.fleet);assertFalse(g.hub.radio.active)
+            g.go(Page.CAR)
+        }
+        await("return to studio"){js("window.testData?.cabinMap===false && !window.testData?.cabinZoom")=="true"}
+        assertFalse(Trace.report(app,false).contains("RENDER_FAIL"))
+    }
+
     @Test fun allBodiesAndWidgetPortrait(){
         assertEquals("true",js("""(function(){
             const old=window.snowUpdate;

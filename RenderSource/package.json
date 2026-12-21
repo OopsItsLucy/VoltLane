@@ -2,7 +2,7 @@
   "name": "voltlane-studio-renderer",
   "private": true,
   "type": "module",
-  "scripts": { "build": "node build.mjs", "test": "node charging.test.mjs && node driving.test.mjs && node orbit.test.mjs && node feedback.test.mjs && node framing.test.mjs && node startup.test.mjs && node plate.test.mjs && node wheels.test.mjs && node signal-fit.mjs && node coach.test.mjs" },
+  "scripts": { "build": "node build.mjs", "test": "node charging.test.mjs && node driving.test.mjs && node orbit.test.mjs && node feedback.test.mjs && node framing.test.mjs && node startup.test.mjs && node plate.test.mjs && node wheels.test.mjs && node signal-fit.mjs && node coach.test.mjs && node cockpit.test.mjs" },
   "dependencies": {
     "esbuild": "0.25.11",
     "three": "0.180.0"

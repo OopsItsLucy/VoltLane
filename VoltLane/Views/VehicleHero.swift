@@ -418,10 +418,7 @@ struct MainStage: View {
                     }.padding(.horizontal, inset)
                 }
                 let showCabin = g.page == .climate && !g.welcome && !g.immersive && !g.reportMode
-                Group {
-                    if showCabin { CabinMap() }
-                    else { StudioSurface() }
-                }.frame(maxWidth: .infinity, maxHeight: .infinity).clipped()
+                StudioSurface(cabinMap: showCabin).frame(maxWidth: .infinity, maxHeight: .infinity).clipped()
                 if g.welcome {
                     HStack(spacing: 7) {
                         Image(systemName: "hand.draw")

@@ -4,7 +4,7 @@ import {loadShell,readyShell} from './shell.js';
 import {makeScene} from './scene.js';
 const post=value=>window.webkit?.messageHandlers?.studio?.postMessage(value);
 const error=()=>post('error');
-let scene,configuration,lastShot=-1;
+let scene,configuration,lastShot=-1,lastMap=false;
 function apply(designChanged=false){
  const d=configuration;
  if(!scene||!d)return;
@@ -22,10 +22,11 @@ function apply(designChanged=false){
  }
  scene.update(d);
  scene.style(d);
- scene.points(!d.winter&&!!d.markers&&d.angle!=="tires"&&d.angle!=="plate"&&d.angle!=="rim");
- if(lastShot!==d.shot){
+ scene.points(!d.cabinMap&&!d.winter&&!!d.markers&&d.angle!=="tires"&&d.angle!=="plate"&&d.angle!=="rim");
+ if(lastShot!==d.shot||lastMap!==!!d.cabinMap){
+  lastMap=!!d.cabinMap;
   lastShot=d.shot;
-  switch(d.angle){
+  switch(d.cabinMap?'studio':d.angle){
    case 'tires':scene.view(Math.PI,1.48);break;
    case 'port':scene.port(d.replay);break;
    case 'rear':scene.rear();break;
@@ -39,7 +40,7 @@ function apply(designChanged=false){
    case 'right':scene.step(1);break;
    default:scene.view();
   }
-  if(d.returningHome)scene.easeHome();
+  if(!d.cabinMap&&d.returningHome)scene.easeHome();
  }
  // Render material edits immediately, even when iOS throttles animation
  // callbacks after a keyboard transition. Never wake a hidden stage.
@@ -49,7 +50,7 @@ function apply(designChanged=false){
 window.snowUpdate=data=>{
  const before=configuration;
  if(before&&Number.isSafeInteger(data.drawID)&&Number.isSafeInteger(before.drawID)&&data.drawID<=before.drawID)return;
- const edited=before&&['series','edition','paint','rims','calipers','wheel','seats','plate','plateArt','studio','trim','tinted','satin','spoiler'].some(k=>data[k]!==before[k]&&(k!=='plateArt'||JSON.stringify(data[k])!==JSON.stringify(before[k])));
+ const edited=before&&['cabinMap','cabinZoom','rightHand','series','edition','paint','rims','calipers','wheel','seats','plate','plateArt','studio','trim','tinted','satin','spoiler'].some(k=>data[k]!==before[k]&&(k!=='plateArt'||JSON.stringify(data[k])!==JSON.stringify(before[k])));
  configuration=data;
  apply(!!edited||!!before?.paused&&!data.paused);
 };

@@ -66,13 +66,13 @@ export async function startup(renderer,scene,camera,paint,floor,pulse){
    }
   },70);
  }
- function draw(done){
+ function draw(done,eye=camera){
   for(const [src,low] of cache){
    low.metalness=src.metalness;low.roughness=src.roughness;
    low.emissiveIntensity=src.emissiveIntensity;low.opacity=src.opacity;
   }
   for(const pair of swaps)pair.o.material=pair.low;
-  try{renderer.render(scene,camera)}
+  try{renderer.render(scene,eye)}
   finally{for(const pair of swaps)pair.o.material=pair.src}
   queue(done);
  }

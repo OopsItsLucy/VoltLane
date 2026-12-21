@@ -115,6 +115,8 @@ Weitere Informationen findest du in Teslas [Handbuch zur Zeitplanung](https://ww
 
 ## Klima und Sitzheizung
 
+In der Draufsicht siehst du das Fahrzeug aus deinem Studio. Die Linien verbinden die Tasten mit den passenden Sitzen, dem Lenkrad und der Frontscheibe. Mit den Pfeilen unten rechts wechselst du zwischen dem ganzen Auto und der Nahansicht. Die Heizbereiche zeigen die verfügbaren Funktionen. Bei sechs oder sieben Sitzen kann die Anordnung vom echten Innenraum abweichen.
+
 **Klima** öffnet die Innenraumansicht. Die große Temperatur in der Mitte ist der Sollwert. Die kleine Zeile darüber zeigt die gemessenen Temperaturen innen und außen.
 
 * Über den Schieberegler oder die Tasten − und + verstellst du die Temperatur. Prüfe die Änderung mit **Temperaturen übernehmen** und bestätige sie.

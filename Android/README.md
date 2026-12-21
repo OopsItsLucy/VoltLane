@@ -1,6 +1,6 @@
 # VoltLane for Android
 
-**2.0.1 alpha 28** · [Download the signed APK](https://github.com/OopsItsLucy/VoltLane/releases/download/v2.0.1-alpha.28/VoltLane-2.0.1-Android-Alpha-28.apk) · [SHA-256](https://github.com/OopsItsLucy/VoltLane/releases/download/v2.0.1-alpha.28/VoltLane-2.0.1-Android-Alpha-28.apk.sha256) · [Anleitung auf Deutsch](Testen.md)
+**2.0.2 alpha 29** · [Download the signed APK](https://github.com/OopsItsLucy/VoltLane/releases/download/v2.0.2-alpha.29/VoltLane-2.0.2-Android-Alpha-29.apk) · [SHA-256](https://github.com/OopsItsLucy/VoltLane/releases/download/v2.0.2-alpha.29/VoltLane-2.0.2-Android-Alpha-29.apk.sha256) · [Anleitung auf Deutsch](Testen.md)
 
 <p align="center">
   <img src="../Docs/Android/Home.jpg" width="23%" alt="Model 3 charging in the Android demo">
@@ -11,7 +11,7 @@
 
 ## Try it in two minutes
 
-1. Download **VoltLane-2.0.1-Android-Alpha-28.apk** from the [Android prerelease](https://github.com/OopsItsLucy/VoltLane/releases/tag/v2.0.1-alpha.28). The minimum is Android 8 (API 26) on a 64-bit ARM or x86 device. Use a current Android System WebView for the 3D scene.
+1. Download **VoltLane-2.0.2-Android-Alpha-29.apk** from the [Android prerelease](https://github.com/OopsItsLucy/VoltLane/releases/tag/v2.0.2-alpha.29). The minimum is Android 8 (API 26) on a 64-bit ARM or x86 device. Use a current Android System WebView for the 3D scene.
 2. Open the APK from Downloads and check that Android shows **VoltLane**. Follow your phone’s install prompts for this source only. If your device or administrator blocks sideloading, leave those protections in place.
 3. Choose **Start demo**. Rotate the model, open a door in **Doors**, try a seat heater, replay the charging animation and create a departure. No account, car, Internet or Bluetooth permissions are needed for the demo.
 4. In **More**, change the body, finish, wheels or plate in Studio. Pick a trip interval and swipe to compare periods. Try rotating the phone into landscape.

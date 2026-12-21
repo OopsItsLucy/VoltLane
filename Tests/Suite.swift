@@ -442,6 +442,21 @@ enum Check {
         check(fromDisk == exported, "actual file handoff")
     }
     static func visual() throws {
+        for (w,h) in [(320,220),(402,304),(390,187),(265,140),(280,165),(420,240),(357,319),(393,347),(760,697),(981,528)] {
+            let size=CGSize(width:w,height:h)
+            for configuration in 0..<8 {
+                let area=CabinProjection(size:size,enlarged:configuration&1 != 0,
+                                         truck:configuration&2 != 0,rightHand:configuration&4 != 0)
+                let buttons=(0...6).map(area.target)+[CGPoint(x:w-31,y:h-30)]
+                let valid=buttons.indices.allSatisfy { i in
+                    let a=buttons[i]
+                    return a.x >= 22 && a.y >= 22 && a.x <= size.width-22 && a.y <= size.height-22 &&
+                      buttons.dropFirst(i+1).allSatisfy { b in max(abs(a.x-b.x),abs(a.y-b.y)) >= 43.99 }
+                }
+                check(valid, "climate targets separated \(w)x\(h) \(configuration)")
+                check((area.anchor(5).x > size.width/2) == area.rightHand,"steering side")
+            }
+        }
         var settings = Look()
         settings.assign(.charge, slot: 0)
         check(settings.shortcuts == [.charge, .climate, .lock, .trunk], "swap shortcuts")

@@ -19,7 +19,7 @@ if command -v node >/dev/null; then
     # The Swift app and its bundled renderer build without npm. The model
     # geometry fixtures additionally need the pinned Three.js dependency.
     if (cd RenderSource && node -e "require.resolve('three')" >/dev/null 2>&1); then
-        for test in charging driving framing plate wheels coach; do node "RenderSource/$test.test.mjs"; done
+        for test in charging driving framing plate wheels coach cockpit; do node "RenderSource/$test.test.mjs"; done
     else
         echo 'Für die ergänzenden 3D-Geometrietests im Ordner RenderSource einmal npm ci und npm test ausführen.'
     fi

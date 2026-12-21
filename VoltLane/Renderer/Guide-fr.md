@@ -74,6 +74,8 @@ Pour partir à 07:30, règle **Choisir les degrés** sur 20 °C ou garde **Comme
 
 ## Climatisation et sièges
 
+La vue de dessus montre la voiture de ton studio. Les lignes relient les commandes aux sièges, au volant et au pare-brise. Utilise les flèches en bas à droite pour agrandir la vue ou voir toute la voiture. Les zones de chauffage correspondent aux commandes disponibles. La disposition peut varier pour les modèles à six ou sept places.
+
 Le grand chiffre dans **Clim** indique la consigne. Les températures mesurées figurent au-dessus. Fais glisser le curseur ou utilise − et +, puis vérifie avec **Appliquer les températures**. L’icône de chaîne synchronise les deux côtés si la voiture le permet. Les options des sièges et du volant dépendent de l’équipement.
 
 ## Raccourcis Apple

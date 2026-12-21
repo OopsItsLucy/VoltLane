@@ -2,14 +2,14 @@
   <img src="Docs/VoltLane.png" width="100%" alt="VoltLane 2.0 · Your 3D garage for iPhone and Mac">
 </p>
 
-<h1 align="center">VoltLane 2.0.1 Alpha</h1>
+<h1 align="center">VoltLane 2.0.2 Alpha</h1>
 <p align="center">
-  <b><a href="https://github.com/OopsItsLucy/VoltLane/releases/download/v2.0.1-alpha.28/VoltLane-2.0.1-macOS-Universal.dmg">↓ Download for Mac · Universal DMG</a></b> · <a href="Docs/Mac.md">Install &amp; verify</a> · <a href="https://github.com/OopsItsLucy/VoltLane/releases/tag/v2.0.1-alpha.28">Release notes</a> · <a href="#install-on-your-iphone">Build for iPhone</a>
+  <b><a href="https://github.com/OopsItsLucy/VoltLane/releases/download/v2.0.2-alpha.29/VoltLane-2.0.2-macOS-Universal.dmg">↓ Download for Mac · Universal DMG</a></b> · <a href="Docs/Mac.md">Install &amp; verify</a> · <a href="https://github.com/OopsItsLucy/VoltLane/releases/tag/v2.0.2-alpha.29">Release notes</a> · <a href="#install-on-your-iphone">Build for iPhone</a>
 </p>
-<p align="center">macOS 14+ · Apple silicon &amp; Intel · iOS 17+ · Build with Xcode for iPhone · Apple build 28</p>
+<p align="center">macOS 14+ · Apple silicon &amp; Intel · iOS 17+ · Build with Xcode for iPhone · Apple build 29</p>
 
 <p align="center">
-  <b><a href="https://github.com/OopsItsLucy/VoltLane/releases/download/v2.0.1-alpha.28/VoltLane-2.0.1-Android-Alpha-28.apk">↓ Download for Android · Signed APK</a></b> · <a href="Android/README.md">Install &amp; test</a> · <a href="Android/Testen.md">Deutsch</a> · <a href="https://github.com/OopsItsLucy/VoltLane/releases/tag/v2.0.1-alpha.28">Android alpha 28</a>
+  <b><a href="https://github.com/OopsItsLucy/VoltLane/releases/download/v2.0.2-alpha.29/VoltLane-2.0.2-Android-Alpha-29.apk">↓ Download for Android · Signed APK</a></b> · <a href="Android/README.md">Install &amp; test</a> · <a href="Android/Testen.md">Deutsch</a> · <a href="https://github.com/OopsItsLucy/VoltLane/releases/tag/v2.0.2-alpha.29">Android alpha 29</a>
 </p>
 <p align="center">Android 8+ · ARM64 &amp; x86-64 · Offline demo · Optional diagnostics export</p>
 
@@ -41,9 +41,17 @@
   <img width="23%" alt="Android diagnostics and export" src="Docs/Android/Diag.jpg">
 </p>
 
-**Mac** · Open the [DMG](https://github.com/OopsItsLucy/VoltLane/releases/download/v2.0.1-alpha.28/VoltLane-2.0.1-macOS-Universal.dmg) and drag VoltLane into Applications. The demo runs without Xcode. This alpha has an ad hoc signature and lacks Apple notarization. macOS may block the first launch. [Check the file and read the installation notes](Docs/Mac.md).
+**Mac** · Open the [DMG](https://github.com/OopsItsLucy/VoltLane/releases/download/v2.0.2-alpha.29/VoltLane-2.0.2-macOS-Universal.dmg) and drag VoltLane into Applications. The demo runs without Xcode. This alpha has an ad hoc signature and lacks Apple notarization. macOS may block the first launch. [Check the file and read the installation notes](Docs/Mac.md).
 
-**Deutsch** · [Mac-Version laden](https://github.com/OopsItsLucy/VoltLane/releases/download/v2.0.1-alpha.28/VoltLane-2.0.1-macOS-Universal.dmg), VoltLane in „Programme“ ziehen und „Demo starten“ wählen. Für die Demo brauchst du weder Xcode noch ein Tesla-Konto. Die Alpha ist lokal signiert und hat keine Apple-Notarisierung. macOS kann den Start blockieren. [Installation und Prüfsumme](Docs/Mac.md#deutsch) · [iPhone selbst mit Xcode einrichten](#install-on-your-iphone) · [Anleitung auf Deutsch](Anleitung.md)
+**Deutsch** · [Mac-Version laden](https://github.com/OopsItsLucy/VoltLane/releases/download/v2.0.2-alpha.29/VoltLane-2.0.2-macOS-Universal.dmg), VoltLane in „Programme“ ziehen und „Demo starten“ wählen. Für die Demo brauchst du weder Xcode noch ein Tesla-Konto. Die Alpha ist lokal signiert und hat keine Apple-Notarisierung. macOS kann den Start blockieren. [Installation und Prüfsumme](Docs/Mac.md#deutsch) · [iPhone selbst mit Xcode einrichten](#install-on-your-iphone) · [Anleitung auf Deutsch](Anleitung.md)
+
+## What changed in 2.0.2
+
+* **See your car in Climate.** Choose the model, trim, paint and upholstery in Studio, then open Climate. The car now uses the same 3D body and glass as the dashboard. The roof cutaway follows the selected body, including the paint, mirrors and trim.
+* **Zoom in to adjust a seat.** The arrows at the lower right switch between the full car and a close-up. The controls point to the heated seats, steering wheel and windshield. When the car reports right-hand drive, the steering control follows it.
+* **Try it in the demo.** Tap one seat, rotate the screen and switch back to the dashboard. Inspecting the car or changing the zoom sends no vehicle commands.
+
+The cutaway keeps the doors closed and leaves out the charging equipment. The five heating zones are a guide to the available controls. Six- and seven-seat cabins can differ from the illustration.
 
 ## What changed in 2.0.1
 
