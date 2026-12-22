@@ -7145,6 +7145,53 @@
         }
       }
     },
+    "Bisherige Einträge: {0}. macOS fragt für jeden noch einmal nach. Mit „Erlauben“ übernimmt VoltLane sie in einen gemeinsamen Eintrag auf diesem Mac. Die Originale bleiben erhalten.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bisherige Einträge: {0}. macOS fragt für jeden noch einmal nach. Mit „Erlauben“ übernimmt VoltLane sie in einen gemeinsamen Eintrag auf diesem Mac. Die Originale bleiben erhalten."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remaining items: {0}. macOS will ask once more for each item. Choose “Allow” to consolidate them into one entry on this Mac. The originals are kept."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Éléments restants : {0}. macOS vous demandera une dernière autorisation pour chacun. « Autoriser » les regroupe dans une seule entrée sur ce Mac. Les originaux sont conservés."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elementi rimasti: {0}. macOS chiederà conferma ancora una volta per ciascuno. Con “Consenti” VoltLane li riunisce in un’unica voce su questo Mac. Gli originali restano disponibili."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Resterende onderdelen: {0}. macOS vraagt voor elk onderdeel nog één keer toestemming. Kies ‘Sta toe’ om ze op deze Mac samen te voegen. De originelen blijven bewaard."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elementos pendientes: {0}. macOS pedirá permiso una última vez por cada elemento. Con «Permitir», VoltLane los reúne en una sola entrada en este Mac. Se conservan los originales."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Itens pendentes: {0}. O macOS pedirá autorização mais uma vez para cada um. Escolha «Permitir» para os reunir num único registo neste Mac. Os originais são mantidos."
+          }
+        }
+      }
+    },
     "Bitte Plan neu öffnen.": {
       "extractionState": "manual",
       "localizations": {
@@ -19267,6 +19314,53 @@
           "stringUnit": {
             "state": "translated",
             "value": "Uma vez · "
+          }
+        }
+      }
+    },
+    "Einmal übernehmen": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Einmal übernehmen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Transfer once"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Transférer"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trasferisci"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Overzetten"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Transferir"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Transferir"
           }
         }
       }
@@ -39434,6 +39528,53 @@
         }
       }
     },
+    "Mittelkonsole": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mittelkonsole"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Center console"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Console centrale"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Console centrale"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Middenconsole"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Consola central"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Consola central"
+          }
+        }
+      }
+    },
     "Mitternacht": {
       "extractionState": "manual",
       "localizations": {
@@ -47279,6 +47420,53 @@
           "stringUnit": {
             "state": "translated",
             "value": "Chave importada. Compara a impressão digital nos dois dispositivos."
+          }
+        }
+      }
+    },
+    "Schlüsselbund nicht verfügbar": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schlüsselbund nicht verfügbar"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keychain unavailable"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trousseau indisponible"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Portachiavi non disponibile"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sleutelhanger niet beschikbaar"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Llavero no disponible"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Porta-chaves indisponível"
           }
         }
       }
@@ -55931,6 +56119,53 @@
         }
       }
     },
+    "VoltLane konnte deine Zugänge nicht sicher lesen. Entsperre bei Bedarf deinen Anmeldeschlüsselbund und versuche es erneut.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VoltLane konnte deine Zugänge nicht sicher lesen. Entsperre bei Bedarf deinen Anmeldeschlüsselbund und versuche es erneut."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VoltLane couldn’t securely read your saved accounts. Unlock your login keychain if needed and try again."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VoltLane n’a pas pu lire vos accès en toute sécurité. Déverrouillez votre trousseau de session si nécessaire et réessayez."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VoltLane non ha potuto leggere i tuoi accessi in modo sicuro. Se necessario, sblocca il portachiavi di login e riprova."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VoltLane kon je accounts niet veilig lezen. Ontgrendel indien nodig je inlogsleutelhanger en probeer het opnieuw."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VoltLane no ha podido leer tus accesos de forma segura. Desbloquea el llavero de inicio de sesión si hace falta y vuelve a intentarlo."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Não foi possível ler os acessos em segurança. Desbloqueie o porta-chaves de início de sessão se necessário e tente novamente."
+          }
+        }
+      }
+    },
     "VoltLane prüft das Angebot über Tesla live. Erst nach Warnung und Gerätebestätigung wird die Installation angefordert. Es können Tesla-Gebühren anfallen.": {
       "extractionState": "manual",
       "localizations": {
@@ -58371,6 +58606,53 @@
           "stringUnit": {
             "state": "translated",
             "value": "Reduzir movimento"
+          }
+        }
+      }
+    },
+    "Wenn du dieser Version vertraust, wähle für „VoltLane · Zugänge“ im nächsten macOS-Fenster „Immer erlauben“. Das gilt nur für diesen Eintrag.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wenn du dieser Version vertraust, wähle für „VoltLane · Zugänge“ im nächsten macOS-Fenster „Immer erlauben“. Das gilt nur für diesen Eintrag."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "If you trust this version, choose “Always Allow” for “VoltLane · Zugänge” in the next macOS dialog. This only applies to this item."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Si vous faites confiance à cette version, choisissez « Toujours autoriser » pour « VoltLane · Zugänge » dans la prochaine fenêtre macOS. Cela ne concerne que cette entrée."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se ti fidi di questa versione, scegli “Consenti sempre” per “VoltLane · Zugänge” nella prossima finestra di macOS. Vale solo per questa voce."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Als je deze versie vertrouwt, kies je ‘Sta altijd toe’ voor ‘VoltLane · Zugänge’ in het volgende macOS-venster. Dit geldt alleen voor dit onderdeel."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Si confías en esta versión, elige «Permitir siempre» para «VoltLane · Zugänge» en el siguiente diálogo de macOS. Solo se aplica a esa entrada."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se confiar nesta versão, selecione «Permitir sempre» para «VoltLane · Zugänge» na próxima janela do macOS. Só se aplica a este item."
           }
         }
       }
@@ -61426,6 +61708,147 @@
           "stringUnit": {
             "state": "translated",
             "value": "Reconfigurar acesso"
+          }
+        }
+      }
+    },
+    "Zugriff prüfen": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zugriff prüfen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Check access"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vérifier l’accès"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verifica accesso"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toegang controleren"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comprobar acceso"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verificar acesso"
+          }
+        }
+      }
+    },
+    "Zugänge einmalig übernehmen": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zugänge einmalig übernehmen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Transfer your saved accounts once"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Transférer vos accès une seule fois"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trasferisci gli accessi una volta sola"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je accounts eenmalig overzetten"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Transfiere tus accesos una sola vez"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Transfira os seus acessos uma vez"
+          }
+        }
+      }
+    },
+    "Zugänge gesperrt": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zugänge gesperrt"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saved accounts locked"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Accès verrouillés"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Accessi bloccati"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Accounts vergrendeld"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Accesos bloqueados"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Acessos bloqueados"
           }
         }
       }
@@ -64857,6 +65280,53 @@
           "stringUnit": {
             "state": "translated",
             "value": "Proteção contra sobreaquecimento"
+          }
+        }
+      }
+    },
+    "Übernahme pausiert": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Übernahme pausiert"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Transfer paused"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Transfert en pause"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trasferimento in pausa"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Overdracht gepauzeerd"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Transferencia en pausa"
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Transferência em pausa"
           }
         }
       }

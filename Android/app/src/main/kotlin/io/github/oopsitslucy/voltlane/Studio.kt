@@ -85,6 +85,17 @@ import kotlinx.coroutines.withContext
     H(6)
     if(car.variants.size>1)Picker(g,car.variants.map{it to if(it=="base")t("Serie","Standard")else it.replaceFirstChar{v->v.uppercase()}},l.edition){change(car,it)}
     H(5)
+    if(l.series=="classic3" || l.series=="originalY"){
+        H(7)
+        Ink(t("Mittelkonsole","Center console"),13,Dim)
+        val classic=l.series=="classic3"
+        Picker(g,listOf("auto" to t("Auto","Auto"),"early" to if(classic)"2017–2020" else "2020",
+            "late" to if(classic)"2021–2023" else "2021–2025"),
+            when(l.earlyConsole){true->"early";false->"late";null->"auto"}){selected->
+            g.style(l.copy(earlyConsole=when(selected){"early"->true;"late"->false;else->null}))
+        }
+        H(5)
+    }
     Field(l.nick,t("Fahrzeugname","Vehicle name"),limit=28){g.style(l.copy(nick=it))}
     GarageColor(g,t("Lack","Paint"),l.paint){g.style(l.copy(paint=it,follow=false))}
     Toggle(g,t("Satiniert","Satin"),l.satin){g.style(l.copy(satin=it))}

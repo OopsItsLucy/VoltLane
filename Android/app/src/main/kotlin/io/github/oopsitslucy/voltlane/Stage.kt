@@ -38,7 +38,7 @@ internal fun Garage.renderParams(zoom:Boolean=false):JSONObject{
     val run=(c.demo || (c.active && c.status=="online" && now-c.chargeAt in -5000..95000)) && c.charging==true && !c.moving
     val winter=(l.winter=="on" || (l.winter=="auto" && c.santa)) && page !in listOf(Page.WHEEL,Page.PLATE,Page.DOORS)
     val d=mapJson(
-        "cabinMap" to cabin,"cabinZoom" to (cabin&&zoom),"rightHand" to l.right,"accent" to "#${l.accent}",
+        "earlyConsole" to VehicleCodec.earlyConsole(l,hub.vin),"cabinMap" to cabin,"cabinZoom" to (cabin&&zoom),"rightHand" to l.right,"accent" to "#${l.accent}",
         "series" to l.series,"edition" to l.edition,"paint" to "#${l.paint}","rims" to "#${l.displayedRims}","calipers" to l.calipers.let{if(it.isEmpty())"" else "#$it"},"seats" to "#${l.seats}",
         "wheel" to wheelForm(),"studio" to (if(l.night && java.time.LocalTime.now().hour !in 7..18)"midnight" else l.studio),"satin" to l.satin,"trim" to l.trim,"tinted" to l.tinted,
         "spoiler" to l.lip,"plateArt" to l.plateData(l.hiddenPlate),"plate" to if(l.hiddenPlate)"VOLTLANE" else l.plate,

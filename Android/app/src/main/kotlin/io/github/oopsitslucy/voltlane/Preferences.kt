@@ -55,7 +55,7 @@ class PreferenceWire(val rims:List<Rim>){
             "customInk" to l.ink.takeIf{it in DesignCodec.plateInks},"background" to l.fill.takeIf{it in DesignCodec.platePaints},
             "image" to l.pixels.takeIf{l.plateMode=="picture"},"shadow" to if(l.shadow)l.shade else 0)
         val shell=mapJson("selection" to mapJson("series" to l.series,"edition" to l.edition),
-            "lip" to l.spoiler,"blackTrim" to l.trim,"winter" to when(l.winter){"on"->"preview";"off"->"off";else->"vehicle"})
+            "lip" to l.spoiler,"blackTrim" to l.trim,"earlyConsole" to l.earlyConsole,"winter" to when(l.winter){"on"->"preview";"off"->"off";else->"vehicle"})
         val values=linkedMapOf<String,Any>("language" to l.language.ifEmpty{"system"},"glass" to l.glass,"wheelModel" to DesignCodec.wheel(l,rims),
             "plateStyle" to plate,"bodyStyle" to shell,"accent" to l.accent.takeIf{it in studioAccents}.orEmpty().ifBlank{studioAccents.first()},
             "paint" to l.paint,"wheels" to l.rims,"calipers" to l.calipers,"seats" to l.seats,"studio" to l.studio,
@@ -159,6 +159,7 @@ class PreferenceWire(val rims:List<Rim>){
                 preferred=getString("camera").also{require(it in defaultShots)},quick=quick,order=order,
                 rate=getDouble("rate").also{require(it in 0.0..2.0)},goal=getInt("goal").also{require(it in 1000..120000)},nick=name,plate=plate,
                 plateMode=theme,ink=ink,fill=fill,plateTag=t,pixels=pixels,compact=compact,shade=shadow,shadow=shadow>0,
+                earlyConsole=body.opt("earlyConsole") as? Boolean,
                 winter=when(body.str("winter")){"preview"->"on";"off"->"off";else->"auto"})
             val shelf=JSONObject()
             slots.forEach{k->

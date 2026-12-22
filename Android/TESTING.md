@@ -2,16 +2,16 @@
 
 ## Local release checks
 
-The Android 2.0.3 alpha 31 verification used synthetic fixtures and disposable Android 17 (API 37) ARM64 virtual devices. No account login, external message, physical key enrolment, vehicle command, firmware installation or charge session was needed.
+The Android 2.0.4 alpha 33 verification used synthetic fixtures and disposable Android 17 (API 37) ARM64 virtual devices. No account login, external message, physical key enrolment, vehicle command, firmware installation or charge session was needed.
 
 | Check | Result |
 | --- | --- |
-| Kotlin JVM tests | 39 passed. Cases cover climate control positions in both zoom levels, simulated charge windows, manual overrides, overnight charging, trim defaults, stale and mixed-source telemetry, Bluetooth framing, vehicle selection, schedule edits, software confirmation, time ranges, design interchange and encrypted preference sessions. |
+| Kotlin JVM tests | 40 passed. Cases cover center console selection across model years, manual overrides and fallback,  climate control positions in both zoom levels, simulated charge windows, manual overrides, overnight charging, trim defaults, stale and mixed-source telemetry, Bluetooth framing, vehicle selection, schedule edits, software confirmation, time ranges, design interchange and encrypted preference sessions. |
 | Instrumented debug tests | 15 passed on Android 17. Covers rapid temperature edits, two seat levels, pending state, cancellation, stored and missing readings, manual playback isolation, all 12 climate profiles with custom paint, upholstery and right-hand drive, a real-time demo charge crossing a minute boundary, launcher shortcuts, a Keystore round trip, OAuth callback validation, native bridge construction without transport, private diagnostic export, local TLS, demo navigation, languages, body variants, widget portraits, paint changes and clearing portraits on a profile switch. |
 | Shared vehicle bridge | 12 Go tests passed with Android key metadata and the simulated vehicle. |
-| Shared renderer and report | 436,126 connector samples across 12 body profiles, including a return to the first model. Closed, open, plugged and full views inspected on all 12 bodies. The lamp, mirror, cabin, movement, camera, wheel and report tests passed. |
+| Shared renderer and report | 436,126 connector samples across 12 body profiles, including a return to the first model. Seat geometry and touch anchors checked for 22 configurations. Under uniform light the two Model 3 rear reflectors now match. The lamp, mirror, cabin, movement, camera, wheel and report tests passed. |
 | Release checks | Release lint had no errors. Both ABI variants were checked for 16 KiB ELF segment alignment and the APK passed zip alignment. The signature verified under APK schemes v2 and v3. |
-| Signed APK | In-place upgrades from build 30 on Android 17 with 4 KiB and 16 KiB memory pages. In the demo, the 4 KiB test tapped the left seat, zoomed and rotated the screen. The 16 KiB test used the right seat. Both highlighted only the selected seat. |
+| Signed APK | In-place upgrades from build 31 on Android 17 with 4 KiB and 16 KiB memory pages. In the demo, the 4 KiB test tapped the left seat, zoomed and rotated the screen. The 16 KiB test used the right seat. Both highlighted only the selected seat. |
 
 The virtual devices used host graphics acceleration. The 4 KiB image ran AOSP at 1440 × 3120 and the 16 KiB image ran Google APIs at 1080 × 2340. The debug test suite used a separate 4 KiB AOSP emulator. These devices do not emulate Samsung firmware.
 
@@ -39,9 +39,9 @@ adb -s "$VOLTLANE_AVD" shell am instrument -w io.github.oopsitslucy.voltlane.tes
 For the downloaded signed release, use Android Build Tools from your SDK.
 
 ~~~sh
-apksigner verify --verbose --print-certs VoltLane-2.0.3-Android-Alpha-31.apk
-zipalign -c -P 16 4 VoltLane-2.0.3-Android-Alpha-31.apk
-shasum -a 256 -c VoltLane-2.0.3-Android-Alpha-31.apk.sha256
+apksigner verify --verbose --print-certs VoltLane-2.0.4-Android-Alpha-33.apk
+zipalign -c -P 16 4 VoltLane-2.0.4-Android-Alpha-33.apk
+shasum -a 256 -c VoltLane-2.0.4-Android-Alpha-33.apk.sha256
 ~~~
 
 Compare the signing certificate with the [published fingerprint](README.md). The file hash and signing certificate are distinct.

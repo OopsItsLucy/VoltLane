@@ -40,12 +40,16 @@ struct CommandIdentity {
     }
     private func install(in slot: String) throws {
         // Never replace an existing key, including an inaccessible keychain item.
+        #if os(macOS)
+        let result = Vault.mac.put(try JSONEncoder().encode(raw), account: slot, insertOnly: true)
+        #else
         let fields: [String: Any] = [
             kSecValueData as String: try JSONEncoder().encode(raw),
             kSecAttrAccessible as String: kSecAttrAccessibleWhenUnlockedThisDeviceOnly,
         ]
         let q = Vault.query(slot).merging(fields) { _, new in new }
         let result = SecItemAdd(q as CFDictionary, nil)
+        #endif
         if result == errSecDuplicateItem, let existing = Vault.load(Data.self, account: slot),
             (try? Self(raw: existing))?.fingerprint == fingerprint { return }
         guard result == errSecSuccess else {

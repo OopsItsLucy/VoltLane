@@ -19,6 +19,18 @@ enum Check {
     }
     static func main() async {
         do {
+            #if os(macOS)
+            macVault()
+            #endif
+            let yearFixture = "0003" + String(repeating: "0", count: 5)
+            check(BodyFit.modelYear(yearFixture + "K0000000") == 2019, "Legacy console year")
+            check(BodyFit.modelYear(yearFixture + "M0000000") == 2021, "Refresh console year")
+            check(BodyFit.modelYear("invalid") == nil, "Ignore invalid console year")
+            let previousChoice = try JSONDecoder().decode(CoachworkChoice.self, from: Data("{}".utf8))
+            check(previousChoice.earlyConsole == nil, "Previous preferences keep automatic console")
+            let explicitChoice = CoachworkChoice(earlyConsole: false)
+            let restoredChoice = try JSONDecoder().decode(CoachworkChoice.self, from: JSONEncoder().encode(explicitChoice))
+            check(restoredChoice == explicitChoice, "Manual console preference round-trip")
             try formatting()
             try profiles()
             try actions()

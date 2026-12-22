@@ -8,7 +8,7 @@ cmp RenderSource/Report.js VoltLane/Renderer/Report.js
 python3 Tests/Localization.py
 args=(-D LOCAL_VERIFICATION -swift-version 5 -parse-as-library -module-cache-path "$cache/swift" -module-name VoltLaneTests)
 if [[ "$(uname -m)" == "arm64" ]]; then args+=(-target arm64-apple-macos14.0); fi
-swiftc -import-objc-header Support/Command/SnowBridge.h -L Support/Command/macosx -lSnowCommands -framework Security -framework CoreFoundation -framework SystemConfiguration "${args[@]}" $(find VoltLane -name '*.swift'|sort) Tests/Suite.swift Tests/Wheels.swift Tests/Panels.swift Tests/Pairing.swift Tests/LiveSession.swift Tests/Direct.swift Tests/Plans.swift Tests/International.swift -o "$cache/VoltLaneTests"
+swiftc -import-objc-header Support/Command/SnowBridge.h -L Support/Command/macosx -lSnowCommands -framework Security -framework CoreFoundation -framework SystemConfiguration "${args[@]}" $(find VoltLane -name '*.swift'|sort) Tests/Suite.swift Tests/MacVaultTests.swift Tests/Wheels.swift Tests/Panels.swift Tests/Pairing.swift Tests/LiveSession.swift Tests/Direct.swift Tests/Plans.swift Tests/International.swift -o "$cache/VoltLaneTests"
 "$cache/VoltLaneTests"
 if command -v node >/dev/null; then
     node Tests/Report.mjs

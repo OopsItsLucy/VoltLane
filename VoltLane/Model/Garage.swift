@@ -283,8 +283,24 @@ struct Notice: Identifiable {
             return
         }
         #endif
+        #if !os(macOS)
         restoreLocalAccounts()
+        #endif
     }
+    #if os(macOS)
+    // Mount SessionView (including foreground refresh and pairing) only
+    // after the keychain is ready. A locked Mac is not a sign-out.
+    @Published private(set) var accessState: MacVault.State?
+    @Published private(set) var openingAccounts = false
+    func openAccounts(allowing request: MacVault.State? = nil) async {
+        guard !openingAccounts, accessState != .ready, request == nil || request == accessState else { return }
+        openingAccounts = true
+        defer { openingAccounts = false }
+        let result = await Task.detached(priority: .userInitiated) { Vault.mac.open(allowing: request) }.value
+        if result == .ready { restoreLocalAccounts() }
+        accessState = result
+    }
+    #endif
     private func restoreLocalAccounts() {
         deferredRestore = false
         for p in [Provider.tesla] {

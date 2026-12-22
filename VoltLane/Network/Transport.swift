@@ -24,6 +24,9 @@ struct SessionToken: Codable, Equatable {
 
 enum Vault {
     static let service = "org.example.voltlane.personal"
+    #if os(macOS)
+    static let mac = MacVault(store: MacKeychainItems(service: service), defaults: .standard)
+    #endif
     static func query(_ account: String) -> [String: Any] {
         [
             kSecClass as String: kSecClassGenericPassword, kSecAttrService as String: service,
@@ -31,6 +34,9 @@ enum Vault {
         ]
     }
     static func load<T: Decodable>(_ type: T.Type, account: String) -> T? {
+        #if os(macOS)
+        guard let d = mac.read(account) else { return nil }
+        #else
         var q = query(account)
         q[kSecMatchLimit as String] = kSecMatchLimitOne
         q[kSecReturnData as String] = true
@@ -38,9 +44,13 @@ enum Vault {
         guard SecItemCopyMatching(q as CFDictionary, &item) == errSecSuccess, let d = item as? Data else {
             return nil
         }
+        #endif
         return try? JSONDecoder().decode(type, from: d)
     }
     static func put<T: Encodable>(_ content: T, account: String) throws {
+        #if os(macOS)
+        let status = mac.put(try JSONEncoder().encode(content), account: account)
+        #else
         let q = query(account)
         let fields: [String: Any] = [
             kSecValueData as String: try JSONEncoder().encode(content),
@@ -50,13 +60,18 @@ enum Vault {
         if status == errSecItemNotFound {
             status = SecItemAdd(q.merging(fields) { _, new in new } as CFDictionary, nil)
         }
+        #endif
         guard status == errSecSuccess else {
             throw SnowError(L("Speichern im Schlüsselbund nicht möglich. Die Sitzung gilt nur bis zum Schließen."))
         }
     }
     @discardableResult static func delete(_ account: String) -> Bool {
+        #if os(macOS)
+        return mac.remove(account)
+        #else
         let code = SecItemDelete(query(account) as CFDictionary)
         return code == errSecSuccess || code == errSecItemNotFound
+        #endif
     }
 }
 

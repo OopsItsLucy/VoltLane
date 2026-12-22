@@ -10,7 +10,9 @@ import Foundation
             try Vault.put(token, account: keyFor(p))
             defaults.set(true, forKey: keyFor(p))
         } catch {
+            #if !os(macOS)
             defaults.removeObject(forKey: keyFor(p))
+            #endif
             announce(message(error), "exclamationmark.triangle")
         }
     }

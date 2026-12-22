@@ -11,6 +11,18 @@ class VehicleTests{
     private val now=1800000000000L
     private fun car(src:Source=Source.CLOUD)=demoCar(now).copy(source=src,version="2026.40.4 xyz",update=Update("available","2026.44.2",100,0,1800,now))
     private fun read(obj:JSONObject,previous:Reading=Reading(),src:Source=Source.CLOUD)=VehicleCodec.read(obj,src,vin,previous,now)
+    @Test fun earlyAndLateConsole(){
+        val classic=Look()
+        val previous=vin.replaceRange(9,10,"K")
+        assertTrue(VehicleCodec.earlyConsole(classic,previous))
+        assertFalse(VehicleCodec.earlyConsole(classic,vin))
+        assertTrue(VehicleCodec.earlyConsole(classic.copy(earlyConsole=true),vin))
+        assertFalse(VehicleCodec.earlyConsole(classic.copy(earlyConsole=false),previous))
+        assertFalse(VehicleCodec.earlyConsole(classic.copy(series="highland",earlyConsole=true),previous))
+        val forced=classic.copy(earlyConsole=false)
+        assertFalse(VehicleCodec.earlyConsole(Look.read(forced.asJson()),previous))
+        assertNull(Look.read(JSONObject()).earlyConsole)
+    }
     @Test fun families(){
         assertEquals(17,vin.length);assertTrue(VehicleCodec.validVin(vin));assertFalse(VehicleCodec.validVin(vin+"x"))
         assertFalse(VehicleCodec.validVin(vin.replace('0','I')))

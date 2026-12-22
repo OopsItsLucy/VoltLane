@@ -1617,6 +1617,43 @@ extension VoltLaneTaps {
         if load.exists { XCTAssertTrue(load.waitForNonExistence(timeout:64)) }
         RunLoop.current.run(until: Date().addingTimeInterval(2.65))
         snap14(caption)
+        // The spinner also disappears on failure. Never accept a retry
+        // poster in place of a rendered car.
+        let failed = app.descendants(matching: .any).matching(NSPredicate(
+            format: "label IN %@", ["Ersatzansicht", "Fallback view", "3D erneut laden", "Reload 3D"]
+        )).firstMatch
+        XCTAssertFalse(failed.exists, "Missing 3D vehicle at " + caption)
+        XCTAssertFalse(load.exists, "Still loading at " + caption)
+    }
+
+    func testOriginalConsoleInClimate() {
+        showroomLaunch24()
+        press("Demo starten", match: "CONTAINS")
+        press("Studio anpassen", match: "CONTAINS")
+        let disclosure = app.buttons["body.open"].firstMatch
+        XCTAssertTrue(disclosure.waitForExistence(timeout: 12))
+        disclosure.tap()
+        let family = app.buttons["body.family.3"].firstMatch
+        XCTAssertTrue(family.waitForExistence(timeout: 8))
+        family.tap()
+        let series = app.buttons["body.series.classic3"].firstMatch
+        XCTAssertTrue(series.waitForExistence(timeout: 8))
+        series.tap()
+        for key in ["early", "auto", "late", "early"] {
+            let item = app.buttons["body.console." + key].firstMatch
+            XCTAssertTrue(item.waitForExistence(timeout: 6))
+            if !item.isHittable { bringToMiddle(item) }
+            item.tap()
+            XCTAssertTrue(item.isSelected)
+        }
+        settleStudio24("consoleEarly")
+        app.buttons["tab.climate"].firstMatch.tap()
+        let zoom = app.buttons["cabin.zoom"].firstMatch
+        XCTAssertTrue(zoom.waitForExistence(timeout: 18))
+        zoom.tap()
+        settleStudio24("consoleOverhead")
+        XCTAssertTrue(app.buttons["cabin.heat.leftSeat"].firstMatch.isHittable)
+        XCTAssertTrue(app.buttons["cabin.heat.rightSeat"].firstMatch.isHittable)
     }
 
     func testPull24() {

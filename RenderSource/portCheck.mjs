@@ -27,6 +27,17 @@ export async function checkPorts(model,surface) {
  // Reproduces a change from the original mesh to a shell with contact shading.
  finishContact(surface.brake);
  const control=uniforms(surface.brake);
+ // Only a raised lid can clip the red insert. No tint on the closed side.
+ const inserts=[];
+ original.traverse(o=>{if(o.isMesh&&o.name.includes('pantulans'))inserts.push(o)});
+ assert.ok(inserts.length>0);
+ for(const insert of inserts){
+   const shader={uniforms:{},vertexShader:'#include <project_vertex>',fragmentShader:'#include <clipping_planes_fragment>\n#include <opaque_fragment>'};
+   insert.material.onBeforeCompile(shader);
+   assert.ok(shader.fragmentShader.includes('vlLift>.5 && abs(vlLocal.z)'));
+   assert.ok(!shader.fragmentShader.includes('outgoingLight*='));
+   assert.equal(shader.uniforms.vlLift.value,0);
+ }
  let time=0,total=0,clearance=Infinity;
  function tick(reduced=false) {
    const state=unit.update(time+=1000/60,reduced);

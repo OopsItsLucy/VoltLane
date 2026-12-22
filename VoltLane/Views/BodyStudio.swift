@@ -59,6 +59,19 @@ struct BodyStudio: View {
                         }
                     }
                 }
+                if current.series == .classic3 || current.series == .originalY {
+                    Text(L("Mittelkonsole")).font(.sf(13, .medium)).foregroundStyle(Color.textSoft)
+                    HStack(spacing: 5) {
+                        let choice = g.studioShell.earlyConsole
+                        option(L("Auto"), choice == nil, "body.console.auto") { g.studioShell.earlyConsole = nil }
+                        option(current.series == .classic3 ? "2017–2020" : "2020", choice == true, "body.console.early") {
+                            g.studioShell.earlyConsole = true
+                        }
+                        option(current.series == .classic3 ? "2021–2023" : "2021–2025", choice == false, "body.console.late") {
+                            g.studioShell.earlyConsole = false
+                        }
+                    }
+                }
                 if current.series.canFitLip {
                     SwitchLine(L("Carbon-Spoilerlippe"),Binding(get:{g.shownLip},set:{ on in
                         g.studioShell.lip = on

@@ -1,14 +1,16 @@
 # VoltLane auf Android testen
 
-**2.0.3 Alpha 31** · [APK herunterladen](https://github.com/OopsItsLucy/VoltLane/releases/download/v2.0.3-alpha.31/VoltLane-2.0.3-Android-Alpha-31.apk) · [Prüfsumme](https://github.com/OopsItsLucy/VoltLane/releases/download/v2.0.3-alpha.31/VoltLane-2.0.3-Android-Alpha-31.apk.sha256)
+**2.0.4 Alpha 33** · [APK herunterladen](https://github.com/OopsItsLucy/VoltLane/releases/download/v2.0.4-alpha.33/VoltLane-2.0.4-Android-Alpha-33.apk) · [Prüfsumme](https://github.com/OopsItsLucy/VoltLane/releases/download/v2.0.4-alpha.33/VoltLane-2.0.4-Android-Alpha-33.apk.sha256)
 
-**In 2.0.3** bleiben die Namen der Schnellzugriffe gleich. Die zweite Zeile zeigt den aktuellen Zustand. Eine kleine Uhr markiert den letzten bekannten Stand von Tesla. „Unbekannt“ erscheint nur, wenn für diese Taste kein verlässlicher Wert vorliegt. Ein gespeicherter Wert allein gibt keinen Befehl frei.
+**In 2.0.4** zeigt die Klimaansicht die Sitzflächen aus dem gewählten Fahrzeugmodell und die gewählte Innenfarbe. Die Rückbank ist durchgehend. Beim ursprünglichen Model 3 und Model Y kannst du in „Mein Studio“ die Mittelkonsole bei Bedarf selbst wählen. Die geschlossene Ladeklappe dunkelt den linken Reflektor nicht mehr ab.
+
+**Seit 2.0.3** bleiben die Namen der Schnellzugriffe gleich. Die zweite Zeile zeigt den aktuellen Zustand. Eine kleine Uhr markiert den letzten bekannten Stand von Tesla. „Unbekannt“ erscheint nur, wenn für diese Taste kein verlässlicher Wert vorliegt. Ein gespeicherter Wert allein gibt keinen Befehl frei.
 
 Temperatur und Sitzheizung reagieren sofort auf deine Eingabe. Nach einer kurzen Pause sendet VoltLane je Regler den zuletzt gewählten Wert. „Ausstehend“ zeigt, dass dieser Wunsch noch nicht bestätigt ist. Die Ladeanimation kannst du nur in der Demo wiederholen. Die Kamera am Ladeanschluss bleibt auch mit deinem Fahrzeug verfügbar.
 
 ## Die erste Runde ohne Auto
 
-1. Lade die Datei **VoltLane-2.0.3-Android-Alpha-31.apk** aus dem [Android-Testrelease](https://github.com/OopsItsLucy/VoltLane/releases/tag/v2.0.3-alpha.31) auf dein Smartphone. Du brauchst Android 8 oder neuer auf einem 64-Bit-Gerät mit ARM- oder x86-Prozessor und eine aktuelle Android System WebView.
+1. Lade die Datei **VoltLane-2.0.4-Android-Alpha-33.apk** aus dem [Android-Testrelease](https://github.com/OopsItsLucy/VoltLane/releases/tag/v2.0.4-alpha.33) auf dein Smartphone. Du brauchst Android 8 oder neuer auf einem 64-Bit-Gerät mit ARM- oder x86-Prozessor und eine aktuelle Android System WebView.
 2. Öffne die APK in den Downloads. Prüfe, dass Android „VoltLane“ anzeigt. Falls das Gerät nach einer Installationsfreigabe fragt, erteile sie nur der verwendeten Quelle und widerrufe sie danach wieder. Lass bestehende Geräteschutz- oder Firmenrichtlinien aktiv. Wenn eine Sperre erscheint, reicht uns zunächst der Wortlaut.
 3. Wähle **Demo starten**. Dafür brauchst du weder Tesla-Konto noch Bluetooth oder Internet. Die Aktionen in der Demo wirken nur auf das Modell.
 4. Drehe das Auto, tippe unter **Türen** eine Tür an und wechsle zu **Klima**. Schalte die Sitzheizung ein. Probiere unter **Laden** die Animation und unter **Planen** eine Abfahrt aus.

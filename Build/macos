@@ -26,5 +26,5 @@ if [[ -e Support/VoltLane.icns ]]; then
 fi
 if [[ -e Support/PrivacyInfo.xcprivacy ]]; then cp Support/PrivacyInfo.xcprivacy "$res/";fi
 plutil -lint "$dest/Contents/Info.plist"
-/usr/bin/codesign --force --sign - --timestamp=none "$dest"
+/usr/bin/codesign --force --sign "${VOLTLANE_MAC_SIGN_IDENTITY:--}" --timestamp=none "$dest"
 /usr/bin/codesign --verify --strict --verbose=2 "$dest"

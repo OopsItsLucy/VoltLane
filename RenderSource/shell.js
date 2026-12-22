@@ -1,3 +1,4 @@
+import {isolateSeats} from './seatSurfaces.js';
 import {splitGate} from './truckLights.js';
 import * as T from 'three';
 import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
@@ -95,7 +96,17 @@ export function loadParts(shape,surface,attach){
    const [owner,m]=key.split(':');
    let geometry=unpack(record);
    let finish=materials[m]||materials.k;
-   if(shape.nativeCabin&&m==='L')finish=surface.upholstery||surface.leather;
+   // Upholstery can share a batch with a steering wheel, instrument panel,
+   // centre console or metallic trim. Recolour the actual seat faces only.
+   const seats=owner==='shell'?isolateSeats(shape,key,geometry):null;
+   if(seats){
+     const fabric=surface.upholstery||surface.leather;
+     if(seats.attributes.contactShade && fabric!==surface.leather)finishContact(fabric);
+     const cushions=new T.Mesh(seats,fabric);
+     cushions.name='VoltLaneSeats-'+shape.asset;
+     attach(owner,cushions);
+   }
+   if(m==='L'&&owner==='shell'&&shape.nativeCabin)finish=materials.K;
    if(shape.X&&m==='c')finish=surface.chrome;
    if(shape.S&&m==='c'&&owner!=='trunk')finish=surface.chrome;
    if(shape.fresh&&shape.id==='standardY'&&owner==='shell'&&['t','w'].includes(m)){

@@ -417,6 +417,7 @@ struct StudioSurface: View {
             "studio": l.light.rawValue,
             "wheel": g.shownWheels.sceneValue,
             "series": g.shownBody.series.rawValue, "edition": g.shownBody.edition.rawValue,
+            "earlyConsole": g.earlyConsole,
             "satin": l.satin, "trim": g.shownTrim, "spoiler": g.shownLip, "tinted": l.tinted,
             "reduce": l.reduce || motion,
             "paused": !g.foreground || covered || g.studioWorkbench, "inDrawer": inDrawer && !cabinMap,

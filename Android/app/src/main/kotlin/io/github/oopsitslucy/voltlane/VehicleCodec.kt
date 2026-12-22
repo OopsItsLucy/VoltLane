@@ -14,9 +14,16 @@ object VehicleCodec {
     fun keyCapable(v:String)=validVin(v) && (v[3] !in "SX" || v[9] in "MNPRSTVWXY")
     /** Prefer explicit equipment over model-year boundaries for overlapping production.
      * User-provided car names are never evidence for a particular model. */
+    fun modelYear(v:String):Int?=if(validVin(v)) "ABCDEFGHJKLMNPRSTVWXY".indexOf(v[9]).takeIf{it>=0}?.plus(2010) else null
+    fun earlyConsole(l:Look,vin:String):Boolean {
+        if(l.series!="classic3" && l.series!="originalY")return false
+        l.earlyConsole?.let{return it}
+        if(inferred(vin)?.first==l.series)modelYear(vin)?.let{return it<2021}
+        return l.series=="classic3"
+    }
     fun inferred(v:String,c:JSONObject=JSONObject()):Pair<String,String>? {
         if(!validVin(v))return null
-        val year="ABCDEFGHJKLMNPRSTVWXY".indexOf(v[9]).takeIf{it>=0}?.plus(2010)
+        val year=modelYear(v)
         val motor=v[7]
         fun code(k:String)=c.str(k).takeIf{it.length<90}.orEmpty().lowercase(Locale.ROOT).filter{it in 'a'..'z'||it in '0'..'9'}
         val family=code("car_type");val trim=code("trim_badging")

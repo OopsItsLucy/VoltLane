@@ -14,7 +14,7 @@ struct VoltLaneApp: App {
     var body: some Scene {
         #if os(macOS)
         Window("VoltLane", id: "studio") {
-            SessionView()
+            MacSessionHost()
                 .environmentObject(garage).environmentObject(engine)
                 .frame(minWidth: 940, minHeight: 625)
         }
@@ -27,8 +27,8 @@ struct VoltLaneApp: App {
                 Button(L("Zurück")) { garage.goBack() }
                     .keyboardShortcut("[", modifiers: .command).disabled(!garage.canGoBack)
                 Button(L("Hilfe & Anleitung")) { garage.overlay = .manual }
-                    .disabled(garage.overlay != nil || garage.networkBusy)
-                if !garage.welcome {
+                    .disabled(garage.accessState != .ready || garage.overlay != nil || garage.networkBusy)
+                if garage.accessState == .ready && !garage.welcome {
                     Divider()
                     ForEach(Array(Module.allCases.prefix(10).enumerated()), id: \.element) { n, item in
                         Button(item.title) { garage.go(item) }.keyboardShortcut(

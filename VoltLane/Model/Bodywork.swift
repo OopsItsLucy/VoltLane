@@ -85,10 +85,14 @@ struct BodyFit: Codable, Equatable {
     /// Year codes cover the production years of these models. Generation
     /// boundaries overlap in some markets. A matching explicit configuration
     /// outranks the year. A marketing name or custom alias never decides.
+    static func modelYear(_ vin: String) -> Int? {
+        guard Fleet.validVIN(vin) else { return nil }
+        return Array("ABCDEFGHJKLMNPRSTVWXY").firstIndex(of: Array(vin)[9]).map { 2010 + $0 }
+    }
     static func inferred(_ vin: String, config: Fields = [:]) -> BodyFit? {
         guard Fleet.validVIN(vin) else { return nil }
         let chars = Array(vin)
-        let year = "ABCDEFGHJKLMNPRSTVWXY".firstIndex(of: chars[9]).map { $0.utf16Offset(in:"ABCDEFGHJKLMNPRSTVWXY") + 2010 }
+        let year = modelYear(vin)
         let motor = chars[7]
         func code(_ key: String) -> String {
             guard let s = config[key] as? String, s.utf8.count < 90 else { return "" }
@@ -135,6 +139,7 @@ struct CoachworkChoice: Codable, Equatable {
     var lip: Bool?
     var blackTrim: Bool?
     var winter: WinterMode?
+    var earlyConsole: Bool?
     var valid: Bool { selection?.valid != false }
 }
 
@@ -205,6 +210,15 @@ extension Look {
         if shownBody.edition != .base { return true }
         return studioShell.selection == nil && bodyEvidence?.lip == true
     }
+    var earlyConsole: Bool {
+        let series = shownBody.series
+        guard series == .classic3 || series == .originalY else { return false }
+        if let choice = studioShell.earlyConsole { return choice }
+        if isFleet, inferredBody?.series == series, let year = BodyFit.modelYear(fleetToken?.vin ?? vehicle.carID) {
+            return year < 2021
+        }
+        return series == .classic3
+    }
     var shownTrim: Bool {
         studioShell.blackTrim ?? (studioShell.selection == nil ? bodyEvidence?.darkTrim : nil) ?? shownBody.series.darkTrim
     }
@@ -232,7 +246,8 @@ extension Look {
     func chooseBody(_ display: BodyFit?) {
         guard display?.valid != false else { return }
         let changed = studioShell.selection != display
-        studioShell = CoachworkChoice(selection:display, winter:studioShell.winter)
+        let console = display?.series == shownBody.series ? studioShell.earlyConsole : nil
+        studioShell = CoachworkChoice(selection:display, winter:studioShell.winter, earlyConsole: console)
         if changed && look.wheelModel.style != .photo { restoreFactoryWheels() }
         camera(.studio)
     }

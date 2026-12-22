@@ -54,11 +54,12 @@ export async function makeScene(host,onError){
  const r=new T.WebGLRenderer({alpha:true,antialias:true,preserveDrawingBuffer:false,powerPreference:'low-power'});
  r.setPixelRatio(Math.min(window.devicePixelRatio||1,2.1));r.toneMapping=T.ACESFilmicToneMapping;r.toneMappingExposure=.92;
  const scene=new T.Scene(),camera=new T.PerspectiveCamera(26,1,.1,65);
- const cockpit=makeCockpit(scene);
+
  const loader=new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
  let model;
  try{model=(await loader.parseAsync(car.buffer.slice(car.byteOffset,car.byteOffset+car.byteLength),'')).scene}
  catch(e){r.dispose();throw e}
+ const cockpit=makeCockpit(scene,model);
  const env=studio(r);scene.environment=env.texture;scene.environmentIntensity=.78;
  const surface=tuneCar(model);scene.add(model);const lip=addSpoiler(model);const shadow=makeShadow();scene.add(shadow);
  const shader={...Reflector.ReflectorShader};

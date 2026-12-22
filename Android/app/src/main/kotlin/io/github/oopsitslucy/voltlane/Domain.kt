@@ -65,7 +65,7 @@ data class Look(
     val glass:Int=64,val nick:String="",val quick:List<String> = quicks.take(4), val order:List<String> = sections,
     val language:String="",val miles:Boolean=false,val fahrenheit:Boolean=false,val right:Boolean=false,
     val follow:Boolean=false,val batteryFirst:Boolean=true,val hiddenPlate:Boolean=false,val motionHome:Boolean=true,
-    val preferred:String="studio",val night:Boolean=false,val feedback:Boolean=true,val rate:Double=.32,val goal:Int=16000,val shade:Int=36,val calipers:String=""
+    val preferred:String="studio",val night:Boolean=false,val feedback:Boolean=true,val rate:Double=.32,val goal:Int=16000,val shade:Int=36,val calipers:String="",val earlyConsole:Boolean?=null
 ) {
     val model get()=modelOf(series)
     val displayedWheel get()=if(wheel=="standard")model.wheel(edition) else wheel
@@ -80,12 +80,13 @@ data class Look(
         "shadow" to shadow,"pixels" to pixels,"winter" to winter,"accent" to accent,"glass" to glass,"nick" to nick,
         "quick" to JSONArray(quick),"order" to JSONArray(order),"language" to language,"miles" to miles,
         "fahrenheit" to fahrenheit,"right" to right,"follow" to follow,"batteryFirst" to batteryFirst,"hiddenPlate" to hiddenPlate,"motionHome" to motionHome,
-        "preferred" to preferred,"night" to night,"feedback" to feedback,"rate" to rate,"goal" to goal,"shade" to shade)
+        "preferred" to preferred,"night" to night,"feedback" to feedback,"rate" to rate,"goal" to goal,"shade" to shade,"earlyConsole" to earlyConsole)
     fun plateData(hide:Boolean=false)=mapJson("theme" to if(hide)"graphite" else plateMode,"compact" to compact,"tag" to if(hide)"" else plateTag,
         "ink" to "#$ink","fill" to "#$fill","shadow" to if(shadow)shade else 0,"pixels" to if(plateMode=="picture"&&!hide)pixels else null)
     fun choose(m:Model,ed:String):Look {
         val e=ed.takeIf{it in m.variants}?:"base"
         return copy(series=m.id,edition=e,wheel=m.wheel(e),spoiler=false,trim=m.darkTrim,
+            earlyConsole=earlyConsole.takeIf{m.id==series},
             rims=factoryTints.getValue(m.wheel(e)),follow=false)
     }
     companion object {
@@ -108,7 +109,7 @@ data class Look(
                 optBoolean("follow"),optBoolean("batteryFirst",true),optBoolean("hiddenPlate"),optBoolean("motionHome",true),
                 str("preferred").takeIf{it in defaultShots}?:"studio",optBoolean("night"),optBoolean("feedback",true),
                 dec("rate")?.takeIf{it in 0.0..2.0}?:.32,optInt("goal",16000).coerceIn(1000,120000),optInt("shade",36).coerceIn(0,85),
-                str("calipers").takeIf{paintRE.matches(it)}?.uppercase().orEmpty())
+                str("calipers").takeIf{paintRE.matches(it)}?.uppercase().orEmpty(),opt("earlyConsole") as? Boolean)
         }
     }
 }

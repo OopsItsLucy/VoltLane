@@ -35,7 +35,7 @@ export function profile(name,edition='base') {
  const stretch=id==='longY'?1.058:1;
  const socketFit=portFrame(asset,stretch);
  const deck=decks[asset]?.map(([y,z],i)=>[[0,.115,.225,.32,.4,.48,.56,.61,.66][i]*(asset==='Y'?.878:asset==='SA'?.934:1),y/1000*(asset==='SA'?1.046:1)-.006,(z/1000-.009)*stretch]);
- return {id,edition,S,X,Y,fresh,truck,fixedPlate:fresh||truck,nativeCabin:truck||fresh||['HL','X2','XF'].includes(asset),sport,stretch,roof,port:socketFit.center,socketFit,registration:V(...plate).multiply(V(1,1,stretch)),field:field*stretch,asset,deck};
+ return {id,edition,S,X,Y,fresh,truck,fixedPlate:fresh||truck,nativeCabin:!!asset&&asset!=='SA',sport,stretch,roof,port:socketFit.center,socketFit,registration:V(...plate).multiply(V(1,1,stretch)),field:field*stretch,asset,deck};
 }
 export function platePoint(p,compact) {
  if(!compact||p.y>.807)return p;
