@@ -135,10 +135,20 @@ For scene work, run **npm test** and **npm run build** inside RenderSource. Use 
 
 In [a new issue](https://github.com/OopsItsLucy/VoltLane/issues/new), include the app build, device model, OS version, language, demo or vehicle mode, steps and expected result. A crop from demo mode is ideal. For vehicle-specific behavior, model family and approximate year are enough. Please report security concerns privately.
 
+Pull requests are welcome. You can try changes in the offline demo without a Tesla account. Please mention which platforms you tested and keep credentials and personal vehicle data out of patches, logs and screenshots.
+
+## License
+
+VoltLane's original source code is available under the [MIT License](LICENSE). This covers the iOS, macOS and Android apps, widgets, renderer code, command bridge, build scripts and tests. When sharing copies or substantial portions of the software, include the copyright and permission notice from the license.
+
+The code license does not grant rights to the VoltLane name, logos or app icons. The 3D models and third-party components have their own licenses, listed below.
+
 ## Credits and rights
 
 VoltLane is an independent project. It is not affiliated with or endorsed by Tesla, Inc. Tesla and model names belong to their respective owners.
 
 The banner uses a render of the adapted [2024 Tesla Model 3 + Interior](https://sketchfab.com/3d-models/2024-tesla-model-3-interior-61ddcbdbd3854c239e0c95bf60b00022) by [tonielpro520](https://sketchfab.com/tonielpro520) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
-The adapted vehicles are credited individually in [3D model sources and changes](RenderSource/Quellen.md) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See the [rendering notices](VoltLane/Renderer/Lizenzen.txt) and [SDK notices](VoltLane/Renderer/SDK-Lizenzen.txt) for third-party components. Those components retain their respective licenses. This public alpha has no separate license for redistribution of the original application code or branding.
+The adapted vehicles are credited individually in [3D model sources and changes](RenderSource/Quellen.md) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+See the [rendering notices](VoltLane/Renderer/Lizenzen.txt), [SDK notices](VoltLane/Renderer/SDK-Lizenzen.txt) and [Android notices](Android/app/src/main/assets/credits/Android.txt) for third-party license terms.
